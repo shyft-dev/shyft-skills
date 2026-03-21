@@ -1,0 +1,55 @@
+---
+description: Use when feature implementation is complete and needs validation before shipping — triggers on completed build phase, passing tests, or when user asks to review, validate, or ship a feature
+globs:
+alwaysApply: false
+---
+
+# Shyft Verify
+
+Confirm the build is requirements-complete, secure, and follows code quality standards. Structured checklist — not ad-hoc review.
+
+## Prerequisites
+
+- `.shyft/config.json` exists (tell user to run `shyft init` if missing)
+- Resolve feature ID (explicit argument > `.shyft/context.json` > ask user)
+- Fetch requirements: `shyft features get <featureId> --json`
+- Locate plan in `.shyft/plans/`
+
+## Verification Stages (strict, sequential)
+
+### Stage 1: Requirements Completeness
+- Map every business requirement to code and tests
+- Map every plan task to a commit
+- Flag gaps: requirements without code/tests, incomplete tasks
+
+### Stage 2: Test Coverage
+- Run full test suite
+- Check acceptance criteria have tests
+- Flag untested edge cases, missing negative tests, skipped tests
+
+### Stage 3: Security Review
+Scoped to changes only (not full repo):
+- Injection risks (SQL, command, template)
+- Auth checks where needed
+- Input validation at system boundaries
+- No secrets/tokens/PII in code or logs
+- Errors don't leak internal details
+
+### Stage 4: Code Quality
+- Run linter and typecheck
+- Check for: unnecessary complexity, dead code, convention violations
+
+### Stage 5: Summary Report
+Pass/fail per stage. Present to user for final review.
+
+## On Failure
+
+Present specific guidance. Offer to loop back to build phase for targeted fixes. After fixes, re-run from failed stage.
+
+## API Sync
+
+On passing report confirmed by user:
+
+```bash
+shyft features update <featureId> --stage ship --json
+```

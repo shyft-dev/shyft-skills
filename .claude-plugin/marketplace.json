@@ -1,0 +1,15 @@
+{
+  "plugins": [
+    {
+      "name": "shyft-skills",
+      "description": "Structured development workflow for coding agents — ideate, plan, build, verify — powered by the Shyft platform",
+      "version": "0.1.0",
+      "author": {
+        "name": "Shyft",
+        "email": "support@shyft.dev"
+      },
+      "homepage": "https://github.com/shyft-dev/shyft-skills",
+      "license": "MIT"
+    }
+  ]
+}

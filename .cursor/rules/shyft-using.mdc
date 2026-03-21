@@ -1,0 +1,42 @@
+---
+description: Use when working in a project with .shyft/config.json present — establishes Shyft workflow skills availability
+globs:
+  - .shyft/config.json
+alwaysApply: false
+---
+
+# Shyft Skills
+
+This project uses Shyft Skills for structured development: ideate, plan, build, verify.
+
+## Prerequisites
+
+- Shyft CLI installed and authenticated (`shyft login`)
+- `.shyft/config.json` exists (run `shyft init` if missing)
+
+## Available Rules
+
+| Rule | When to use |
+|------|-------------|
+| shyft-ideate | Starting new feature work, refining ideas |
+| shyft-plan | Requirements exist, need implementation plan |
+| shyft-build | Plan exists, ready to implement with TDD |
+| shyft-verify | Implementation done, needs validation |
+
+## Key Concepts
+
+- **Strict within phases** — TDD in build, business-first in ideate
+- **Flexible between phases** — Skip to any phase
+- **Feature ID** — Pass explicitly or set via `shyft context set --feature <id>`
+- **API sync** — Rules invoke `shyft` CLI with `--json` for machine output
+
+## CLI Commands
+
+```bash
+shyft features create --product <id> --title "..." --intent "..." --json
+shyft features get <featureId> --json
+shyft features plan <featureId> --json
+shyft features link-pr <featureId> --url <url> --json
+shyft features update <featureId> --stage <stage> --json
+shyft context set --feature <featureId>
+```

@@ -1,0 +1,55 @@
+---
+description: Use when an implementation plan exists and the feature needs to be built — triggers on plan files in .shyft/plans/ or when user is ready to implement a planned feature
+globs:
+alwaysApply: false
+---
+
+# Shyft Build
+
+Execute an implementation plan using strict TDD. Each task follows Red-Green-Refactor. Code review checkpoints every ~3 tasks.
+
+## Prerequisites
+
+- `.shyft/config.json` exists (tell user to run `shyft init` if missing)
+- Resolve feature ID (explicit argument > `.shyft/context.json` > ask user)
+- Locate plan in `.shyft/plans/`. If missing: `shyft features plan-history <featureId> --json`
+- No plan? Tell user to run the plan phase first
+
+## Per-Task Discipline (strict)
+
+For each task:
+
+1. **RED** — Write a failing test for the acceptance criteria. It MUST fail.
+2. **Verify RED** — Run test, confirm failure. If it passes, test is wrong — fix first.
+3. **GREEN** — Write minimum code to pass. No more.
+4. **Verify GREEN** — Run full test suite. Everything must pass.
+5. **REFACTOR** — Clean up without changing behavior. Run tests again.
+6. **Commit** — `git add <specific files> && git commit -m "feat: <what>"
+7. **Mark complete** — Move to next task.
+
+## Common Rationalizations (all wrong)
+
+| Thought | Reality |
+|---------|---------|
+| "Too simple to test" | Simple things become complex. Test it. |
+| "I'll write tests after" | That's not TDD. Test first. |
+| "I'll batch tasks together" | Each task gets its own cycle. |
+| "I already know the code" | Doesn't mean skip the test. |
+
+## Code Review Checkpoints
+
+Every ~3 tasks: plan compliance, security, complexity, test quality. Fix before continuing.
+
+## API Sync
+
+```bash
+shyft features link-pr <featureId> --url <prUrl> --json
+shyft features update <featureId> --stage build --json
+```
+
+## Red Flags — STOP
+
+- Writing code before the test
+- Test passes on first run
+- Skipping full test suite
+- Batching multiple tasks into one commit

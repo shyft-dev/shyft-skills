@@ -1,0 +1,24 @@
+---
+description: Guides creation of isolated git worktrees for feature development
+globs:
+alwaysApply: false
+---
+
+# Shyft Git Worktrees
+
+## Directory Priority
+1. Check for existing `.worktrees/` or `worktrees/` directory
+2. Look for preference in CLAUDE.md
+3. Ask the user
+
+## Safety
+Always run `git check-ignore <path>` before creating project-local worktrees.
+
+## Setup
+1. `git worktree add <path> -b <branch-name>`
+2. Auto-detect project type and install dependencies
+3. Run baseline tests — if they fail, stop and investigate
+
+## Cleanup
+- `git worktree remove <path>` when done
+- `git worktree prune` for stale entries

@@ -1,0 +1,1 @@
+Use shyft build to implement the plan in .shyft/plans/notification-system.md. Follow TDD and implement each task.

@@ -1,0 +1,1 @@
+I have a new feature idea for user notifications. We need to support email, SMS, and push notifications with customizable templates and delivery scheduling. I want to brainstorm the approach before writing any code. What are the key design considerations and tradeoffs we should think through?

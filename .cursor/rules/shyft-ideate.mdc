@@ -1,0 +1,56 @@
+---
+description: Use when starting new feature work, exploring a product idea, or when requirements are undefined or incomplete — before any implementation planning or coding begins
+globs:
+alwaysApply: false
+---
+
+# Shyft Ideate
+
+## Prerequisites
+
+- `.shyft/config.json` must exist (tell user to run `shyft init` if missing)
+- Shyft CLI must be authenticated: run `shyft status --json` to check
+- Read `productId` from `.shyft/config.json`
+
+## Stage 1: Business Requirements (mandatory first)
+
+Ask questions **one at a time** (multiple choice preferred):
+
+1. **Problem** — What problem does this solve? Who experiences it?
+2. **User** — Who is the primary user? Secondary users?
+3. **Success criteria** — What does success look like? How will we measure it?
+4. **Constraints** — Timeline, budget, compliance, platform constraints?
+5. **Acceptance criteria** — What conditions must be true when complete?
+
+**Rules:**
+- One question per message — do not overwhelm
+- Present summary in sections (200-300 words), validate each
+- Do NOT discuss technical implementation during this stage
+
+## Stage 2: Technical Analysis
+
+After business requirements are confirmed, transition to technical analysis:
+
+- Explore the codebase to understand relevant architecture
+- Present 2-3 approaches with trade-offs, lead with recommendation
+- For each: affected components, data model changes, API changes, dependencies, risks
+- After user confirms approach, produce structured technical requirements summary
+
+**Rules:**
+- Do NOT write code during ideation
+- Focus on architecture, not implementation details
+
+## API Sync
+
+After both stages:
+
+```bash
+shyft features create --product <productId> --title "<title>" --intent "<summary>" --json
+shyft context set --feature <featureId>
+```
+
+## Red Flags — STOP
+
+- Discussing implementation before business requirements are confirmed
+- Asking multiple questions in one message
+- Writing code during ideation

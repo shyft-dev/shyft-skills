@@ -1,0 +1,1 @@
+Use the shyft ideate skill to help me refine this feature idea: we want to add real-time collaborative editing to our document management system, similar to Google Docs. Help me think through the technical approach.

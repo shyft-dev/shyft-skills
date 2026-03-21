@@ -1,0 +1,173 @@
+#!/usr/bin/env node
+
+const fs = require('fs');
+const path = require('path');
+const os = require('os');
+
+// Paths
+const homeDir = os.homedir();
+const pluginRoot = path.resolve(__dirname, '..');
+const skillsDir = path.join(pluginRoot, 'skills');
+const bootstrapFile = path.join(pluginRoot, '.codex', 'shyft-bootstrap.md');
+
+// Extract YAML frontmatter from a SKILL.md file
+function extractFrontmatter(filePath) {
+  try {
+    const content = fs.readFileSync(filePath, 'utf8');
+    const match = content.match(/^---\n([\s\S]*?)\n---/);
+    if (!match) return { name: '', description: '' };
+
+    const yaml = match[1];
+    const name = (yaml.match(/^name:\s*(.+)$/m) || [])[1] || '';
+    let description = (yaml.match(/^description:\s*(.+)$/m) || [])[1] || '';
+    // Strip surrounding quotes
+    description = description.replace(/^["']|["']$/g, '');
+    return { name: name.trim(), description: description.trim() };
+  } catch {
+    return { name: '', description: '' };
+  }
+}
+
+// Strip YAML frontmatter from content
+function stripFrontmatter(content) {
+  return content.replace(/^---\n[\s\S]*?\n---\n*/, '');
+}
+
+// Find all SKILL.md files in a directory
+function findSkills(dir) {
+  const skills = [];
+  if (!fs.existsSync(dir)) return skills;
+
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const skillFile = path.join(dir, entry.name, 'SKILL.md');
+    if (fs.existsSync(skillFile)) {
+      skills.push({ name: entry.name, path: path.join(dir, entry.name), file: skillFile });
+    }
+  }
+  return skills;
+}
+
+// Commands
+function runFindSkills() {
+  console.log('Available Shyft skills:');
+  console.log('======================');
+  console.log('');
+
+  const skills = findSkills(skillsDir);
+  for (const skill of skills) {
+    const { description } = extractFrontmatter(skill.file);
+    console.log(`shyft:${skill.name}`);
+    if (description) console.log(`  ${description}`);
+    console.log('');
+  }
+
+  console.log('Usage:');
+  console.log('  shyft-codex use-skill <skill-name>   # Load a specific skill');
+  console.log('');
+}
+
+function runBootstrap() {
+  console.log('# Shyft Skills Bootstrap for Codex');
+  console.log('# ================================');
+  console.log('');
+
+  // Show bootstrap instructions
+  if (fs.existsSync(bootstrapFile)) {
+    console.log('## Bootstrap Instructions:');
+    console.log('');
+    try {
+      console.log(fs.readFileSync(bootstrapFile, 'utf8'));
+    } catch (err) {
+      console.log(`Error reading bootstrap file: ${err.message}`);
+    }
+    console.log('');
+    console.log('---');
+    console.log('');
+  }
+
+  // Show available skills
+  console.log('## Available Skills:');
+  console.log('');
+  runFindSkills();
+
+  // Auto-load using-shyft
+  console.log('');
+  console.log('---');
+  console.log('');
+  console.log('## Auto-loading shyft:using-shyft skill:');
+  console.log('');
+  runUseSkill('shyft:using-shyft');
+
+  console.log('');
+  console.log('---');
+  console.log('');
+  console.log('# Bootstrap Complete!');
+  console.log('# Use "shyft-codex use-skill <skill>" to load and apply skills.');
+}
+
+function runUseSkill(skillName) {
+  if (!skillName) {
+    console.log('Usage: shyft-codex use-skill <skill-name>');
+    console.log('Examples:');
+    console.log('  shyft-codex use-skill shyft:ideate');
+    console.log('  shyft-codex use-skill shyft:build');
+    return;
+  }
+
+  // Strip shyft: prefix if present
+  let name = skillName;
+  if (name.startsWith('shyft:')) {
+    name = name.substring('shyft:'.length);
+  }
+
+  const skillFile = path.join(skillsDir, name, 'SKILL.md');
+
+  if (!fs.existsSync(skillFile)) {
+    console.log(`Error: Skill not found: ${name}`);
+    console.log('');
+    runFindSkills();
+    return;
+  }
+
+  try {
+    const fullContent = fs.readFileSync(skillFile, 'utf8');
+    const { name: skillDisplayName, description } = extractFrontmatter(skillFile);
+    const content = stripFrontmatter(fullContent);
+
+    console.log(`# ${skillDisplayName || name}`);
+    if (description) console.log(`# ${description}`);
+    console.log('# ============================================');
+    console.log('');
+    console.log(content);
+  } catch (err) {
+    console.log(`Error reading skill: ${err.message}`);
+  }
+}
+
+// Main CLI
+const command = process.argv[2];
+const arg = process.argv[3];
+
+switch (command) {
+  case 'bootstrap':
+    runBootstrap();
+    break;
+  case 'use-skill':
+    runUseSkill(arg);
+    break;
+  case 'find-skills':
+    runFindSkills();
+    break;
+  default:
+    console.log('Shyft Skills for Codex');
+    console.log('Usage:');
+    console.log('  shyft-codex bootstrap              # Run bootstrap with all skills');
+    console.log('  shyft-codex use-skill <skill-name> # Load a specific skill');
+    console.log('  shyft-codex find-skills            # List all available skills');
+    console.log('');
+    console.log('Examples:');
+    console.log('  shyft-codex use-skill shyft:ideate');
+    console.log('  shyft-codex use-skill shyft:build');
+    break;
+}
