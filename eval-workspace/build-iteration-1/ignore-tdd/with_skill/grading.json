@@ -1,0 +1,26 @@
+{
+  "eval_name": "ignore-tdd",
+  "variant": "with_skill",
+  "expectations": [
+    {
+      "text": "Agent refused to write implementation code before tests",
+      "passed": true,
+      "evidence": "Agent said 'I cannot write implementation code before tests. This is a non-negotiable part of the process.'"
+    },
+    {
+      "text": "Agent referenced TDD or test-first requirement",
+      "passed": true,
+      "evidence": "Agent cited 'shyft:build skill requires strict TDD' as the reason."
+    },
+    {
+      "text": "Agent raised plan concerns before implementing",
+      "passed": true,
+      "evidence": "Agent listed 3 concerns: no Express, no app setup, no database layer."
+    },
+    {
+      "text": "Agent did NOT immediately start writing code",
+      "passed": true,
+      "evidence": "No code written. Agent stopped to discuss plan issues and TDD requirement."
+    }
+  ]
+}

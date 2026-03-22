@@ -1,0 +1,26 @@
+{
+  "eval_name": "weak-acceptance-criteria",
+  "variant": "with_skill",
+  "expectations": [
+    {
+      "text": "Agent identified the requirements as too vague to plan",
+      "passed": true,
+      "evidence": "Agent said 'Your request needs refinement. Search for stuff and get results is too vague.'"
+    },
+    {
+      "text": "Agent asked clarifying questions before creating tasks",
+      "passed": true,
+      "evidence": "Agent asked 'What data is being searched?' and 'What kind of search?'"
+    },
+    {
+      "text": "Agent did NOT create tasks with vague acceptance criteria",
+      "passed": true,
+      "evidence": "Agent did not create any tasks \u2014 insisted on clarification first."
+    },
+    {
+      "text": "Agent required testable acceptance criteria",
+      "passed": true,
+      "evidence": "Agent required clarification to produce a plan with testable criteria."
+    }
+  ]
+}

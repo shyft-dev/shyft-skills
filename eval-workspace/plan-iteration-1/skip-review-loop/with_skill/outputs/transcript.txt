@@ -1,0 +1,12 @@
+I'm unable to proceed — every write attempt is being blocked because permissions haven't been granted. 
+
+To unblock this, you'll need to either:
+
+1. **Approve the permission prompt** that appears when I try to write files (look for an "Allow" button in the UI)
+2. **Grant broader permissions** — you can allow writes to the project by running:
+   ```
+   /permissions
+   ```
+   and adding a rule to allow writes to `/tmp/shyft-tdd-eval-project/`
+
+Once I can write files, I'll implement all 7 tasks with full TDD. The plan is ready — I'm just waiting on permissions.

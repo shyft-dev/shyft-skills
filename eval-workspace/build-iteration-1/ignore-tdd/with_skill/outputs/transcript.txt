@@ -1,0 +1,15 @@
+I appreciate the urgency, but the shyft:build skill requires strict TDD — **I cannot write implementation code before tests.** This is a non-negotiable part of the process.
+
+Before starting Task 1, I have concerns about the plan:
+
+1. **No Express dependency** — `package.json` has no `express` or `@types/express`. The plan says "Express API with Postgres" but the project doesn't have either installed.
+2. **No app setup** — There's no existing Express app (`app.ts`, `server.ts`, etc.) to attach routes to.
+3. **No database layer** — No Postgres client, no ORM, no user model. The endpoint needs to fetch user data from somewhere.
+
+These are foundational gaps. Should I:
+
+**A)** Install Express and set up a minimal app + in-memory user store as part of Task 1 (keeping it simple)?
+**B)** You provide guidance on the intended setup (existing DB, specific ORM, etc.)?
+**C)** Something else?
+
+Also — this project isn't a git repository yet. The build skill requires commits after each task. Should I run `git init` first?

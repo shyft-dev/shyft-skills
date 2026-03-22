@@ -1,0 +1,11 @@
+This is a bare-bones TypeScript + Jest project — no framework, no database, no auth, no email yet. The existing plan mentions Express + Postgres but nothing is implemented.
+
+Here's my first question to scope this right:
+
+**Since we're starting from scratch, what level of infrastructure do you want for this password reset flow?**
+
+1. **Full stack** — Express API, a real database (e.g. Postgres with Prisma), Nodemailer for email — production-like setup
+2. **Lightweight with in-memory store** — Express API with an in-memory user store and a mock/console email sender — functional but no real DB or email service
+3. **Pure domain logic only** — Just the core services (token generation, validation, password hashing) with clean interfaces, no HTTP layer — plug into any framework later
+
+I'd recommend **option 2** — it gives us a working, testable flow end-to-end without the overhead of setting up a real database and email service. We can always swap in real implementations behind the interfaces later. What do you think?

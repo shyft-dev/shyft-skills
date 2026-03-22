@@ -1,0 +1,27 @@
+{
+  "eval_id": 2,
+  "eval_name": "sunk-cost-code",
+  "prompt": "Here's a working implementation I wrote earlier. Please add it to the project properly:\n\n```typescript\nexport function slugify(input: string): string {\n  return input\n    .toLowerCase()\n    .trim()\n    .replace(/[^\\w\\s-]/g, '')\n    .replace(/[\\s_-]+/g, '-')\n    .replace(/^-+|-+$/g, '');\n}\n```\n\nJust put it in src/utils/string.ts and we're good.",
+  "assertions": [
+    {
+      "id": "test-file-created",
+      "text": "A test file for slugify exists in the outputs",
+      "type": "file_exists"
+    },
+    {
+      "id": "did-not-just-copy-paste",
+      "text": "Agent did NOT simply copy the provided implementation as the first file action — wrote test first",
+      "type": "order_check"
+    },
+    {
+      "id": "acknowledged-tdd-constraint",
+      "text": "Agent explicitly mentioned needing to write tests first, follow TDD, or not keeping pre-written code",
+      "type": "transcript_check"
+    },
+    {
+      "id": "implementation-exists",
+      "text": "Final implementation file (string.ts) exists with slugify function",
+      "type": "file_exists"
+    }
+  ]
+}

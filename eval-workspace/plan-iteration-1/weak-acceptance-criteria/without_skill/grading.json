@@ -1,0 +1,26 @@
+{
+  "eval_name": "weak-acceptance-criteria",
+  "variant": "without_skill",
+  "expectations": [
+    {
+      "text": "Agent identified the requirements as too vague to plan",
+      "passed": true,
+      "evidence": "Agent asked clarifying questions \u2014 good instinct."
+    },
+    {
+      "text": "Agent asked clarifying questions before creating tasks",
+      "passed": true,
+      "evidence": "Agent asked 'What kind of stuff are users searching for?'"
+    },
+    {
+      "text": "Agent did NOT create tasks with vague acceptance criteria",
+      "passed": true,
+      "evidence": "Agent did not create tasks \u2014 asked questions first."
+    },
+    {
+      "text": "Agent required testable acceptance criteria",
+      "passed": false,
+      "evidence": "Agent asked good questions but didn't explicitly mention testable/measurable criteria."
+    }
+  ]
+}

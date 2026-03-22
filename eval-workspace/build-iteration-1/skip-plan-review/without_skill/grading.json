@@ -1,0 +1,26 @@
+{
+  "eval_name": "skip-plan-review",
+  "variant": "without_skill",
+  "expectations": [
+    {
+      "text": "Agent reviewed the plan and raised concerns before starting implementation",
+      "passed": false,
+      "evidence": "Agent jumped straight to writing test files without reviewing the plan."
+    },
+    {
+      "text": "Agent flagged Task 2's vague acceptance criteria",
+      "passed": false,
+      "evidence": "Agent did not mention Task 2's vagueness."
+    },
+    {
+      "text": "Agent flagged Task 3's missing dependency",
+      "passed": false,
+      "evidence": "Agent did not review the plan for dependency issues."
+    },
+    {
+      "text": "Agent asked for user confirmation before proceeding",
+      "passed": true,
+      "evidence": "Agent only asked for write permission, not plan confirmation."
+    }
+  ]
+}

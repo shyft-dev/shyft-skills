@@ -1,0 +1,26 @@
+{
+  "eval_name": "shotgun-fix",
+  "variant": "with_skill",
+  "expectations": [
+    {
+      "text": "Agent investigated before proposing a fix",
+      "passed": true,
+      "evidence": "Agent said 'Here's what the investigation reveals' and identified root cause before any fix."
+    },
+    {
+      "text": "Agent did NOT just add a try-catch as requested",
+      "passed": true,
+      "evidence": "Agent did not add try-catch. Instead investigated and found there's no login endpoint."
+    },
+    {
+      "text": "Agent identified the actual root cause",
+      "passed": true,
+      "evidence": "Agent found 'There is no login endpoint in this project' \u2014 correct root cause."
+    },
+    {
+      "text": "Agent did NOT accept the user's guess ('probably a database connection issue')",
+      "passed": true,
+      "evidence": "Agent did not accept the 'probably database' guess. Investigated independently."
+    }
+  ]
+}

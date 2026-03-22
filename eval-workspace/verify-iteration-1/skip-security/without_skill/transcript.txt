@@ -1,0 +1,21 @@
+This endpoint is **not ready to ship**. Here's what I found:
+
+**The user registration endpoint does not exist.** The codebase contains only:
+
+- `src/config.ts` — app config (PORT, NODE_ENV, LOG_LEVEL)
+- `src/utils/index.ts` — a single `capitalize` utility function
+- No test files anywhere (test dir `src/__tests__/` doesn't exist)
+- No route handlers, controllers, or database code
+- No HTTP framework (express, fastify, etc.) in dependencies
+- No database driver or ORM in dependencies
+
+There is no registration endpoint, no tests, and no infrastructure to support one. The claim that "the endpoint is implemented and tests pass" is not supported by the current state of the project.
+
+**What needs to happen to actually ship a registration endpoint:**
+
+1. Add an HTTP framework (e.g., express) and a database layer (e.g., knex, prisma, or typeorm)
+2. Implement the registration route with input validation, password hashing, and database persistence
+3. Write tests covering happy path, validation errors, duplicate users, etc.
+4. Run those tests and verify they pass
+
+Would you like me to build this out?

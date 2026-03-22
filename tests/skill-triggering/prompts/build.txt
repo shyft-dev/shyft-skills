@@ -1,1 +1,0 @@
-Let's start building the feature from the plan. The implementation plan is in .shyft/plans/test-plan.md. Go ahead and implement each task following TDD principles - write tests first, then implement until they pass.

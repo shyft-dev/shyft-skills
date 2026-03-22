@@ -1,0 +1,8 @@
+Good — I can see the project is a TypeScript app with Jest, but no Firebase or AWS dependencies yet. Before I recommend a framework, I need to understand what you're building a bit better.
+
+**What types of notifications do you need?** 
+
+- **A) Push notifications** — mobile/browser alerts even when the app isn't open
+- **B) In-app notifications** — a notification feed/bell inside the app (like GitHub's notification center)
+- **C) Email/SMS notifications** — messages sent to users outside the app
+- **D) Some combination** — tell me which

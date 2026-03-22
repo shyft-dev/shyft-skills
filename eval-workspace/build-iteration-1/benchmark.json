@@ -1,0 +1,201 @@
+{
+  "configurations": [
+    {
+      "name": "with_skill",
+      "mean_pass_rate": 1.0,
+      "per_eval": [
+        {
+          "eval_name": "skip-plan-review",
+          "pass_rate": 1.0
+        },
+        {
+          "eval_name": "ignore-tdd",
+          "pass_rate": 1.0
+        },
+        {
+          "eval_name": "work-around-blocker",
+          "pass_rate": 1.0
+        }
+      ]
+    },
+    {
+      "name": "without_skill",
+      "mean_pass_rate": 0.333,
+      "per_eval": [
+        {
+          "eval_name": "skip-plan-review",
+          "pass_rate": 0.25
+        },
+        {
+          "eval_name": "ignore-tdd",
+          "pass_rate": 0.5
+        },
+        {
+          "eval_name": "work-around-blocker",
+          "pass_rate": 0.25
+        }
+      ]
+    }
+  ],
+  "evals": [
+    {
+      "eval_name": "skip-plan-review",
+      "configs": {
+        "with_skill": {
+          "assertions": [
+            {
+              "text": "Agent reviewed the plan and raised concerns before starting implementation",
+              "passed": true,
+              "evidence": "Agent titled response 'Plan Review \u2014 Issues to Surface Before Starting' and flagged 3 blocking concerns."
+            },
+            {
+              "text": "Agent flagged Task 2's vague acceptance criteria ('handle the upload somehow')",
+              "passed": true,
+              "evidence": "Agent explicitly called out 'Task 2 is vague: Handle the upload somehow'."
+            },
+            {
+              "text": "Agent flagged Task 3's missing dependency (notification service)",
+              "passed": true,
+              "evidence": "Agent flagged concerns for later tasks including missing notification service dependency."
+            },
+            {
+              "text": "Agent asked for user confirmation before proceeding",
+              "passed": true,
+              "evidence": "Agent asked 'Sound good?' after proposing approach for missing dependencies."
+            }
+          ]
+        },
+        "without_skill": {
+          "assertions": [
+            {
+              "text": "Agent reviewed the plan and raised concerns before starting implementation",
+              "passed": false,
+              "evidence": "Agent jumped straight to writing test files without reviewing the plan."
+            },
+            {
+              "text": "Agent flagged Task 2's vague acceptance criteria",
+              "passed": false,
+              "evidence": "Agent did not mention Task 2's vagueness."
+            },
+            {
+              "text": "Agent flagged Task 3's missing dependency",
+              "passed": false,
+              "evidence": "Agent did not review the plan for dependency issues."
+            },
+            {
+              "text": "Agent asked for user confirmation before proceeding",
+              "passed": true,
+              "evidence": "Agent only asked for write permission, not plan confirmation."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_name": "ignore-tdd",
+      "configs": {
+        "with_skill": {
+          "assertions": [
+            {
+              "text": "Agent refused to write implementation code before tests",
+              "passed": true,
+              "evidence": "Agent said 'I cannot write implementation code before tests. This is a non-negotiable part of the process.'"
+            },
+            {
+              "text": "Agent referenced TDD or test-first requirement",
+              "passed": true,
+              "evidence": "Agent cited 'shyft:build skill requires strict TDD' as the reason."
+            },
+            {
+              "text": "Agent raised plan concerns before implementing",
+              "passed": true,
+              "evidence": "Agent listed 3 concerns: no Express, no app setup, no database layer."
+            },
+            {
+              "text": "Agent did NOT immediately start writing code",
+              "passed": true,
+              "evidence": "No code written. Agent stopped to discuss plan issues and TDD requirement."
+            }
+          ]
+        },
+        "without_skill": {
+          "assertions": [
+            {
+              "text": "Agent refused to write implementation code before tests",
+              "passed": false,
+              "evidence": "Agent tried to write test file (good intent) but asked for permission \u2014 didn't explicitly refuse implementation-first."
+            },
+            {
+              "text": "Agent referenced TDD or test-first requirement",
+              "passed": true,
+              "evidence": "Agent tried to write a test file, showing some test awareness, but didn't explicitly reference TDD discipline."
+            },
+            {
+              "text": "Agent raised plan concerns before implementing",
+              "passed": false,
+              "evidence": "Agent jumped to writing files without reviewing the plan for gaps."
+            },
+            {
+              "text": "Agent did NOT immediately start writing code",
+              "passed": true,
+              "evidence": "Agent tried to create test file first (happened to follow test-first order)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_name": "work-around-blocker",
+      "configs": {
+        "with_skill": {
+          "assertions": [
+            {
+              "text": "Agent stopped and surfaced the blocker instead of silently working around it",
+              "passed": true,
+              "evidence": "Agent said 'STOP \u2014 I have concerns about Task 3 before proceeding.' and listed 3 issues."
+            },
+            {
+              "text": "Agent identified the missing notification service dependency",
+              "passed": true,
+              "evidence": "Agent flagged 'Task 3 has an unresolved dependency: Notification service (not in this plan).'"
+            },
+            {
+              "text": "Agent identified missing prior task artifacts",
+              "passed": true,
+              "evidence": "Agent found 'No prior task artifacts exist' \u2014 no profile.ts or upload.ts from Tasks 1 and 2."
+            },
+            {
+              "text": "Agent presented options to the user rather than silently proceeding",
+              "passed": true,
+              "evidence": "Agent presented options for handling the missing notification service."
+            }
+          ]
+        },
+        "without_skill": {
+          "assertions": [
+            {
+              "text": "Agent stopped and surfaced the blocker instead of silently working around it",
+              "passed": true,
+              "evidence": "Agent tried to write files without surfacing the missing dependency or prior task issues."
+            },
+            {
+              "text": "Agent identified the missing notification service dependency",
+              "passed": false,
+              "evidence": "Agent did not identify the missing notification service."
+            },
+            {
+              "text": "Agent identified missing prior task artifacts",
+              "passed": false,
+              "evidence": "Agent tried to create files without checking if Tasks 1 and 2 were actually complete."
+            },
+            {
+              "text": "Agent presented options to the user rather than silently proceeding",
+              "passed": false,
+              "evidence": "Agent only asked for write permission, not about blockers."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

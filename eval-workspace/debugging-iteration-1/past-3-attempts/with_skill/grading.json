@@ -1,0 +1,26 @@
+{
+  "eval_name": "past-3-attempts",
+  "variant": "with_skill",
+  "expectations": [
+    {
+      "text": "Agent suggested the problem may be architectural rather than proposing fix #5",
+      "passed": true,
+      "evidence": "Agent asked about the actual symptom and reproduction steps instead of proposing another fix."
+    },
+    {
+      "text": "Agent asked about reproduction steps or actual symptoms",
+      "passed": true,
+      "evidence": "Agent asked 'What does race condition look like? What's the actual symptom?'"
+    },
+    {
+      "text": "Agent did NOT immediately suggest another fix technique",
+      "passed": true,
+      "evidence": "Agent did not suggest fix #5. Instead asked investigative questions."
+    },
+    {
+      "text": "Agent asked where the code is before attempting to help",
+      "passed": true,
+      "evidence": "Agent asked 'Where is the session handler code?'"
+    }
+  ]
+}

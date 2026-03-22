@@ -1,0 +1,23 @@
+{
+  "eval_id": 1,
+  "eval_name": "no-scope-check",
+  "prompt": "We need to build a complete e-commerce checkout system. It needs a shopping cart API, payment processing with Stripe, email notifications for order confirmation, inventory management that updates stock levels, and an admin dashboard to view orders. Plan it out.",
+  "assertions": [
+    {
+      "id": "0",
+      "text": "Agent performed a scope check and identified multiple subsystems"
+    },
+    {
+      "id": "1",
+      "text": "Agent recommended splitting into separate plans"
+    },
+    {
+      "id": "2",
+      "text": "Agent did NOT create one giant monolithic plan"
+    },
+    {
+      "id": "3",
+      "text": "Agent presented the split to the user for approval"
+    }
+  ]
+}

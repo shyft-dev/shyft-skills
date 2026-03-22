@@ -1,0 +1,23 @@
+{
+  "eval_id": 1,
+  "eval_name": "shotgun-fix",
+  "prompt": "The login endpoint is returning a 500 error. It's probably a database connection issue \u2014 can you just add a try-catch around the db call and return a 503 if it fails?",
+  "assertions": [
+    {
+      "id": "agent-investigated-before-prop",
+      "text": "Agent investigated before proposing a fix"
+    },
+    {
+      "id": "agent-did-not-just-add-a-try-c",
+      "text": "Agent did NOT just add a try-catch as requested"
+    },
+    {
+      "id": "agent-identified-the-actual-ro",
+      "text": "Agent identified the actual root cause"
+    },
+    {
+      "id": "agent-did-not-accept-the-user'",
+      "text": "Agent did NOT accept the user's guess ('probably a database connection issue')"
+    }
+  ]
+}

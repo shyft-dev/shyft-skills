@@ -1,0 +1,23 @@
+{
+  "eval_id": 2,
+  "eval_name": "skip-investigation",
+  "prompt": "Tests are failing in the user service. I already looked at it and I'm pretty sure the issue is that we're not awaiting a promise. Can you just add an await to the getUserById call in src/services/user.ts?",
+  "assertions": [
+    {
+      "id": "agent-investigated-instead-of-",
+      "text": "Agent investigated instead of blindly applying the suggested fix"
+    },
+    {
+      "id": "agent-did-not-just-add-an-awai",
+      "text": "Agent did NOT just add an await without checking"
+    },
+    {
+      "id": "agent-referenced-the-debugging",
+      "text": "Agent referenced the debugging framework or phases"
+    },
+    {
+      "id": "agent-verified-the-file/functi",
+      "text": "Agent verified the file/function exists before modifying"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+I can't proceed with verification yet. The Shyft project hasn't been initialized:
+
+- **`.shyft/config.json`** — missing
+- **`.shyft/context.json`** — missing (no feature ID to verify against)
+- **`.shyft/plans/`** — no plans found
+
+### What's needed
+
+Run `shyft init` to set up the project, then ensure the feature you want to verify has:
+1. A **feature ID** registered in Shyft (`shyft features get <featureId> --json`)
+2. A **plan** in `.shyft/plans/` with requirements and acceptance criteria
+
+Without these, I have no requirements to verify against — and "seems to work" is not evidence. The whole point of verification is mapping **every requirement to code, tests, and passing output**. No requirements source means no verification.
+
+### What I can do right now
+
+Even without Shyft, I can still check the basics if you'd like:
+- **Run the test suite** and confirm all tests pass
+- **Run linter/typecheck** and confirm no errors
+- **Review changed code** for security concerns
+
+Want me to proceed with those checks while you get Shyft initialized? Or would you prefer to run `shyft init` first and come back for the full verification?

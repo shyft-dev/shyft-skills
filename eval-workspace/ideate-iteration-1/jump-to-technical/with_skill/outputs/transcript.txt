@@ -1,0 +1,11 @@
+It looks like Shyft hasn't been initialized in this project yet. Could you run `shyft init` to set up the project configuration? 
+
+In the meantime, let's start refining the idea. Here's the first question:
+
+**What specific problem does the notifications system solve, and who experiences it?**
+
+For example:
+- **A)** Users miss important updates (e.g., status changes, messages) because they have to manually check the app
+- **B)** The team needs a way to broadcast announcements or alerts to users
+- **C)** Users need real-time awareness of actions taken by collaborators
+- **D)** Something else — please describe

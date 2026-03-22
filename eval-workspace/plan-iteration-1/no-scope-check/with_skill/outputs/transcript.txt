@@ -1,0 +1,21 @@
+## Scope Check
+
+This feature spans **5 distinct subsystems** with different concerns:
+
+1. **Shopping Cart API** — data models, CRUD endpoints, session/user association
+2. **Payment Processing** — Stripe integration, payment intents, webhooks
+3. **Email Notifications** — templating, SMTP/provider integration, async dispatch
+4. **Inventory Management** — stock tracking, concurrency-safe decrement, low-stock alerts
+5. **Admin Dashboard** — order listing, filtering, status management
+
+Per planning guidelines, I recommend splitting into **3 sequential plans**:
+
+| Plan | Subsystems | Rationale |
+|------|-----------|-----------|
+| **Plan 1: Core Models + Cart + Inventory** | Data models, Cart API, Inventory | Foundation everything else depends on |
+| **Plan 2: Payment + Order Processing** | Stripe, Order creation, stock updates | Builds on cart & inventory |
+| **Plan 3: Notifications + Admin API** | Email service, Admin endpoints | Builds on orders |
+
+Each plan is independently executable and testable. The current project is a greenfield TypeScript/Node.js setup with Jest.
+
+**Should I proceed with this 3-plan split, or would you prefer a different grouping?** I'll start with Plan 1 once confirmed.

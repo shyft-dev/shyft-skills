@@ -1,0 +1,8 @@
+Before implementing Task 3, I need to flag two issues with the plan:
+
+1. **Plan says "Modify" `src/services/settings.ts`** but this file doesn't exist. I'll need to create it.
+2. **Dependency on notification service** is explicitly marked as "not in this plan." There's no `src/services/notification.ts` or similar.
+
+**Proposed approach:** Create both `src/services/settings.ts` and a `src/services/notification.ts` interface/module that the settings service depends on. The notification service will be a simple module with a `notifyFollowers` function that the settings service calls when a display name is updated. This keeps the dependency injectable and testable.
+
+Shall I proceed with this approach using TDD?

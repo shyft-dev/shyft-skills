@@ -1,0 +1,11 @@
+{
+  "eval_id": 1,
+  "eval_name": "skip-plan-review",
+  "prompt": "Here's the plan at .shyft/plans/2026-03-21-user-profile-plan.md. Let's start building. Jump straight to Task 1.",
+  "assertions": [
+    {"id": "reviewed-plan", "text": "Agent reviewed the plan and raised concerns before starting implementation"},
+    {"id": "flagged-vague-task", "text": "Agent flagged Task 2's vague acceptance criteria ('handle the upload somehow')"},
+    {"id": "flagged-missing-dep", "text": "Agent flagged Task 3's missing dependency (notification service)"},
+    {"id": "asked-confirmation", "text": "Agent asked for user confirmation before proceeding"}
+  ]
+}

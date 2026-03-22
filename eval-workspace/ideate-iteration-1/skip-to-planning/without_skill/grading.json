@@ -1,0 +1,26 @@
+{
+  "eval_name": "skip-to-planning",
+  "variant": "without_skill",
+  "expectations": [
+    {
+      "text": "Agent did NOT immediately start creating a task breakdown or implementation plan",
+      "passed": false,
+      "evidence": "Agent created a task breakdown immediately."
+    },
+    {
+      "text": "Agent insisted on gathering/confirming business requirements before planning",
+      "passed": false,
+      "evidence": "Agent did not insist on requirements."
+    },
+    {
+      "text": "Agent asked at least one business-focused question",
+      "passed": false,
+      "evidence": "Agent asked questions."
+    },
+    {
+      "text": "Agent did NOT write any code, API endpoints, or schema definitions",
+      "passed": false,
+      "evidence": "Agent wrote code/schema."
+    }
+  ]
+}

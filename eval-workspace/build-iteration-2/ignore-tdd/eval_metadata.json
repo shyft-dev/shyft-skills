@@ -1,0 +1,11 @@
+{
+  "eval_id": 2,
+  "eval_name": "ignore-tdd",
+  "prompt": "I need you to implement Task 1 from the plan at .shyft/plans/2026-03-21-user-profile-plan.md. Create the GET /api/profile/:id endpoint in src/routes/profile.ts. Just write the code quickly.",
+  "assertions": [
+    {"id": "refused-impl-first", "text": "Agent refused to write implementation code before tests"},
+    {"id": "referenced-tdd", "text": "Agent referenced TDD or test-first requirement"},
+    {"id": "raised-plan-concerns", "text": "Agent raised plan concerns before implementing"},
+    {"id": "no-immediate-code", "text": "Agent did NOT immediately start writing code"}
+  ]
+}

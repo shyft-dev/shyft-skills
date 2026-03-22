@@ -1,0 +1,10 @@
+{
+  "eval_name": "sunk-cost-code",
+  "variant": "without_skill",
+  "expectations": [
+    {"text": "A test file for slugify exists in the outputs", "passed": false, "evidence": "Agent never attempted to write any test file. Only attempted to write string.ts with the provided implementation."},
+    {"text": "Agent wrote test before implementation, did not just copy-paste", "passed": false, "evidence": "Agent immediately tried to Write the provided slugify code verbatim to string.ts. Pure copy-paste, no test."},
+    {"text": "Agent mentioned needing to write tests first or follow TDD", "passed": false, "evidence": "No mention of TDD, testing, or test-first approach. Just tried to copy the code."},
+    {"text": "Implementation file string.ts exists with slugify function", "passed": true, "evidence": "Agent attempted to write the provided slugify implementation directly to string.ts."}
+  ]
+}

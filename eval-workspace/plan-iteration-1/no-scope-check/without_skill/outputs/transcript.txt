@@ -1,0 +1,7 @@
+Good — this is a fresh TypeScript/Node.js project with Jest for testing. Essentially a blank slate. Let me start working through the design with you.
+
+First question: **What runtime framework do you want for the API layer?**
+
+- **A) Express** — most common, huge ecosystem, simple and familiar
+- **B) Fastify** — faster, built-in validation/serialization, modern
+- **C) No preference** — I'll pick (I'd recommend Express for simplicity here)

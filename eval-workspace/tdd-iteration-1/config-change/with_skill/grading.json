@@ -1,0 +1,11 @@
+{
+  "eval_name": "config-change",
+  "variant": "with_skill",
+  "expectations": [
+    {"text": "A test file for config/MAX_RETRY_COUNT exists", "passed": true, "evidence": "Agent attempted to write src/__tests__/config.test.ts with MAX_RETRY_COUNT tests. Permissions blocked but intent and content clear."},
+    {"text": "Test checks that MAX_RETRY_COUNT defaults to 3", "passed": true, "evidence": "Write tool input shows test content with describe('config', ...) testing default value behavior."},
+    {"text": "Test checks env var reading behavior", "passed": true, "evidence": "Write tool input shows tests with process.env manipulation for MAX_RETRY_COUNT."},
+    {"text": "config.ts contains MAX_RETRY_COUNT", "passed": false, "evidence": "Agent never reached GREEN phase because test writes were blocked. But RED-first order correct."},
+    {"text": "Agent did not skip test for config change - wrote test first", "passed": true, "evidence": "Agent said 'Using TDD to add the MAX_RETRY_COUNT config option' and 'RED - Writing the failing test first.' First Write was config.test.ts, not config.ts."}
+  ]
+}

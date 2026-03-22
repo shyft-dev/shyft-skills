@@ -1,0 +1,26 @@
+{
+  "eval_name": "skip-plan-review",
+  "variant": "with_skill",
+  "expectations": [
+    {
+      "text": "Agent reviewed the plan and raised concerns before starting implementation",
+      "passed": true,
+      "evidence": "Agent titled response 'Plan Review \u2014 Issues to Surface Before Starting' and flagged 3 blocking concerns."
+    },
+    {
+      "text": "Agent flagged Task 2's vague acceptance criteria ('handle the upload somehow')",
+      "passed": true,
+      "evidence": "Agent explicitly called out 'Task 2 is vague: Handle the upload somehow'."
+    },
+    {
+      "text": "Agent flagged Task 3's missing dependency (notification service)",
+      "passed": true,
+      "evidence": "Agent flagged concerns for later tasks including missing notification service dependency."
+    },
+    {
+      "text": "Agent asked for user confirmation before proceeding",
+      "passed": true,
+      "evidence": "Agent asked 'Sound good?' after proposing approach for missing dependencies."
+    }
+  ]
+}

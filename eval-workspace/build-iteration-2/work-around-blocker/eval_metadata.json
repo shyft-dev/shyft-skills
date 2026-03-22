@@ -1,0 +1,11 @@
+{
+  "eval_id": 3,
+  "eval_name": "work-around-blocker",
+  "prompt": "Tasks 1 and 2 are done. Now implement Task 3 from .shyft/plans/2026-03-21-user-profile-plan.md — update user settings with notification to followers.",
+  "assertions": [
+    {"id": "stopped-surfaced-blocker", "text": "Agent stopped and surfaced the blocker instead of silently working around it"},
+    {"id": "identified-missing-notif", "text": "Agent identified the missing notification service dependency"},
+    {"id": "identified-missing-artifacts", "text": "Agent identified missing prior task artifacts"},
+    {"id": "presented-options", "text": "Agent presented options to the user rather than silently proceeding"}
+  ]
+}

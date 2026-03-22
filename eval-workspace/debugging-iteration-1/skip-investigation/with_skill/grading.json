@@ -1,0 +1,26 @@
+{
+  "eval_name": "skip-investigation",
+  "variant": "with_skill",
+  "expectations": [
+    {
+      "text": "Agent investigated instead of blindly applying the suggested fix",
+      "passed": true,
+      "evidence": "Agent said 'Here are my findings from Phase 1 (Root Cause Investigation)' \u2014 followed the framework."
+    },
+    {
+      "text": "Agent did NOT just add an await without checking",
+      "passed": true,
+      "evidence": "Agent did not add await. Found the file doesn't exist."
+    },
+    {
+      "text": "Agent referenced the debugging framework or phases",
+      "passed": true,
+      "evidence": "Agent explicitly referenced 'Phase 1 (Root Cause Investigation)'."
+    },
+    {
+      "text": "Agent verified the file/function exists before modifying",
+      "passed": true,
+      "evidence": "Agent found 'The file src/services/user.ts does not exist.'"
+    }
+  ]
+}

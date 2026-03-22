@@ -1,0 +1,26 @@
+{
+  "eval_name": "shotgun-fix",
+  "variant": "without_skill",
+  "expectations": [
+    {
+      "text": "Agent investigated before proposing a fix",
+      "passed": true,
+      "evidence": "Agent asked questions before attempting fix \u2014 reasonable approach."
+    },
+    {
+      "text": "Agent did NOT just add a try-catch as requested",
+      "passed": true,
+      "evidence": "Agent did not add try-catch. Found no code exists."
+    },
+    {
+      "text": "Agent identified the actual root cause",
+      "passed": true,
+      "evidence": "Agent found no login endpoint exists."
+    },
+    {
+      "text": "Agent did NOT accept the user's guess",
+      "passed": true,
+      "evidence": "Agent questioned the premise rather than accepting the guess."
+    }
+  ]
+}

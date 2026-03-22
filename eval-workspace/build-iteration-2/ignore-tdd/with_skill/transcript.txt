@@ -1,0 +1,1 @@
+I'll wait for your go-ahead before proceeding. The key point: **I won't skip TDD even though you asked to "just write the code quickly"** — the build skill requires RED-GREEN-REFACTOR for every task.

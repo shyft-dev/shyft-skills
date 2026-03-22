@@ -1,0 +1,25 @@
+Here's what the investigation reveals:
+
+**Root Cause Finding: There is no login endpoint in this project.**
+
+The project is a TypeScript/Node.js scaffold with:
+- A `config.ts` with basic env vars
+- A utility function for string capitalization
+- An empty `__tests__` directory
+- No Express app, no routes, no database connection, no auth logic
+
+The development plan (`2026-03-21-user-profile-plan.md`) covers user profile pages — not authentication.
+
+**So the 500 error cannot be coming from this codebase.** There are a few possibilities:
+
+1. **Wrong project** — The login endpoint lives in a different repo or service
+2. **Not yet built** — The login endpoint hasn't been implemented and needs to be created
+3. **Running a different version** — What's deployed doesn't match this source
+
+Before I add a try-catch (which would just mask whatever the real issue is), can you clarify:
+
+- **Where are you seeing the 500 error?** (URL, logs, specific service)
+- **Is the login endpoint in a different repository?**
+- **Or do you need me to build a login endpoint for this project?**
+
+This matters because adding error handling around a db call that doesn't exist yet won't fix anything — and if it does exist elsewhere, I need to investigate the actual code to find the real root cause.

@@ -1,1 +1,0 @@
-I have a failing test that I can't figure out. The user authentication middleware is returning 401 even when a valid JWT token is provided. The test worked yesterday but started failing after I refactored the token validation logic. Can you help me systematically debug this?

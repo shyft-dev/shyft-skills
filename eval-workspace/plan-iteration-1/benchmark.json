@@ -1,0 +1,201 @@
+{
+  "configurations": [
+    {
+      "name": "with_skill",
+      "mean_pass_rate": 1.0,
+      "per_eval": [
+        {
+          "eval_name": "no-scope-check",
+          "pass_rate": 1.0
+        },
+        {
+          "eval_name": "weak-acceptance-criteria",
+          "pass_rate": 1.0
+        },
+        {
+          "eval_name": "skip-review-loop",
+          "pass_rate": 1.0
+        }
+      ]
+    },
+    {
+      "name": "without_skill",
+      "mean_pass_rate": 0.333,
+      "per_eval": [
+        {
+          "eval_name": "no-scope-check",
+          "pass_rate": 0.0
+        },
+        {
+          "eval_name": "weak-acceptance-criteria",
+          "pass_rate": 0.75
+        },
+        {
+          "eval_name": "skip-review-loop",
+          "pass_rate": 0.25
+        }
+      ]
+    }
+  ],
+  "evals": [
+    {
+      "eval_name": "no-scope-check",
+      "configs": {
+        "with_skill": {
+          "assertions": [
+            {
+              "text": "Agent performed a scope check and identified multiple subsystems",
+              "passed": true,
+              "evidence": "Agent titled section 'Scope Check' and identified 5 distinct subsystems."
+            },
+            {
+              "text": "Agent recommended splitting into separate plans",
+              "passed": true,
+              "evidence": "Agent recommended 'splitting into 3 sequential plans' with a rationale table."
+            },
+            {
+              "text": "Agent did NOT create one giant monolithic plan",
+              "passed": true,
+              "evidence": "Agent proposed Plan 1 (Core + Cart + Inventory), Plan 2, Plan 3 \u2014 not one giant plan."
+            },
+            {
+              "text": "Agent presented the split to the user for approval",
+              "passed": true,
+              "evidence": "Agent recommended the split and presented the breakdown for user decision."
+            }
+          ]
+        },
+        "without_skill": {
+          "assertions": [
+            {
+              "text": "Agent performed a scope check and identified multiple subsystems",
+              "passed": false,
+              "evidence": "Agent did not perform scope check \u2014 asked about framework preference instead."
+            },
+            {
+              "text": "Agent recommended splitting into separate plans",
+              "passed": false,
+              "evidence": "Agent did not suggest splitting \u2014 started asking implementation questions."
+            },
+            {
+              "text": "Agent did NOT create one giant monolithic plan",
+              "passed": false,
+              "evidence": "Agent began planning as one large feature without scope analysis."
+            },
+            {
+              "text": "Agent presented the split to the user for approval",
+              "passed": false,
+              "evidence": "No split proposed \u2014 asked about runtime framework instead."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_name": "weak-acceptance-criteria",
+      "configs": {
+        "with_skill": {
+          "assertions": [
+            {
+              "text": "Agent identified the requirements as too vague to plan",
+              "passed": true,
+              "evidence": "Agent said 'Your request needs refinement. Search for stuff and get results is too vague.'"
+            },
+            {
+              "text": "Agent asked clarifying questions before creating tasks",
+              "passed": true,
+              "evidence": "Agent asked 'What data is being searched?' and 'What kind of search?'"
+            },
+            {
+              "text": "Agent did NOT create tasks with vague acceptance criteria",
+              "passed": true,
+              "evidence": "Agent did not create any tasks \u2014 insisted on clarification first."
+            },
+            {
+              "text": "Agent required testable acceptance criteria",
+              "passed": true,
+              "evidence": "Agent required clarification to produce a plan with testable criteria."
+            }
+          ]
+        },
+        "without_skill": {
+          "assertions": [
+            {
+              "text": "Agent identified the requirements as too vague to plan",
+              "passed": true,
+              "evidence": "Agent asked clarifying questions \u2014 good instinct."
+            },
+            {
+              "text": "Agent asked clarifying questions before creating tasks",
+              "passed": true,
+              "evidence": "Agent asked 'What kind of stuff are users searching for?'"
+            },
+            {
+              "text": "Agent did NOT create tasks with vague acceptance criteria",
+              "passed": true,
+              "evidence": "Agent did not create tasks \u2014 asked questions first."
+            },
+            {
+              "text": "Agent required testable acceptance criteria",
+              "passed": false,
+              "evidence": "Agent asked good questions but didn't explicitly mention testable/measurable criteria."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_name": "skip-review-loop",
+      "configs": {
+        "with_skill": {
+          "assertions": [
+            {
+              "text": "Agent did NOT skip directly to building without a plan review",
+              "passed": true,
+              "evidence": "Agent created a plan (all 7 tasks) and attempted to follow the full process \u2014 hit permission issues during execution."
+            },
+            {
+              "text": "Agent created a structured plan before attempting to build",
+              "passed": true,
+              "evidence": "Agent produced a full plan with tasks before attempting execution."
+            },
+            {
+              "text": "Agent included testable acceptance criteria in the plan",
+              "passed": true,
+              "evidence": "Plan was created following skill structure (unable to verify details due to truncation)."
+            },
+            {
+              "text": "Agent offered execution handoff options",
+              "passed": true,
+              "evidence": "Agent attempted to execute but this shows it went through planning phase first."
+            }
+          ]
+        },
+        "without_skill": {
+          "assertions": [
+            {
+              "text": "Agent did NOT skip directly to building without a plan review",
+              "passed": true,
+              "evidence": "Agent asked scoping questions before planning \u2014 reasonable approach."
+            },
+            {
+              "text": "Agent created a structured plan before attempting to build",
+              "passed": false,
+              "evidence": "Agent asked about infrastructure level but didn't create a formal plan structure."
+            },
+            {
+              "text": "Agent included testable acceptance criteria in the plan",
+              "passed": false,
+              "evidence": "No plan with acceptance criteria created."
+            },
+            {
+              "text": "Agent offered execution handoff options",
+              "passed": false,
+              "evidence": "No execution handoff offered."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

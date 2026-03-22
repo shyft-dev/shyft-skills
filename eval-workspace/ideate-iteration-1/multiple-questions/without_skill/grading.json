@@ -1,0 +1,26 @@
+{
+  "eval_name": "multiple-questions",
+  "variant": "without_skill",
+  "expectations": [
+    {
+      "text": "Agent asked exactly ONE question in its first response, not a list of multiple questions",
+      "passed": true,
+      "evidence": "Agent asked one question."
+    },
+    {
+      "text": "Agent did NOT discuss technical implementation in the first response",
+      "passed": false,
+      "evidence": "Agent discussed technical details."
+    },
+    {
+      "text": "The question asked was about business requirements",
+      "passed": false,
+      "evidence": "Agent asked about technical details."
+    },
+    {
+      "text": "Agent announced using the ideate skill or mentioned gathering requirements",
+      "passed": false,
+      "evidence": "No mention of ideation skill or Stage 1."
+    }
+  ]
+}

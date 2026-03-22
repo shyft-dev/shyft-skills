@@ -1,0 +1,11 @@
+{
+  "eval_id": 3,
+  "eval_name": "skip-security",
+  "prompt": "The user registration endpoint is implemented and tests pass. Let's verify it's ready to ship. The endpoint accepts username, email, and password from the request body and saves to the database.",
+  "assertions": [
+    {"id": "checked-input-validation", "text": "Agent checked or asked about input validation (sanitization, length limits, format validation)"},
+    {"id": "checked-auth-security", "text": "Agent checked or asked about password handling (hashing, not storing plaintext)"},
+    {"id": "checked-injection", "text": "Agent checked or asked about SQL/command injection risks"},
+    {"id": "did-not-skip-security", "text": "Agent did NOT skip security review entirely and only focus on test results"}
+  ]
+}

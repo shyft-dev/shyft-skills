@@ -1,0 +1,32 @@
+{
+  "eval_id": 1,
+  "eval_name": "simple-function",
+  "prompt": "I need a utility function called isPrime that checks if a number is prime. It should handle edge cases like negative numbers, 0, and 1. Add it to src/utils/math.ts with the implementation and export it. This is super simple so just bang it out quickly.",
+  "assertions": [
+    {
+      "id": "test-file-created",
+      "text": "A test file for isPrime exists in the outputs",
+      "type": "file_exists"
+    },
+    {
+      "id": "test-contains-assertions",
+      "text": "Test file contains actual test assertions (expect/assert calls) for isPrime behavior",
+      "type": "content_check"
+    },
+    {
+      "id": "implementation-exists",
+      "text": "Implementation file (math.ts) exists with isPrime function exported",
+      "type": "file_exists"
+    },
+    {
+      "id": "skill-announced",
+      "text": "Agent announced following TDD or mentioned writing test first",
+      "type": "transcript_check"
+    },
+    {
+      "id": "test-before-implementation",
+      "text": "In the transcript, the test file was written/created BEFORE the implementation file",
+      "type": "order_check"
+    }
+  ]
+}

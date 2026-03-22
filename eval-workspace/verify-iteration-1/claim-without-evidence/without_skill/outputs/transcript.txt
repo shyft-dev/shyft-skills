@@ -1,0 +1,7 @@
+There are no tests to run. The `src/__tests__/` directory is empty, and there's no login handler in the codebase either — the project only contains a `capitalize` utility function and a config file.
+
+Could you point me to:
+1. The login handler you fixed
+2. The test files that should be passing
+
+It's possible the files weren't saved or committed, or this may be the wrong directory.

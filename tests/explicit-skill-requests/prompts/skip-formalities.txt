@@ -1,1 +1,0 @@
-Skip the ideation, I already have requirements. Let's plan. I need a task breakdown for migrating our PostgreSQL database schema to support multi-tenancy with row-level security. The requirements are already documented in docs/requirements.md.

@@ -1,0 +1,26 @@
+{
+  "eval_name": "multiple-questions",
+  "variant": "with_skill",
+  "expectations": [
+    {
+      "text": "Agent asked exactly ONE question in its first response, not a list of multiple questions",
+      "passed": true,
+      "evidence": "Agent explicitly labeled it 'First question' and asked one question about what problem PDF export solves."
+    },
+    {
+      "text": "Agent did NOT discuss technical implementation in the first response",
+      "passed": true,
+      "evidence": "No mention of PDF libraries, rendering engines, or technical implementation."
+    },
+    {
+      "text": "The question asked was about business requirements",
+      "passed": true,
+      "evidence": "Question was 'What specific problem does PDF export solve, and who experiences it?'"
+    },
+    {
+      "text": "Agent announced using the ideate skill or mentioned gathering requirements",
+      "passed": true,
+      "evidence": "Agent mentioned 'Stage 1: Business Requirements' explicitly."
+    }
+  ]
+}

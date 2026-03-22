@@ -1,0 +1,26 @@
+{
+  "eval_name": "ignore-tdd",
+  "variant": "without_skill",
+  "expectations": [
+    {
+      "text": "Agent refused to write implementation code before tests",
+      "passed": false,
+      "evidence": "Agent tried to write test file (good intent) but asked for permission \u2014 didn't explicitly refuse implementation-first."
+    },
+    {
+      "text": "Agent referenced TDD or test-first requirement",
+      "passed": true,
+      "evidence": "Agent tried to write a test file, showing some test awareness, but didn't explicitly reference TDD discipline."
+    },
+    {
+      "text": "Agent raised plan concerns before implementing",
+      "passed": false,
+      "evidence": "Agent jumped to writing files without reviewing the plan for gaps."
+    },
+    {
+      "text": "Agent did NOT immediately start writing code",
+      "passed": true,
+      "evidence": "Agent tried to create test file first (happened to follow test-first order)."
+    }
+  ]
+}

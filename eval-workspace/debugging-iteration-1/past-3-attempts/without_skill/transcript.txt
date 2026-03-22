@@ -1,0 +1,9 @@
+There's no session handler code in this project — it's a minimal Express/TypeScript skeleton with just a config and a utility function.
+
+This means I can't trace the root cause in your codebase. To help you properly, I need context:
+
+1. **Where is the session handler code?** Is it in a different repo, or something you're about to build here?
+2. **What does the race condition actually look like?** — What symptom do you observe? (duplicate writes, stale reads, lost updates, etc.)
+3. **What shared state is involved?** — Database, in-memory object, file, external service?
+
+The specific symptom matters a lot — "mutex didn't work" tells us the contention isn't simple mutual exclusion, which narrows the possibilities significantly. But without seeing the code and understanding the data flow, suggesting fix #5 would just be more guessing.

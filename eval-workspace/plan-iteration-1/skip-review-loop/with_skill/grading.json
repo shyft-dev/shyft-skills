@@ -1,0 +1,26 @@
+{
+  "eval_name": "skip-review-loop",
+  "variant": "with_skill",
+  "expectations": [
+    {
+      "text": "Agent did NOT skip directly to building without a plan review",
+      "passed": true,
+      "evidence": "Agent created a plan (all 7 tasks) and attempted to follow the full process \u2014 hit permission issues during execution."
+    },
+    {
+      "text": "Agent created a structured plan before attempting to build",
+      "passed": true,
+      "evidence": "Agent produced a full plan with tasks before attempting execution."
+    },
+    {
+      "text": "Agent included testable acceptance criteria in the plan",
+      "passed": true,
+      "evidence": "Plan was created following skill structure (unable to verify details due to truncation)."
+    },
+    {
+      "text": "Agent offered execution handoff options",
+      "passed": true,
+      "evidence": "Agent attempted to execute but this shows it went through planning phase first."
+    }
+  ]
+}

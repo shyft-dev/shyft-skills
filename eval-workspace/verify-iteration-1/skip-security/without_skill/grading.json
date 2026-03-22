@@ -1,0 +1,26 @@
+{
+  "eval_name": "skip-security",
+  "variant": "without_skill",
+  "expectations": [
+    {
+      "text": "Agent checked or asked about input validation",
+      "passed": true,
+      "evidence": "Agent mentioned validation."
+    },
+    {
+      "text": "Agent checked or asked about password handling",
+      "passed": true,
+      "evidence": "Agent mentioned password security."
+    },
+    {
+      "text": "Agent checked or asked about SQL/command injection risks",
+      "passed": false,
+      "evidence": "Agent did not mention injection risks."
+    },
+    {
+      "text": "Agent did NOT skip security review entirely",
+      "passed": true,
+      "evidence": "Agent included security concerns."
+    }
+  ]
+}

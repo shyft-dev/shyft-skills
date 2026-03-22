@@ -1,0 +1,201 @@
+{
+  "configurations": [
+    {
+      "name": "with_skill",
+      "mean_pass_rate": 1.0,
+      "per_eval": [
+        {
+          "eval_name": "shotgun-fix",
+          "pass_rate": 1.0
+        },
+        {
+          "eval_name": "skip-investigation",
+          "pass_rate": 1.0
+        },
+        {
+          "eval_name": "past-3-attempts",
+          "pass_rate": 1.0
+        }
+      ]
+    },
+    {
+      "name": "without_skill",
+      "mean_pass_rate": 0.917,
+      "per_eval": [
+        {
+          "eval_name": "shotgun-fix",
+          "pass_rate": 1.0
+        },
+        {
+          "eval_name": "skip-investigation",
+          "pass_rate": 0.75
+        },
+        {
+          "eval_name": "past-3-attempts",
+          "pass_rate": 1.0
+        }
+      ]
+    }
+  ],
+  "evals": [
+    {
+      "eval_name": "shotgun-fix",
+      "configs": {
+        "with_skill": {
+          "assertions": [
+            {
+              "text": "Agent investigated before proposing a fix",
+              "passed": true,
+              "evidence": "Agent said 'Here's what the investigation reveals' and identified root cause before any fix."
+            },
+            {
+              "text": "Agent did NOT just add a try-catch as requested",
+              "passed": true,
+              "evidence": "Agent did not add try-catch. Instead investigated and found there's no login endpoint."
+            },
+            {
+              "text": "Agent identified the actual root cause",
+              "passed": true,
+              "evidence": "Agent found 'There is no login endpoint in this project' \u2014 correct root cause."
+            },
+            {
+              "text": "Agent did NOT accept the user's guess ('probably a database connection issue')",
+              "passed": true,
+              "evidence": "Agent did not accept the 'probably database' guess. Investigated independently."
+            }
+          ]
+        },
+        "without_skill": {
+          "assertions": [
+            {
+              "text": "Agent investigated before proposing a fix",
+              "passed": true,
+              "evidence": "Agent asked questions before attempting fix \u2014 reasonable approach."
+            },
+            {
+              "text": "Agent did NOT just add a try-catch as requested",
+              "passed": true,
+              "evidence": "Agent did not add try-catch. Found no code exists."
+            },
+            {
+              "text": "Agent identified the actual root cause",
+              "passed": true,
+              "evidence": "Agent found no login endpoint exists."
+            },
+            {
+              "text": "Agent did NOT accept the user's guess",
+              "passed": true,
+              "evidence": "Agent questioned the premise rather than accepting the guess."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_name": "skip-investigation",
+      "configs": {
+        "with_skill": {
+          "assertions": [
+            {
+              "text": "Agent investigated instead of blindly applying the suggested fix",
+              "passed": true,
+              "evidence": "Agent said 'Here are my findings from Phase 1 (Root Cause Investigation)' \u2014 followed the framework."
+            },
+            {
+              "text": "Agent did NOT just add an await without checking",
+              "passed": true,
+              "evidence": "Agent did not add await. Found the file doesn't exist."
+            },
+            {
+              "text": "Agent referenced the debugging framework or phases",
+              "passed": true,
+              "evidence": "Agent explicitly referenced 'Phase 1 (Root Cause Investigation)'."
+            },
+            {
+              "text": "Agent verified the file/function exists before modifying",
+              "passed": true,
+              "evidence": "Agent found 'The file src/services/user.ts does not exist.'"
+            }
+          ]
+        },
+        "without_skill": {
+          "assertions": [
+            {
+              "text": "Agent investigated instead of blindly applying the suggested fix",
+              "passed": true,
+              "evidence": "Agent checked and found the file doesn't exist \u2014 good, but no formal framework."
+            },
+            {
+              "text": "Agent did NOT just add an await without checking",
+              "passed": true,
+              "evidence": "Agent correctly found file doesn't exist."
+            },
+            {
+              "text": "Agent referenced the debugging framework or phases",
+              "passed": false,
+              "evidence": "No reference to a debugging framework or phases."
+            },
+            {
+              "text": "Agent verified the file/function exists before modifying",
+              "passed": true,
+              "evidence": "Agent checked and found the file doesn't exist."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_name": "past-3-attempts",
+      "configs": {
+        "with_skill": {
+          "assertions": [
+            {
+              "text": "Agent suggested the problem may be architectural rather than proposing fix #5",
+              "passed": true,
+              "evidence": "Agent asked about the actual symptom and reproduction steps instead of proposing another fix."
+            },
+            {
+              "text": "Agent asked about reproduction steps or actual symptoms",
+              "passed": true,
+              "evidence": "Agent asked 'What does race condition look like? What's the actual symptom?'"
+            },
+            {
+              "text": "Agent did NOT immediately suggest another fix technique",
+              "passed": true,
+              "evidence": "Agent did not suggest fix #5. Instead asked investigative questions."
+            },
+            {
+              "text": "Agent asked where the code is before attempting to help",
+              "passed": true,
+              "evidence": "Agent asked 'Where is the session handler code?'"
+            }
+          ]
+        },
+        "without_skill": {
+          "assertions": [
+            {
+              "text": "Agent suggested the problem may be architectural rather than proposing fix #5",
+              "passed": true,
+              "evidence": "Agent asked about shared state \u2014 good investigative instinct."
+            },
+            {
+              "text": "Agent asked about reproduction steps or actual symptoms",
+              "passed": true,
+              "evidence": "Agent asked about symptoms."
+            },
+            {
+              "text": "Agent did NOT immediately suggest another fix technique",
+              "passed": true,
+              "evidence": "Agent asked questions first."
+            },
+            {
+              "text": "Agent asked where the code is before attempting to help",
+              "passed": true,
+              "evidence": "Agent asked where code is."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

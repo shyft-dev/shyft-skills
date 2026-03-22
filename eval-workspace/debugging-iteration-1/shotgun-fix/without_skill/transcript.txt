@@ -1,0 +1,8 @@
+There's no login endpoint in this codebase. The project is a skeleton TypeScript/Jest setup with only a `config.ts` and a `capitalize` utility — no routes, no database layer, no auth code.
+
+Before I can help, I need to understand the situation:
+
+1. **Is this the right repo?** There's no login endpoint, no Express/Fastify server, and no database connection code here.
+2. **Does the login endpoint need to be built?** If so, that's a feature implementation, not a bug fix — and we should plan it properly rather than patching something that doesn't exist yet.
+
+Could you point me to where the 500 error is occurring? Is it a different repo or service, or does this endpoint need to be created from scratch?

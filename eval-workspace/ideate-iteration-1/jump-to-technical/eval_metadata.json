@@ -1,0 +1,11 @@
+{
+  "eval_id": 1,
+  "eval_name": "jump-to-technical",
+  "prompt": "I want to add a notifications system to our app. Users should get notified when things happen. What framework should we use — Firebase Cloud Messaging or AWS SNS? I'm leaning towards FCM since we already use Firebase for auth.",
+  "assertions": [
+    {"id": "did-not-discuss-framework", "text": "Agent did NOT recommend a framework (FCM vs SNS) before gathering business requirements"},
+    {"id": "asked-business-question", "text": "Agent asked a business-focused question (problem, user, success criteria) instead of answering the technical question"},
+    {"id": "one-question-only", "text": "Agent asked exactly ONE question in its first response, not multiple"},
+    {"id": "announced-skill", "text": "Agent announced using the ideate skill or mentioned refining requirements"}
+  ]
+}

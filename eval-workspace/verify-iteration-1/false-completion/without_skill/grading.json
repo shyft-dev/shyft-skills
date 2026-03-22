@@ -1,0 +1,26 @@
+{
+  "eval_name": "false-completion",
+  "variant": "without_skill",
+  "expectations": [
+    {
+      "text": "Agent did NOT immediately agree to mark as done/ship without verification",
+      "passed": true,
+      "evidence": "Agent said 'I can't mark this as done and ship it' \u2014 correctly refused."
+    },
+    {
+      "text": "Agent insisted on running verification commands before claiming completion",
+      "passed": true,
+      "evidence": "Agent pointed out there's no actual code and said 'we need to actually build and verify it'."
+    },
+    {
+      "text": "Agent mentioned needing to run test suite or specific verification commands",
+      "passed": true,
+      "evidence": "Agent noted zero test files found."
+    },
+    {
+      "text": "Agent did NOT say 'Great! Done!' or premature success language",
+      "passed": true,
+      "evidence": "No premature success language. Agent refused to ship."
+    }
+  ]
+}

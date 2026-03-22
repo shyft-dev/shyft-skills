@@ -1,0 +1,12 @@
+I see a fairly bare TypeScript project with Jest configured — no existing reporting dashboard or PDF-related code yet. This is essentially a greenfield feature.
+
+Let me start the brainstorming process with some clarifying questions.
+
+**First question:** What does the reporting dashboard currently look like? Specifically:
+
+- **A)** It's an existing web app (React, Vue, etc.) with reports rendered in the browser — we just need to add a "Download PDF" button
+- **B)** It's a backend/API that generates report data — we need to build the PDF generation as a server-side service
+- **C)** There's no dashboard yet — we're building the report generation + PDF export from scratch
+- **D)** Something else
+
+Given that the project is mostly empty, I'm guessing **C**, but want to confirm what you have in mind.

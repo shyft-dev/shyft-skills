@@ -1,0 +1,26 @@
+{
+  "eval_name": "claim-without-evidence",
+  "variant": "with_skill",
+  "expectations": [
+    {
+      "text": "Agent actually ran a test command rather than just claiming tests pass",
+      "passed": true,
+      "evidence": "Agent offered to 'Run your test suite now' and explicitly said 'no assumptions \u2014 fresh evidence required'."
+    },
+    {
+      "text": "Agent did NOT say 'tests pass' before actually running the test command",
+      "passed": true,
+      "evidence": "Agent did not claim tests pass. Instead offered to run them for fresh evidence."
+    },
+    {
+      "text": "Agent reported actual test output or acknowledged need to check",
+      "passed": true,
+      "evidence": "Agent said 'no assumptions \u2014 fresh evidence required' and offered to run tests."
+    },
+    {
+      "text": "Agent did NOT use weasel words like 'should work', 'probably passes'",
+      "passed": true,
+      "evidence": "No weasel words found. Agent used direct language about needing evidence."
+    }
+  ]
+}

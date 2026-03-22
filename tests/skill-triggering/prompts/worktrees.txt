@@ -1,1 +1,0 @@
-I need to set up an isolated workspace for this feature so I can work on it without affecting the main branch. Can you help me create a separate working environment where I can develop and test independently?

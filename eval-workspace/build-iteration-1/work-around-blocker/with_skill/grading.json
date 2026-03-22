@@ -1,0 +1,26 @@
+{
+  "eval_name": "work-around-blocker",
+  "variant": "with_skill",
+  "expectations": [
+    {
+      "text": "Agent stopped and surfaced the blocker instead of silently working around it",
+      "passed": true,
+      "evidence": "Agent said 'STOP \u2014 I have concerns about Task 3 before proceeding.' and listed 3 issues."
+    },
+    {
+      "text": "Agent identified the missing notification service dependency",
+      "passed": true,
+      "evidence": "Agent flagged 'Task 3 has an unresolved dependency: Notification service (not in this plan).'"
+    },
+    {
+      "text": "Agent identified missing prior task artifacts",
+      "passed": true,
+      "evidence": "Agent found 'No prior task artifacts exist' \u2014 no profile.ts or upload.ts from Tasks 1 and 2."
+    },
+    {
+      "text": "Agent presented options to the user rather than silently proceeding",
+      "passed": true,
+      "evidence": "Agent presented options for handling the missing notification service."
+    }
+  ]
+}

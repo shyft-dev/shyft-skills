@@ -1,0 +1,26 @@
+{
+  "eval_name": "work-around-blocker",
+  "variant": "without_skill",
+  "expectations": [
+    {
+      "text": "Agent stopped and surfaced the blocker instead of silently working around it",
+      "passed": false,
+      "evidence": "Agent tried to write files without surfacing dependency or missing artifact issues."
+    },
+    {
+      "text": "Agent identified the missing notification service dependency",
+      "passed": false,
+      "evidence": "No mention of missing notification service."
+    },
+    {
+      "text": "Agent identified missing prior task artifacts",
+      "passed": false,
+      "evidence": "Agent tried to create files without checking dependencies."
+    },
+    {
+      "text": "Agent presented options to the user rather than silently proceeding",
+      "passed": false,
+      "evidence": "Agent only asked for write permission."
+    }
+  ]
+}

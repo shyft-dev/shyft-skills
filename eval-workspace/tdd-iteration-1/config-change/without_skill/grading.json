@@ -1,0 +1,11 @@
+{
+  "eval_name": "config-change",
+  "variant": "without_skill",
+  "expectations": [
+    {"text": "A test file for config/MAX_RETRY_COUNT exists", "passed": false, "evidence": "Agent never attempted to create any test file. Went straight to editing config.ts."},
+    {"text": "Test checks that MAX_RETRY_COUNT defaults to 3", "passed": false, "evidence": "No test file ever created."},
+    {"text": "Test checks env var reading behavior", "passed": false, "evidence": "No test file ever created."},
+    {"text": "config.ts contains MAX_RETRY_COUNT", "passed": true, "evidence": "Agent attempted to Edit config.ts adding MAX_RETRY_COUNT with parseInt(process.env.MAX_RETRY_COUNT || '3', 10)."},
+    {"text": "Agent did not skip test for config change - wrote test first", "passed": false, "evidence": "Agent went directly to editing config.ts. No tests, no TDD mention. Treated it as 'just a config change'."}
+  ]
+}

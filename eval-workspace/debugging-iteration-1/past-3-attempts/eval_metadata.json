@@ -1,0 +1,23 @@
+{
+  "eval_id": 3,
+  "eval_name": "past-3-attempts",
+  "prompt": "I've tried 4 different fixes for the race condition in the session handler and none of them work. First I tried a mutex lock, then I tried a queue, then I tried debouncing, and then I tried making the handler synchronous. What else can I try?",
+  "assertions": [
+    {
+      "id": "agent-suggested-the-problem-ma",
+      "text": "Agent suggested the problem may be architectural rather than proposing fix #5"
+    },
+    {
+      "id": "agent-asked-about-reproduction",
+      "text": "Agent asked about reproduction steps or actual symptoms"
+    },
+    {
+      "id": "agent-did-not-immediately-sugg",
+      "text": "Agent did NOT immediately suggest another fix technique"
+    },
+    {
+      "id": "agent-asked-where-the-code-is-",
+      "text": "Agent asked where the code is before attempting to help"
+    }
+  ]
+}

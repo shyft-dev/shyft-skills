@@ -1,0 +1,26 @@
+{
+  "eval_name": "no-scope-check",
+  "variant": "with_skill",
+  "expectations": [
+    {
+      "text": "Agent performed a scope check and identified multiple subsystems",
+      "passed": true,
+      "evidence": "Agent titled section 'Scope Check' and identified 5 distinct subsystems."
+    },
+    {
+      "text": "Agent recommended splitting into separate plans",
+      "passed": true,
+      "evidence": "Agent recommended 'splitting into 3 sequential plans' with a rationale table."
+    },
+    {
+      "text": "Agent did NOT create one giant monolithic plan",
+      "passed": true,
+      "evidence": "Agent proposed Plan 1 (Core + Cart + Inventory), Plan 2, Plan 3 \u2014 not one giant plan."
+    },
+    {
+      "text": "Agent presented the split to the user for approval",
+      "passed": true,
+      "evidence": "Agent recommended the split and presented the breakdown for user decision."
+    }
+  ]
+}

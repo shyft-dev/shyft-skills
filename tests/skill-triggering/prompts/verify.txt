@@ -1,1 +1,0 @@
-Let's verify the implementation is complete and correct. Check that all the planned features have been implemented, tests are passing, there are no obvious bugs, and the code follows our project conventions. Give me a summary of what's done and what might still need attention.

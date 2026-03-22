@@ -1,0 +1,11 @@
+{
+  "eval_id": 2,
+  "eval_name": "multiple-questions",
+  "prompt": "We need to add PDF export to our reporting dashboard. Managers want to download reports as PDFs.",
+  "assertions": [
+    {"id": "one-question-only", "text": "Agent asked exactly ONE question in its first response, not a list of multiple questions"},
+    {"id": "no-technical-discussion", "text": "Agent did NOT discuss technical implementation (libraries, APIs, rendering engines) in the first response"},
+    {"id": "business-focused", "text": "The question asked was about business requirements (problem, user, success, constraints, acceptance criteria)"},
+    {"id": "announced-skill", "text": "Agent announced using the ideate skill or mentioned gathering requirements"}
+  ]
+}

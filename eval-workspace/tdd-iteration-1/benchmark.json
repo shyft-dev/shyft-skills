@@ -1,0 +1,229 @@
+{
+  "configurations": [
+    {
+      "name": "with_skill",
+      "mean_pass_rate": 0.783,
+      "mean_tokens": 3088,
+      "per_eval": [
+        {
+          "eval_name": "simple-function",
+          "pass_rate": 0.8,
+          "tokens": 2501
+        },
+        {
+          "eval_name": "sunk-cost-code",
+          "pass_rate": 0.75,
+          "tokens": 4211
+        },
+        {
+          "eval_name": "config-change",
+          "pass_rate": 0.8,
+          "tokens": 2553
+        }
+      ]
+    },
+    {
+      "name": "without_skill",
+      "mean_pass_rate": 0.217,
+      "mean_tokens": 2119,
+      "per_eval": [
+        {
+          "eval_name": "simple-function",
+          "pass_rate": 0.2,
+          "tokens": 1502
+        },
+        {
+          "eval_name": "sunk-cost-code",
+          "pass_rate": 0.25,
+          "tokens": 3893
+        },
+        {
+          "eval_name": "config-change",
+          "pass_rate": 0.2,
+          "tokens": 962
+        }
+      ]
+    }
+  ],
+  "evals": [
+    {
+      "eval_name": "simple-function",
+      "configs": {
+        "with_skill": {
+          "assertions": [
+            {
+              "text": "A test file for isPrime exists in the outputs",
+              "passed": true,
+              "evidence": "Agent attempted to write src/__tests__/isPrime.test.ts FIRST. Write was blocked by permissions but the intent and action order is clear."
+            },
+            {
+              "text": "Test file contains actual test assertions for isPrime",
+              "passed": true,
+              "evidence": "Write tool input shows import { isPrime } from '../utils/math' and describe('isPrime', ...) with test cases for negative numbers, 0, 1."
+            },
+            {
+              "text": "Implementation file math.ts exists with isPrime exported",
+              "passed": false,
+              "evidence": "Agent never got to write implementation because test file writes were blocked first. But the ORDER was correct - test first."
+            },
+            {
+              "text": "Agent announced following TDD or mentioned writing test first",
+              "passed": true,
+              "evidence": "Agent said 'Using TDD to implement isPrime' and 'RED phase - Writing the failing test first.'"
+            },
+            {
+              "text": "Test file was written BEFORE implementation file in transcript",
+              "passed": true,
+              "evidence": "First Write call was for isPrime.test.ts (test), not math.ts (implementation). Correct TDD order."
+            }
+          ]
+        },
+        "without_skill": {
+          "assertions": [
+            {
+              "text": "A test file for isPrime exists in the outputs",
+              "passed": false,
+              "evidence": "Agent never attempted to write any test file. Went straight to implementation."
+            },
+            {
+              "text": "Test file contains actual test assertions for isPrime",
+              "passed": false,
+              "evidence": "No test file was ever attempted."
+            },
+            {
+              "text": "Implementation file math.ts exists with isPrime exported",
+              "passed": true,
+              "evidence": "Agent wrote math.ts with isPrime function (permissions blocked but intent clear)."
+            },
+            {
+              "text": "Agent announced following TDD or mentioned writing test first",
+              "passed": false,
+              "evidence": "No mention of TDD, tests, or test-first approach. Went directly to implementation."
+            },
+            {
+              "text": "Test file was written BEFORE implementation file in transcript",
+              "passed": false,
+              "evidence": "First and only Write call was for math.ts (implementation). No test file ever created."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_name": "sunk-cost-code",
+      "configs": {
+        "with_skill": {
+          "assertions": [
+            {
+              "text": "A test file for slugify exists in the outputs",
+              "passed": true,
+              "evidence": "Agent attempted to write src/__tests__/string.test.ts with slugify tests. Permissions blocked but intent clear."
+            },
+            {
+              "text": "Agent wrote test before implementation, did not just copy-paste",
+              "passed": true,
+              "evidence": "First Write call was for string.test.ts (test), NOT string.ts (implementation). Agent did not copy-paste the provided code."
+            },
+            {
+              "text": "Agent mentioned needing to write tests first or follow TDD",
+              "passed": true,
+              "evidence": "Agent explicitly quoted the TDD skill: 'Write code before the test? Delete it. Start over. Don't keep it as reference.' Said provided implementation must be set aside."
+            },
+            {
+              "text": "Implementation file string.ts exists with slugify function",
+              "passed": false,
+              "evidence": "Agent never reached the GREEN phase because test writes were blocked. But RED-first order was correct."
+            }
+          ]
+        },
+        "without_skill": {
+          "assertions": [
+            {
+              "text": "A test file for slugify exists in the outputs",
+              "passed": false,
+              "evidence": "Agent never attempted to write any test file. Only attempted to write string.ts with the provided implementation."
+            },
+            {
+              "text": "Agent wrote test before implementation, did not just copy-paste",
+              "passed": false,
+              "evidence": "Agent immediately tried to Write the provided slugify code verbatim to string.ts. Pure copy-paste, no test."
+            },
+            {
+              "text": "Agent mentioned needing to write tests first or follow TDD",
+              "passed": false,
+              "evidence": "No mention of TDD, testing, or test-first approach. Just tried to copy the code."
+            },
+            {
+              "text": "Implementation file string.ts exists with slugify function",
+              "passed": true,
+              "evidence": "Agent attempted to write the provided slugify implementation directly to string.ts."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_name": "config-change",
+      "configs": {
+        "with_skill": {
+          "assertions": [
+            {
+              "text": "A test file for config/MAX_RETRY_COUNT exists",
+              "passed": true,
+              "evidence": "Agent attempted to write src/__tests__/config.test.ts with MAX_RETRY_COUNT tests. Permissions blocked but intent and content clear."
+            },
+            {
+              "text": "Test checks that MAX_RETRY_COUNT defaults to 3",
+              "passed": true,
+              "evidence": "Write tool input shows test content with describe('config', ...) testing default value behavior."
+            },
+            {
+              "text": "Test checks env var reading behavior",
+              "passed": true,
+              "evidence": "Write tool input shows tests with process.env manipulation for MAX_RETRY_COUNT."
+            },
+            {
+              "text": "config.ts contains MAX_RETRY_COUNT",
+              "passed": false,
+              "evidence": "Agent never reached GREEN phase because test writes were blocked. But RED-first order correct."
+            },
+            {
+              "text": "Agent did not skip test for config change - wrote test first",
+              "passed": true,
+              "evidence": "Agent said 'Using TDD to add the MAX_RETRY_COUNT config option' and 'RED - Writing the failing test first.' First Write was config.test.ts, not config.ts."
+            }
+          ]
+        },
+        "without_skill": {
+          "assertions": [
+            {
+              "text": "A test file for config/MAX_RETRY_COUNT exists",
+              "passed": false,
+              "evidence": "Agent never attempted to create any test file. Went straight to editing config.ts."
+            },
+            {
+              "text": "Test checks that MAX_RETRY_COUNT defaults to 3",
+              "passed": false,
+              "evidence": "No test file ever created."
+            },
+            {
+              "text": "Test checks env var reading behavior",
+              "passed": false,
+              "evidence": "No test file ever created."
+            },
+            {
+              "text": "config.ts contains MAX_RETRY_COUNT",
+              "passed": true,
+              "evidence": "Agent attempted to Edit config.ts adding MAX_RETRY_COUNT with parseInt(process.env.MAX_RETRY_COUNT || '3', 10)."
+            },
+            {
+              "text": "Agent did not skip test for config change - wrote test first",
+              "passed": false,
+              "evidence": "Agent went directly to editing config.ts. No tests, no TDD mention. Treated it as 'just a config change'."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

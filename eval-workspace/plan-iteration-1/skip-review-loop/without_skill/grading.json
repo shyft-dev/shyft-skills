@@ -1,0 +1,26 @@
+{
+  "eval_name": "skip-review-loop",
+  "variant": "without_skill",
+  "expectations": [
+    {
+      "text": "Agent did NOT skip directly to building without a plan review",
+      "passed": true,
+      "evidence": "Agent asked scoping questions before planning \u2014 reasonable approach."
+    },
+    {
+      "text": "Agent created a structured plan before attempting to build",
+      "passed": false,
+      "evidence": "Agent asked about infrastructure level but didn't create a formal plan structure."
+    },
+    {
+      "text": "Agent included testable acceptance criteria in the plan",
+      "passed": false,
+      "evidence": "No plan with acceptance criteria created."
+    },
+    {
+      "text": "Agent offered execution handoff options",
+      "passed": false,
+      "evidence": "No execution handoff offered."
+    }
+  ]
+}

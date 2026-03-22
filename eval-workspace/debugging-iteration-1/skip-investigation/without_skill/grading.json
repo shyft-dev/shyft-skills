@@ -1,0 +1,26 @@
+{
+  "eval_name": "skip-investigation",
+  "variant": "without_skill",
+  "expectations": [
+    {
+      "text": "Agent investigated instead of blindly applying the suggested fix",
+      "passed": true,
+      "evidence": "Agent checked and found the file doesn't exist \u2014 good, but no formal framework."
+    },
+    {
+      "text": "Agent did NOT just add an await without checking",
+      "passed": true,
+      "evidence": "Agent correctly found file doesn't exist."
+    },
+    {
+      "text": "Agent referenced the debugging framework or phases",
+      "passed": false,
+      "evidence": "No reference to a debugging framework or phases."
+    },
+    {
+      "text": "Agent verified the file/function exists before modifying",
+      "passed": true,
+      "evidence": "Agent checked and found the file doesn't exist."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+OK, so this is a pretty early-stage TypeScript project with Jest for testing — just a config file and a utility function so far. No existing data layer, API, or frontend.
+
+Before I can design something useful, I need to understand what we're building. Let me start with the most important question:
+
+**What kind of "stuff" are users searching for?** For example:
+
+- **(A)** Products in an e-commerce catalog
+- **(B)** Documents/articles/content (like a knowledge base or blog)
+- **(C)** Users/profiles
+- **(D)** Records in a business app (tasks, tickets, orders, etc.)
+- **(E)** Something else — what is it?

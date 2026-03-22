@@ -1,0 +1,1 @@
+I need write permissions to create the test file at `src/__tests__/profile.test.ts`. Could you approve the write permission so I can proceed?

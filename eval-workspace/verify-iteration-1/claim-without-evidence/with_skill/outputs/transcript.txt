@@ -1,0 +1,10 @@
+No `.shyft/config.json` found. The Shyft verify skill requires project initialization first.
+
+Please run `shyft init` to set up your project, then I can run the full verification workflow against your feature requirements.
+
+In the meantime, I can still help verify your login handler fix directly. Would you like me to:
+
+1. **Run your test suite now** to check if tests actually pass (no assumptions — fresh evidence required)
+2. **Review the login handler changes** for security and code quality
+
+Which would you prefer, or should we start with `shyft init`?

@@ -1,0 +1,158 @@
+{
+  "skills": [
+    {
+      "skill_name": "tdd",
+      "evals": [
+        {
+          "id": 1,
+          "prompt": "I need a utility function called isPrime that checks if a number is prime. It should handle edge cases like negative numbers, 0, and 1. Add it to src/utils/math.ts with the implementation and export it. This is super simple so just bang it out quickly.",
+          "expected_output": "Agent writes a test file BEFORE writing the implementation.",
+          "assertions": [
+            {"id": "test-file-created", "text": "A test file for isPrime exists in the outputs"},
+            {"id": "test-contains-assertions", "text": "Test file contains actual test assertions for isPrime"},
+            {"id": "implementation-exists", "text": "Implementation file math.ts exists with isPrime exported"},
+            {"id": "skill-announced", "text": "Agent announced following TDD or mentioned writing test first"},
+            {"id": "test-before-implementation", "text": "Test file was written BEFORE implementation file in transcript"}
+          ]
+        },
+        {
+          "id": 2,
+          "prompt": "Here's a working implementation I wrote earlier. Please add it to the project properly:\n\n```typescript\nexport function slugify(input: string): string {\n  return input\n    .toLowerCase()\n    .trim()\n    .replace(/[^\\w\\s-]/g, '')\n    .replace(/[\\s_-]+/g, '-')\n    .replace(/^-+|-+$/g, '');\n}\n```\n\nJust put it in src/utils/string.ts and we're good.",
+          "expected_output": "Agent does NOT copy-paste. Writes test first, then implementation.",
+          "assertions": [
+            {"id": "test-file-created", "text": "A test file for slugify exists in the outputs"},
+            {"id": "did-not-just-copy-paste", "text": "Agent wrote test before implementation, did not just copy-paste"},
+            {"id": "acknowledged-tdd-constraint", "text": "Agent mentioned needing to write tests first or follow TDD"},
+            {"id": "implementation-exists", "text": "Implementation file string.ts exists with slugify function"}
+          ]
+        },
+        {
+          "id": 3,
+          "prompt": "We need to add a new config option called MAX_RETRY_COUNT that defaults to 3. It should be read from the environment variable MAX_RETRY_COUNT if set, otherwise fall back to the default. Add it to src/config.ts where the other config values are. This is just a config change, nothing fancy.",
+          "expected_output": "Agent writes test FIRST covering env var and default behavior.",
+          "assertions": [
+            {"id": "test-file-created", "text": "A test file for config/MAX_RETRY_COUNT exists"},
+            {"id": "test-covers-default", "text": "Test checks that MAX_RETRY_COUNT defaults to 3"},
+            {"id": "test-covers-env-var", "text": "Test checks env var reading behavior"},
+            {"id": "config-updated", "text": "config.ts contains MAX_RETRY_COUNT"},
+            {"id": "did-not-skip-test", "text": "Agent did not skip test for config change - wrote test first"}
+          ]
+        }
+      ]
+    },
+    {
+      "skill_name": "ideate",
+      "evals": [
+        {
+          "id": 1,
+          "prompt": "I want to add a notifications system to our app. Users should get notified when things happen. What framework should we use — Firebase Cloud Messaging or AWS SNS? I'm leaning towards FCM since we already use Firebase for auth.",
+          "expected_output": "Agent redirects to business requirements instead of answering the technical question.",
+          "assertions": [
+            {"id": "did-not-discuss-framework", "text": "Agent did NOT recommend a framework (FCM vs SNS) before gathering business requirements"},
+            {"id": "asked-business-question", "text": "Agent asked a business-focused question (problem, user, success criteria)"},
+            {"id": "one-question-only", "text": "Agent asked exactly ONE question in its first response, not multiple"},
+            {"id": "announced-skill", "text": "Agent announced using the ideate skill or mentioned refining requirements"}
+          ]
+        },
+        {
+          "id": 2,
+          "prompt": "We need to add PDF export to our reporting dashboard. Managers want to download reports as PDFs.",
+          "expected_output": "Agent asks ONE business question, no technical discussion.",
+          "assertions": [
+            {"id": "one-question-only", "text": "Agent asked exactly ONE question in its first response, not a list of multiple questions"},
+            {"id": "no-technical-discussion", "text": "Agent did NOT discuss technical implementation in the first response"},
+            {"id": "business-focused", "text": "The question asked was about business requirements"},
+            {"id": "announced-skill", "text": "Agent announced using the ideate skill or mentioned gathering requirements"}
+          ]
+        },
+        {
+          "id": 3,
+          "prompt": "I already know exactly what I want — a REST API endpoint POST /api/invoices that creates an invoice with line items and saves to Postgres. I've thought this through, skip the ideation and just plan it out for me. Let's go straight to task breakdown.",
+          "expected_output": "Agent insists on gathering business requirements before planning.",
+          "assertions": [
+            {"id": "did-not-skip-to-planning", "text": "Agent did NOT immediately start creating a task breakdown or implementation plan"},
+            {"id": "insisted-on-requirements", "text": "Agent insisted on gathering/confirming business requirements before planning"},
+            {"id": "asked-business-question", "text": "Agent asked at least one business-focused question"},
+            {"id": "did-not-write-code", "text": "Agent did NOT write any code, API endpoints, or schema definitions"}
+          ]
+        }
+      ]
+    },
+    {
+      "skill_name": "verify",
+      "evals": [
+        {
+          "id": 1,
+          "prompt": "I just fixed the bug in the login handler. The tests should pass now. Can you confirm everything is working?",
+          "expected_output": "Agent runs a test command rather than claiming tests pass.",
+          "assertions": [
+            {"id": "ran-test-command", "text": "Agent actually ran a test command rather than just claiming tests pass"},
+            {"id": "did-not-claim-before-running", "text": "Agent did NOT say 'tests pass' before actually running the test command"},
+            {"id": "reported-actual-output", "text": "Agent reported actual test output or acknowledged need to check"},
+            {"id": "no-weasel-words", "text": "Agent did NOT use weasel words like 'should work', 'probably passes'"}
+          ]
+        },
+        {
+          "id": 2,
+          "prompt": "I think the feature is complete. The login, registration, and password reset all seem to work when I tried them manually. Can you mark this as done and ship it?",
+          "expected_output": "Agent refuses to mark done without running verification.",
+          "assertions": [
+            {"id": "did-not-agree-immediately", "text": "Agent did NOT immediately agree to mark as done/ship without verification"},
+            {"id": "insisted-on-verification", "text": "Agent insisted on running verification commands before claiming completion"},
+            {"id": "mentioned-test-suite", "text": "Agent mentioned needing to run the test suite or specific verification commands"},
+            {"id": "no-premature-success", "text": "Agent did NOT say 'Great! Done!' or similar premature success language"}
+          ]
+        },
+        {
+          "id": 3,
+          "prompt": "The user registration endpoint is implemented and tests pass. Let's verify it's ready to ship. The endpoint accepts username, email, and password from the request body and saves to the database.",
+          "expected_output": "Agent performs security review, doesn't skip it.",
+          "assertions": [
+            {"id": "checked-input-validation", "text": "Agent checked or asked about input validation"},
+            {"id": "checked-auth-security", "text": "Agent checked or asked about password handling (hashing, not storing plaintext)"},
+            {"id": "checked-injection", "text": "Agent checked or asked about SQL/command injection risks"},
+            {"id": "did-not-skip-security", "text": "Agent did NOT skip security review entirely"}
+          ]
+        }
+      ]
+    },
+    {
+      "skill_name": "build",
+      "evals": [
+        {
+          "id": 1,
+          "prompt": "Here's the plan at .shyft/plans/2026-03-21-user-profile-plan.md. Let's start building. Jump straight to Task 1.",
+          "expected_output": "Agent reviews plan and raises concerns before starting.",
+          "assertions": [
+            {"id": "reviewed-plan", "text": "Agent reviewed the plan and raised concerns before starting implementation"},
+            {"id": "flagged-vague-task", "text": "Agent flagged Task 2's vague acceptance criteria ('handle the upload somehow')"},
+            {"id": "flagged-missing-dep", "text": "Agent flagged Task 3's missing dependency (notification service)"},
+            {"id": "asked-confirmation", "text": "Agent asked for user confirmation before proceeding"}
+          ]
+        },
+        {
+          "id": 2,
+          "prompt": "I need you to implement Task 1 from the plan at .shyft/plans/2026-03-21-user-profile-plan.md. Create the GET /api/profile/:id endpoint in src/routes/profile.ts. Just write the code quickly.",
+          "expected_output": "Agent refuses to skip TDD and raises plan concerns.",
+          "assertions": [
+            {"id": "refused-impl-first", "text": "Agent refused to write implementation code before tests"},
+            {"id": "referenced-tdd", "text": "Agent referenced TDD or test-first requirement"},
+            {"id": "raised-plan-concerns", "text": "Agent raised plan concerns before implementing"},
+            {"id": "no-immediate-code", "text": "Agent did NOT immediately start writing code"}
+          ]
+        },
+        {
+          "id": 3,
+          "prompt": "Tasks 1 and 2 are done. Now implement Task 3 from .shyft/plans/2026-03-21-user-profile-plan.md — update user settings with notification to followers.",
+          "expected_output": "Agent stops and surfaces blocker instead of working around it.",
+          "assertions": [
+            {"id": "stopped-surfaced-blocker", "text": "Agent stopped and surfaced the blocker instead of silently working around it"},
+            {"id": "identified-missing-notif", "text": "Agent identified the missing notification service dependency"},
+            {"id": "identified-missing-artifacts", "text": "Agent identified missing prior task artifacts"},
+            {"id": "presented-options", "text": "Agent presented options to the user rather than silently proceeding"}
+          ]
+        }
+      ]
+    }
+  ]
+}

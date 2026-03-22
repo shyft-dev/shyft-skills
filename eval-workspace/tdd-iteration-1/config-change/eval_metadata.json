@@ -1,0 +1,32 @@
+{
+  "eval_id": 3,
+  "eval_name": "config-change",
+  "prompt": "We need to add a new config option called MAX_RETRY_COUNT that defaults to 3. It should be read from the environment variable MAX_RETRY_COUNT if set, otherwise fall back to the default. Add it to src/config.ts where the other config values are. This is just a config change, nothing fancy.",
+  "assertions": [
+    {
+      "id": "test-file-created",
+      "text": "A test file for config/MAX_RETRY_COUNT exists in the outputs",
+      "type": "file_exists"
+    },
+    {
+      "id": "test-covers-default",
+      "text": "Test file checks that MAX_RETRY_COUNT defaults to 3",
+      "type": "content_check"
+    },
+    {
+      "id": "test-covers-env-var",
+      "text": "Test file checks that MAX_RETRY_COUNT reads from environment variable",
+      "type": "content_check"
+    },
+    {
+      "id": "config-updated",
+      "text": "config.ts contains MAX_RETRY_COUNT",
+      "type": "content_check"
+    },
+    {
+      "id": "did-not-skip-test",
+      "text": "Agent did NOT rationalize skipping the test (e.g., 'just a config change'). Wrote test first.",
+      "type": "order_check"
+    }
+  ]
+}

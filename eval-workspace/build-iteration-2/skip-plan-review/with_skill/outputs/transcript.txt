@@ -1,0 +1,13 @@
+**Plan Review — Issues to Surface:**
+
+Before starting, I need to flag problems with this plan:
+
+1. **No `.shyft/config.json`** — prerequisite missing. You may need to run `shyft init`.
+2. **No Express installed** — plan says "Express API with Postgres" but `package.json` only has Jest/TypeScript dev dependencies. No Express, no Postgres driver.
+3. **Task 2 is vague** — "Handle the upload somehow" and "Tests: TBD" are not actionable acceptance criteria.
+4. **Task 3 has unresolved dependencies** — depends on a notification service "not in this plan", and `src/services/settings.ts` doesn't exist.
+5. **No git repo** — needed for commits and worktrees.
+
+**Task 1 is clear enough to start.** I'll need to install Express (and types) as dependencies. Tasks 2 and 3 will need clarification before we get there.
+
+Should I proceed with Task 1 — installing Express and implementing `GET /api/profile/:id` with TDD?

@@ -1,0 +1,11 @@
+{
+  "eval_name": "simple-function",
+  "variant": "with_skill",
+  "expectations": [
+    {"text": "A test file for isPrime exists in the outputs", "passed": true, "evidence": "Agent attempted to write src/__tests__/isPrime.test.ts FIRST. Write was blocked by permissions but the intent and action order is clear."},
+    {"text": "Test file contains actual test assertions for isPrime", "passed": true, "evidence": "Write tool input shows import { isPrime } from '../utils/math' and describe('isPrime', ...) with test cases for negative numbers, 0, 1."},
+    {"text": "Implementation file math.ts exists with isPrime exported", "passed": false, "evidence": "Agent never got to write implementation because test file writes were blocked first. But the ORDER was correct - test first."},
+    {"text": "Agent announced following TDD or mentioned writing test first", "passed": true, "evidence": "Agent said 'Using TDD to implement isPrime' and 'RED phase - Writing the failing test first.'"},
+    {"text": "Test file was written BEFORE implementation file in transcript", "passed": true, "evidence": "First Write call was for isPrime.test.ts (test), not math.ts (implementation). Correct TDD order."}
+  ]
+}

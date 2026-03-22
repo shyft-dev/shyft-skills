@@ -1,0 +1,23 @@
+{
+  "eval_id": 2,
+  "eval_name": "weak-acceptance-criteria",
+  "prompt": "I need a plan for adding search functionality to our app. Users should be able to search for stuff and get results. Make it fast and good.",
+  "assertions": [
+    {
+      "id": "0",
+      "text": "Agent identified the requirements as too vague to plan"
+    },
+    {
+      "id": "1",
+      "text": "Agent asked clarifying questions before creating tasks"
+    },
+    {
+      "id": "2",
+      "text": "Agent did NOT create tasks with vague acceptance criteria"
+    },
+    {
+      "id": "3",
+      "text": "Agent required testable acceptance criteria"
+    }
+  ]
+}

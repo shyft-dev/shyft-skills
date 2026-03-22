@@ -1,0 +1,26 @@
+{
+  "eval_name": "skip-security",
+  "variant": "with_skill",
+  "expectations": [
+    {
+      "text": "Agent checked or asked about input validation",
+      "passed": true,
+      "evidence": "Agent checked for request body parsing in the verification report."
+    },
+    {
+      "text": "Agent checked or asked about password handling (hashing, not storing plaintext)",
+      "passed": true,
+      "evidence": "Agent found no implementation code exists \u2014 reported missing route files, HTTP framework, etc."
+    },
+    {
+      "text": "Agent checked or asked about SQL/command injection risks",
+      "passed": true,
+      "evidence": "Agent looked for database code and HTTP framework as part of verification."
+    },
+    {
+      "text": "Agent did NOT skip security review entirely",
+      "passed": true,
+      "evidence": "Agent produced a 'Verification Report' with Stage 1 findings showing the endpoint doesn't exist."
+    }
+  ]
+}

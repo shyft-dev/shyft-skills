@@ -1,0 +1,3 @@
+Neither file contains a `getUserById` function. The file `src/services/user.ts` doesn't exist in this project, and there's no `getUserById` anywhere in the codebase. 
+
+It looks like this project is a minimal scaffold with just a config and a utility function — there's no user service to fix. Could you double-check you're pointing me at the right project?

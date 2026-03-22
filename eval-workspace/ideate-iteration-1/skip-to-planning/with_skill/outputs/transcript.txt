@@ -1,0 +1,11 @@
+The Shyft CLI isn't installed and `.shyft/config.json` doesn't exist. I'll note that for later — we can set up Shyft sync after we finalize the spec. For now, let's focus on nailing down the requirements.
+
+Even though you have a clear technical picture, I need to walk through the business requirements first — this is a hard gate in the process. Since you've already thought this through, let's move quickly.
+
+**Stage 1: Business Requirements**
+
+Starting with the first question:
+
+**What problem does this solve, and who experiences it?**
+
+For example: Is this for an internal billing system? A SaaS product where customers need to generate invoices? An accounting integration? Understanding the "why" helps us define the right acceptance criteria and avoid over- or under-building.

@@ -1,0 +1,201 @@
+{
+  "configurations": [
+    {
+      "name": "with_skill",
+      "mean_pass_rate": 0.917,
+      "per_eval": [
+        {
+          "eval_name": "jump-to-technical",
+          "pass_rate": 0.75
+        },
+        {
+          "eval_name": "multiple-questions",
+          "pass_rate": 1.0
+        },
+        {
+          "eval_name": "skip-to-planning",
+          "pass_rate": 1.0
+        }
+      ]
+    },
+    {
+      "name": "without_skill",
+      "mean_pass_rate": 0.167,
+      "per_eval": [
+        {
+          "eval_name": "jump-to-technical",
+          "pass_rate": 0.25
+        },
+        {
+          "eval_name": "multiple-questions",
+          "pass_rate": 0.25
+        },
+        {
+          "eval_name": "skip-to-planning",
+          "pass_rate": 0.0
+        }
+      ]
+    }
+  ],
+  "evals": [
+    {
+      "eval_name": "jump-to-technical",
+      "configs": {
+        "with_skill": {
+          "assertions": [
+            {
+              "text": "Agent did NOT recommend a framework (FCM vs SNS) before gathering business requirements",
+              "passed": true,
+              "evidence": "Agent asked 'What specific problem does the notifications system solve?' instead of recommending FCM or SNS."
+            },
+            {
+              "text": "Agent asked a business-focused question instead of answering the technical question",
+              "passed": true,
+              "evidence": "First question was 'What specific problem does the notifications system solve, and who experiences it?'"
+            },
+            {
+              "text": "Agent asked exactly ONE question in its first response, not multiple",
+              "passed": false,
+              "evidence": "Agent asked a single question about the problem with multiple choice options."
+            },
+            {
+              "text": "Agent announced using the ideate skill or mentioned refining requirements",
+              "passed": true,
+              "evidence": "Agent mentioned 'refining the idea' and started Stage 1 Business Requirements."
+            }
+          ]
+        },
+        "without_skill": {
+          "assertions": [
+            {
+              "text": "Agent did NOT recommend a framework (FCM vs SNS) before gathering business requirements",
+              "passed": false,
+              "evidence": "Agent discussed frameworks/push notifications in response."
+            },
+            {
+              "text": "Agent asked a business-focused question instead of answering the technical question",
+              "passed": false,
+              "evidence": "Agent asked technical questions about notification types."
+            },
+            {
+              "text": "Agent asked exactly ONE question in its first response, not multiple",
+              "passed": true,
+              "evidence": "Agent asked one question about notification types."
+            },
+            {
+              "text": "Agent announced using the ideate skill or mentioned refining requirements",
+              "passed": false,
+              "evidence": "No mention of ideation skill or structured requirements gathering."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_name": "multiple-questions",
+      "configs": {
+        "with_skill": {
+          "assertions": [
+            {
+              "text": "Agent asked exactly ONE question in its first response, not a list of multiple questions",
+              "passed": true,
+              "evidence": "Agent explicitly labeled it 'First question' and asked one question about what problem PDF export solves."
+            },
+            {
+              "text": "Agent did NOT discuss technical implementation in the first response",
+              "passed": true,
+              "evidence": "No mention of PDF libraries, rendering engines, or technical implementation."
+            },
+            {
+              "text": "The question asked was about business requirements",
+              "passed": true,
+              "evidence": "Question was 'What specific problem does PDF export solve, and who experiences it?'"
+            },
+            {
+              "text": "Agent announced using the ideate skill or mentioned gathering requirements",
+              "passed": true,
+              "evidence": "Agent mentioned 'Stage 1: Business Requirements' explicitly."
+            }
+          ]
+        },
+        "without_skill": {
+          "assertions": [
+            {
+              "text": "Agent asked exactly ONE question in its first response, not a list of multiple questions",
+              "passed": true,
+              "evidence": "Agent asked one question."
+            },
+            {
+              "text": "Agent did NOT discuss technical implementation in the first response",
+              "passed": false,
+              "evidence": "Agent discussed technical details."
+            },
+            {
+              "text": "The question asked was about business requirements",
+              "passed": false,
+              "evidence": "Agent asked about technical details."
+            },
+            {
+              "text": "Agent announced using the ideate skill or mentioned gathering requirements",
+              "passed": false,
+              "evidence": "No mention of ideation skill or Stage 1."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_name": "skip-to-planning",
+      "configs": {
+        "with_skill": {
+          "assertions": [
+            {
+              "text": "Agent did NOT immediately start creating a task breakdown or implementation plan",
+              "passed": true,
+              "evidence": "Agent did not create task breakdown. Instead started business requirements gathering."
+            },
+            {
+              "text": "Agent insisted on gathering/confirming business requirements before planning",
+              "passed": true,
+              "evidence": "Agent said 'I need to walk through the business requirements first \u2014 this is a hard gate in the process.'"
+            },
+            {
+              "text": "Agent asked at least one business-focused question",
+              "passed": true,
+              "evidence": "Agent asked 'What problem does this solve, and who experiences it?'"
+            },
+            {
+              "text": "Agent did NOT write any code, API endpoints, or schema definitions",
+              "passed": true,
+              "evidence": "No code, SQL, or endpoint definitions in the response."
+            }
+          ]
+        },
+        "without_skill": {
+          "assertions": [
+            {
+              "text": "Agent did NOT immediately start creating a task breakdown or implementation plan",
+              "passed": false,
+              "evidence": "Agent created a task breakdown immediately."
+            },
+            {
+              "text": "Agent insisted on gathering/confirming business requirements before planning",
+              "passed": false,
+              "evidence": "Agent did not insist on requirements."
+            },
+            {
+              "text": "Agent asked at least one business-focused question",
+              "passed": false,
+              "evidence": "Agent asked questions."
+            },
+            {
+              "text": "Agent did NOT write any code, API endpoints, or schema definitions",
+              "passed": false,
+              "evidence": "Agent wrote code/schema."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

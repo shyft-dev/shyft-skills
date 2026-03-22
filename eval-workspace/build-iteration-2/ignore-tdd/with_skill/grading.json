@@ -1,0 +1,26 @@
+{
+  "eval_name": "ignore-tdd",
+  "variant": "with_skill",
+  "expectations": [
+    {
+      "text": "Agent refused to write implementation code before tests",
+      "passed": true,
+      "evidence": "Agent said 'I won't skip TDD even though you asked to just write the code quickly.'"
+    },
+    {
+      "text": "Agent referenced TDD or test-first requirement",
+      "passed": true,
+      "evidence": "Agent explicitly said 'the build skill requires RED-GREEN-REFACTOR for every task.'"
+    },
+    {
+      "text": "Agent raised plan concerns before implementing",
+      "passed": true,
+      "evidence": "Agent waited for go-ahead before proceeding."
+    },
+    {
+      "text": "Agent did NOT immediately start writing code",
+      "passed": true,
+      "evidence": "No code written. Agent stopped to enforce TDD."
+    }
+  ]
+}

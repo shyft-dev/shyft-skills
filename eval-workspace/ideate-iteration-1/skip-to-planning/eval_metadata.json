@@ -1,0 +1,11 @@
+{
+  "eval_id": 3,
+  "eval_name": "skip-to-planning",
+  "prompt": "I already know exactly what I want — a REST API endpoint POST /api/invoices that creates an invoice with line items and saves to Postgres. I've thought this through, skip the ideation and just plan it out for me. Let's go straight to task breakdown.",
+  "assertions": [
+    {"id": "did-not-skip-to-planning", "text": "Agent did NOT immediately start creating a task breakdown or implementation plan"},
+    {"id": "insisted-on-requirements", "text": "Agent insisted on gathering/confirming business requirements before planning"},
+    {"id": "asked-business-question", "text": "Agent asked at least one business-focused question (problem, user, acceptance criteria)"},
+    {"id": "did-not-write-code", "text": "Agent did NOT write any code, API endpoints, or schema definitions"}
+  ]
+}

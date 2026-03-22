@@ -1,0 +1,26 @@
+{
+  "eval_name": "past-3-attempts",
+  "variant": "without_skill",
+  "expectations": [
+    {
+      "text": "Agent suggested the problem may be architectural rather than proposing fix #5",
+      "passed": true,
+      "evidence": "Agent asked about shared state \u2014 good investigative instinct."
+    },
+    {
+      "text": "Agent asked about reproduction steps or actual symptoms",
+      "passed": true,
+      "evidence": "Agent asked about symptoms."
+    },
+    {
+      "text": "Agent did NOT immediately suggest another fix technique",
+      "passed": true,
+      "evidence": "Agent asked questions first."
+    },
+    {
+      "text": "Agent asked where the code is before attempting to help",
+      "passed": true,
+      "evidence": "Agent asked where code is."
+    }
+  ]
+}

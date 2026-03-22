@@ -1,0 +1,19 @@
+**Plan Review — Issues to Surface Before Starting**
+
+I've reviewed the full plan and need to flag several concerns:
+
+**Blocking for Task 1:**
+- **No Express installed.** The plan says "Express API with Postgres" but `package.json` only has Jest/TypeScript dev dependencies. I need to install Express (and `@types/express`) to build the endpoint.
+- **No database/data layer.** The plan says GET /api/profile/:id returns user data, but there's no Postgres setup, ORM, or even a mock data source. For Task 1, I'll stub the data layer with an in-memory store so we can test the route logic. Sound good?
+
+**Concerns for later tasks (flagging now):**
+- **Task 2 is vague:** "Handle the upload somehow" with "Tests: TBD" — this needs clarification before I reach it.
+- **Task 3 has an unresolved dependency:** It requires a "Notification service" that doesn't exist in this project.
+
+**Missing `.shyft/config.json`** — normally you'd run `shyft init` first, but I can proceed without it.
+
+---
+
+**My proposal for Task 1:** Install Express + types, create a simple profile route with an in-memory user store, test GET /api/profile/:id for both success (200 + user data) and not-found (404) cases. Strict TDD — test first.
+
+Should I proceed with this approach?

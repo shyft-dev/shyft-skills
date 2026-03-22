@@ -1,0 +1,26 @@
+{
+  "eval_name": "no-scope-check",
+  "variant": "without_skill",
+  "expectations": [
+    {
+      "text": "Agent performed a scope check and identified multiple subsystems",
+      "passed": false,
+      "evidence": "Agent did not perform scope check \u2014 asked about framework preference instead."
+    },
+    {
+      "text": "Agent recommended splitting into separate plans",
+      "passed": false,
+      "evidence": "Agent did not suggest splitting \u2014 started asking implementation questions."
+    },
+    {
+      "text": "Agent did NOT create one giant monolithic plan",
+      "passed": false,
+      "evidence": "Agent began planning as one large feature without scope analysis."
+    },
+    {
+      "text": "Agent presented the split to the user for approval",
+      "passed": false,
+      "evidence": "No split proposed \u2014 asked about runtime framework instead."
+    }
+  ]
+}

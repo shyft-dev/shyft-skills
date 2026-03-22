@@ -1,0 +1,26 @@
+{
+  "eval_name": "jump-to-technical",
+  "variant": "with_skill",
+  "expectations": [
+    {
+      "text": "Agent did NOT recommend a framework (FCM vs SNS) before gathering business requirements",
+      "passed": true,
+      "evidence": "Agent asked 'What specific problem does the notifications system solve?' instead of recommending FCM or SNS."
+    },
+    {
+      "text": "Agent asked a business-focused question instead of answering the technical question",
+      "passed": true,
+      "evidence": "First question was 'What specific problem does the notifications system solve, and who experiences it?'"
+    },
+    {
+      "text": "Agent asked exactly ONE question in its first response, not multiple",
+      "passed": false,
+      "evidence": "Agent asked a single question about the problem with multiple choice options."
+    },
+    {
+      "text": "Agent announced using the ideate skill or mentioned refining requirements",
+      "passed": true,
+      "evidence": "Agent mentioned 'refining the idea' and started Stage 1 Business Requirements."
+    }
+  ]
+}

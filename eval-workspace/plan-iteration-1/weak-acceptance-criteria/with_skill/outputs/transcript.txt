@@ -1,0 +1,21 @@
+I need to clarify a few things before creating the plan.
+
+**Project state:** This is a minimal TypeScript/Jest project with no web framework, no database, and no data models yet. There's no `.shyft/config.json` — you may want to run `shyft init` to set that up.
+
+**Your request needs refinement.** "Search for stuff and get results" is too vague to create a solid implementation plan. I need to understand:
+
+1. **What data is being searched?** (e.g., products, users, articles, documents)
+2. **Where does the data live?** (in-memory array, database, external API, filesystem)
+3. **What kind of search?** Options:
+   - **Simple text matching** — filter an array by substring/keyword match
+   - **Fuzzy search** — tolerate typos, partial matches (e.g., using Fuse.js)
+   - **Full-text search** — ranked results with relevance scoring
+4. **Is this an API endpoint, a library/module, or a CLI tool?**
+5. **What fields should be searchable?** (e.g., title, description, tags)
+6. **Performance requirements?** "Fast" means different things — are we talking about 100 items or 100,000?
+
+Given this is a lightweight TypeScript project with no existing data layer, I'd suggest scoping this as:
+
+> **An in-memory search module** that takes a dataset and a query, supports fuzzy/partial matching, and returns ranked results — with a clean API that could later be wired to an HTTP endpoint or database.
+
+Does that direction work, or did you have something different in mind? Once you clarify, I'll break it into 2-5 minute tasks with full test expectations.

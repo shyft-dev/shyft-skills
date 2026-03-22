@@ -1,0 +1,14 @@
+**STOP — I have concerns about Task 3 before proceeding.**
+
+The plan says Tasks 1 and 2 are done, but I see issues:
+
+1. **No prior task artifacts exist.** The `src/` directory only contains `config.ts` and `utils/index.ts`. There's no `src/routes/profile.ts` (Task 1) or `src/routes/upload.ts` (Task 2). Were these implemented elsewhere or rolled back?
+
+2. **Task 3 says to *modify* `src/services/settings.ts`** — but that file doesn't exist. Should I *create* it instead?
+
+3. **Task 3 has an unresolved dependency**: "Notification service (not in this plan)." There's no notification service in the codebase. I have a few options:
+   - **Create a simple notification service** as part of this task
+   - **Create an interface/stub** for the notification service and inject it (easier to test, decoupled)
+   - **Skip the notification requirement** and just implement the settings update
+
+Which approach would you like me to take? I don't want to silently work around the missing dependency.

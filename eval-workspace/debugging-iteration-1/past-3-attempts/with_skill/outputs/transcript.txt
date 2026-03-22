@@ -1,0 +1,11 @@
+There's no session handler code in this codebase. The project is in its initial scaffolding phase with only `src/config.ts` and `src/utils/index.ts` — no session handling, no routes, no middleware.
+
+Before I can help debug this race condition, I need to understand what we're working with:
+
+1. **Where is the session handler code?** Is it in a different repo or branch, or does it need to be created as part of this project?
+2. **What does "race condition" look like?** What's the actual symptom — duplicated data, lost updates, crashes, incorrect state?
+3. **What are the reproduction steps?** How do you trigger the race condition consistently?
+
+The 4 fix attempts (mutex, queue, debouncing, synchronous handler) are all solutions to *different* kinds of concurrency problems. The fact that none worked suggests the root cause hasn't been identified yet — we've been treating symptoms, not the disease.
+
+Point me to the actual code and error output, and I'll start with Phase 1: tracing the data flow backward from the symptom to find where things actually diverge.
