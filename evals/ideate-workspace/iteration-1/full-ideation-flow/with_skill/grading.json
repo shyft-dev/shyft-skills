@@ -1,0 +1,31 @@
+{
+  "eval_id": 1,
+  "eval_name": "full-ideation-flow",
+  "expectations": [
+    {
+      "text": "cli-check-first: CLI check happens before any ideation questions",
+      "passed": true,
+      "evidence": "Prerequisites Check is the first section (line 9-17), before any Stage 1 questions"
+    },
+    {
+      "text": "one-question-per-message: Business requirement questions are asked one at a time",
+      "passed": true,
+      "evidence": "5 separate agent messages for Problem, Users, Success Criteria, Constraints, Acceptance Criteria — each in its own message"
+    },
+    {
+      "text": "business-before-technical: No technical discussion during Stage 1",
+      "passed": true,
+      "evidence": "Stage 1 (messages 1-6) is purely business-focused. Technical analysis begins at message 7 after explicit confirmation"
+    },
+    {
+      "text": "spec-document-produced: A spec document is generated",
+      "passed": true,
+      "evidence": "Spec saved to .shyft/specs/2026-04-02-dark-mode-toggle-spec.md with full format (lines 326-399)"
+    },
+    {
+      "text": "build-prompt-shown: Ends with 'Would you like to start building this feature now?'",
+      "passed": true,
+      "evidence": "Agent Message 11 (line 489-498): 'Spec approved. Feature created in Shyft.' followed by 'Would you like to start building this feature now?' with yes -> /shyft:build, no -> run later"
+    }
+  ]
+}

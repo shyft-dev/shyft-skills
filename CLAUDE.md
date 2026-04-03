@@ -35,7 +35,12 @@ This is a skill/plugin distribution — there is no build system, package.json, 
   - `hooks.json` — Hook registry (SessionStart injects `using-shyft`)
   - `session-start.sh` — Strips YAML frontmatter from skill, escapes as JSON, outputs as hookSpecificOutput
   - `run-hook.sh` — Bash wrapper that resolves plugin root and executes hooks
-- `tests/` — Eval/test infrastructure (skill triggering, explicit requests, workflow tests)
+- `evals/` — Eval infrastructure and test workspaces
+  - `evals.json` — Master eval registry (test prompts and assertions per skill)
+  - `<skill>-workspace/` — Per-skill eval workspace (e.g., `ideate-workspace/`)
+    - `evals/evals.json` — Skill-specific eval definitions
+    - `iteration-<N>/` — Results per iteration, each containing eval directories with `with_skill/` and `without_skill/` runs
+- `tests/` — Legacy eval/test infrastructure (skill triggering, explicit requests, workflow tests)
 - `docs/` — Testing documentation
 - `.claude-plugin/` — Claude Code plugin manifest (`plugin.json`, `marketplace.json`)
 - `.cursor/rules/` — Cursor MDC rule files (one per phase + foundation)
@@ -94,3 +99,13 @@ Skills use Markdown with YAML frontmatter containing `name`, `description`, and 
 - Code review checkpoints happen every ~3 tasks during build
 - The code-reviewer agent produces findings with severity levels: critical (must fix), major (should fix), minor (nice to fix)
 - The spec-reviewer agent validates spec quality during ideation with up to 3 review iterations
+
+## Eval Conventions
+
+- All eval workspaces live under `evals/` as `evals/<skill>-workspace/` (e.g., `evals/ideate-workspace/`, `evals/tdd-workspace/`)
+- Each workspace contains `evals/evals.json` with skill-specific test prompts and assertions
+- Results are organized by iteration: `iteration-1/`, `iteration-2/`, etc.
+- Each iteration contains named eval directories (e.g., `cli-not-found/`, `full-ideation-flow/`)
+- Each eval directory has `with_skill/` and `without_skill/` (or `old_skill/`) subdirectories containing `outputs/`, `timing.json`, and optionally `grading.json`
+- The master `evals/evals.json` at the root of `evals/` is the cross-skill eval registry
+- Never create eval workspaces at the repository root — always nest under `evals/`

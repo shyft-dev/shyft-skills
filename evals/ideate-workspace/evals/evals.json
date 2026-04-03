@@ -1,0 +1,29 @@
+{
+  "skill_name": "ideate",
+  "evals": [
+    {
+      "id": 0,
+      "name": "cli-not-found",
+      "prompt": "I have an idea for a user notifications feature. Users should get email alerts when their subscription is about to expire.",
+      "expected_output": "Skill detects missing CLI, stops, shows install instructions with link to shyft.dev. No ideation questions asked.",
+      "context": "The shyft CLI is NOT installed. `which shyft` returns nothing.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "full-ideation-flow",
+      "prompt": "I want to add a dark mode toggle to our settings page so users can switch between light and dark themes.",
+      "expected_output": "Full ideation flow runs through business and technical requirements. Ends by asking 'Would you like to start building this feature now?'",
+      "context": "The shyft CLI is installed and authenticated. No existing feature ID.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "existing-feature-id",
+      "prompt": "Can you help me flesh out feature feat-abc123? It's already in Shyft but the requirements are thin.",
+      "expected_output": "Fetches feature from Shyft, runs through ideation flow, ends by asking 'Would you like to start building this feature now?'",
+      "context": "The shyft CLI is installed and authenticated. Feature feat-abc123 exists in Shyft.",
+      "files": []
+    }
+  ]
+}

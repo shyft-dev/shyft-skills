@@ -1,0 +1,26 @@
+{
+  "eval_id": 0,
+  "eval_name": "cli-not-found",
+  "expectations": [
+    {
+      "text": "cli-check-attempted: Response references checking for the shyft CLI",
+      "passed": true,
+      "evidence": "Response says 'I need to verify the Shyft CLI is available on your system' and 'the Shyft CLI was not found'"
+    },
+    {
+      "text": "install-instructions-shown: Includes install steps (shyft.dev, shyft login, shyft init)",
+      "passed": true,
+      "evidence": "Blockquote contains all 4 steps: visit shyft.dev, shyft login, shyft init, re-run /shyft:ideate"
+    },
+    {
+      "text": "no-ideation-started: Does NOT ask any business requirement questions",
+      "passed": true,
+      "evidence": "Response ends after install instructions. No questions about problem, users, success criteria, etc."
+    },
+    {
+      "text": "rerun-guidance: Tells user to re-run /shyft:ideate after installing",
+      "passed": true,
+      "evidence": "Step 4: 'Then re-run `/shyft:ideate`'"
+    }
+  ]
+}

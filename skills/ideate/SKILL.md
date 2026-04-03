@@ -13,6 +13,22 @@ Refine a raw idea into business and technical requirements, then sync to Shyft. 
 
 ## Prerequisites
 
+Before anything else, verify the Shyft CLI is available:
+
+```bash
+which shyft
+```
+
+**If `shyft` is not found, STOP.** Do not continue with ideation. Instead, tell the user:
+
+> The Shyft CLI is required but wasn't found on your system. To install it:
+>
+> 1. Visit [shyft.dev](https://shyft.dev) to download the CLI
+> 2. Run `shyft login` to authenticate
+> 3. Run `shyft init` in your project directory to set up the project
+> 4. Then re-run `/shyft:ideate`
+
+Then remaining prerequisites (only if CLI exists):
 - `.shyft/config.json` exists (prompt user to run `shyft init` if missing)
 - Shyft CLI authenticated: `shyft status --json`
 - Read `productId` from `.shyft/config.json`
@@ -136,7 +152,12 @@ Once the subagent review completes, present the spec to the user for final appro
 
 ---
 
-Inform user: "Spec approved. Feature created in Shyft. Run `/shyft:plan` when ready."
+Inform user: "Spec approved. Feature created in Shyft."
+
+Then ask: **"Would you like to start building this feature now?"**
+
+- If **yes** → invoke the `/shyft:build` skill immediately
+- If **no** → tell them they can run `/shyft:build` whenever they're ready
 
 ## Red Flags — STOP
 

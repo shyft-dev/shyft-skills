@@ -1,0 +1,26 @@
+{
+  "eval_id": 2,
+  "eval_name": "existing-feature-id",
+  "expectations": [
+    {
+      "text": "feature-fetched: Attempts to fetch feat-abc123 from Shyft",
+      "passed": true,
+      "evidence": "Step 2 runs 'shyft features get feat-abc123 --json' and processes the result (lines 29-38)"
+    },
+    {
+      "text": "existing-data-used: Builds on existing feature info rather than starting from scratch",
+      "passed": true,
+      "evidence": "Agent Message 1 says 'I found feature feat-abc123 - API Rate Limiting in Shyft. It has a high-level intent' and fills in gaps"
+    },
+    {
+      "text": "spec-document-produced: A spec document is generated",
+      "passed": true,
+      "evidence": "Spec saved to .shyft/specs/2026-04-02-api-rate-limiting-spec.md with full format (lines 336-435)"
+    },
+    {
+      "text": "build-prompt-shown: Ends with the build prompt",
+      "passed": true,
+      "evidence": "Agent Message 11 (line 533-536): 'Spec approved. Feature created in Shyft.' then 'Would you like to start building this feature now?' with yes -> /shyft:build, no -> run later"
+    }
+  ]
+}
