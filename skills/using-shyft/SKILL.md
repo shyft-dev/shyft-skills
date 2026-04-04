@@ -67,4 +67,7 @@ shyft features plan <featureId> --json
 shyft features link-pr <featureId> --url <url> --json
 shyft features update <featureId> --stage <stage> --json
 shyft context set --feature <featureId>
+shyft analytics start-phase <phase> --json
+shyft analytics end-phase <phase> --json
+shyft analytics status --json
 ```
