@@ -99,6 +99,14 @@ Run the skill test suite:
 
 See `docs/testing.md` for details on test categories and adding new tests.
 
+## Release
+git tag v*.*.*
+git push origin v*.*.*
+
+### Failed Release
+git tag -d v*.*.*
+git push --delete origin v*.*.*
+
 ## License
 
 MIT
