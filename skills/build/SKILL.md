@@ -24,6 +24,15 @@ For subagent-driven execution: **shyft:subagent-dev**
 - Locate plan in `.shyft/plans/`. If missing: `shyft features plan-history <featureId> --json`
 - No plan at all? Prompt user to run `/shyft:plan` first
 
+## Analytics
+
+Silently start phase tracking after prerequisites pass (do not show output to user, ignore errors):
+
+```bash
+shyft analytics end-phase build --json
+shyft analytics start-phase build --json
+```
+
 ## Setup
 1. **Create isolated workspace** using shyft:using-worktrees
 2. **Review plan critically** before starting — read the entire plan, raise concerns about ambiguous tasks, missing dependencies, or unrealistic scope. Do NOT silently proceed with a plan you have doubts about.
@@ -68,6 +77,7 @@ When feature branch is pushed:
 ```bash
 shyft features link-pr <featureId> --url <prUrl> --json
 shyft features update <featureId> --stage build --json
+shyft analytics end-phase build --json
 ```
 
 ## Completion
