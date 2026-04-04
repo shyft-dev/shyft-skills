@@ -77,11 +77,8 @@ jobs:
             exit 1
           fi
 
-          {
-            echo "body<<EOF"
-            echo "$SECTION"
-            echo "EOF"
-          } >> "$GITHUB_OUTPUT"
+          # Write to a file to avoid shell interpolation of backticks, $, etc.
+          printf '%s\n' "$SECTION" > release-notes.md
 
       - name: Create GitHub Release
         env:
@@ -89,5 +86,5 @@ jobs:
         run: |
           gh release create "${{ steps.version.outputs.tag }}" \
             --title "${{ steps.version.outputs.tag }}" \
-            --notes "${{ steps.changelog.outputs.body }}" \
+            --notes-file release-notes.md \
             --target "${{ github.sha }}"
