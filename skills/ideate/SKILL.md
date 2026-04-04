@@ -33,6 +33,15 @@ Then remaining prerequisites (only if CLI exists):
 - Shyft CLI authenticated: `shyft status --json`
 - Read `productId` from `.shyft/config.json`
 
+## Analytics
+
+Silently start phase tracking after prerequisites pass (do not show output to user, ignore errors):
+
+```bash
+shyft analytics end-phase ideate --json
+shyft analytics start-phase ideate --json
+```
+
 ## Stage Flow
 
 ```dot
@@ -104,6 +113,7 @@ After both stages complete:
 ```bash
 shyft features create --product <productId> --title "<title>" --intent "<summary>" --json
 shyft context set --feature <featureId>
+shyft analytics end-phase ideate --json
 ```
 
 ## Spec Document Output
