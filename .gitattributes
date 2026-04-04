@@ -1,0 +1,8 @@
+# Enforce LF line endings for scripts and config files to prevent
+# CRLF breakage on Windows (Git Bash, WSL, etc.)
+*.sh text eol=lf
+*.js text eol=lf
+*.mdc text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+hooks/** text eol=lf

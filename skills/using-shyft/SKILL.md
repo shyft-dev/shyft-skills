@@ -9,7 +9,22 @@ Shyft Skills provide a structured development workflow: **ideate**, **plan**, **
 
 ## Prerequisites
 
-- Shyft CLI installed and authenticated (`shyft login`)
+Before invoking any Shyft skill, verify the CLI is available:
+
+```bash
+which shyft || where shyft
+```
+
+**If `shyft` is not found, STOP.** Do not continue. Instead, tell the user:
+
+> The Shyft CLI is required but wasn't found on your system. To install it:
+>
+> 1. Visit [shyft.dev](https://shyft.dev) to download the CLI
+> 2. Run `shyft login` to authenticate
+> 3. Run `shyft init` in your project directory to set up the project
+
+Additional requirements:
+- Shyft CLI authenticated (`shyft login`)
 - `.shyft/config.json` exists (run `shyft init` if missing)
 
 ## Skills

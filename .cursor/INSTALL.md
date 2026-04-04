@@ -7,7 +7,9 @@
 
 ## Installation
 
-Copy the Shyft rule files into your project's `.cursor/rules/` directory:
+Copy the Shyft rule files into your project's `.cursor/rules/` directory.
+
+### macOS / Linux
 
 ```bash
 # Clone the shyft-skills repo (if not already cloned)
@@ -19,6 +21,20 @@ cp /tmp/shyft-skills/.cursor/rules/shyft-*.mdc .cursor/rules/
 
 # Clean up
 rm -rf /tmp/shyft-skills
+```
+
+### Windows (PowerShell)
+
+```powershell
+# Clone the shyft-skills repo
+git clone https://github.com/shyft-dev/shyft-skills.git "$env:TEMP\shyft-skills"
+
+# Copy rules into your project
+New-Item -ItemType Directory -Force -Path .cursor\rules
+Copy-Item "$env:TEMP\shyft-skills\.cursor\rules\shyft-*.mdc" .cursor\rules\
+
+# Clean up
+Remove-Item -Recurse -Force "$env:TEMP\shyft-skills"
 ```
 
 Or manually copy the `.mdc` files from this repository's `.cursor/rules/` directory.

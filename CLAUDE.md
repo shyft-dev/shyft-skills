@@ -33,8 +33,7 @@ This is a skill/plugin distribution — there is no build system, package.json, 
   - `spec-reviewer.md` — Spec quality reviewer for ideate phase
 - `hooks/` — Session lifecycle hooks
   - `hooks.json` — Hook registry (SessionStart injects `using-shyft`)
-  - `session-start.sh` — Strips YAML frontmatter from skill, escapes as JSON, outputs as hookSpecificOutput
-  - `run-hook.sh` — Bash wrapper that resolves plugin root and executes hooks
+  - `session-start.js` — Cross-platform Node.js hook: strips YAML frontmatter, escapes as JSON, outputs hookSpecificOutput
 - `evals/` — Eval infrastructure and test workspaces
   - `evals.json` — Master eval registry (test prompts and assertions per skill)
   - `<skill>-workspace/` — Per-skill eval workspace (e.g., `ideate-workspace/`)
@@ -80,14 +79,20 @@ Each platform has its own integration approach but all reference the same skills
 
 ### Skill File Format
 
-Skills use Markdown with YAML frontmatter containing `name`, `description`, and trigger metadata. The `session-start.sh` hook strips frontmatter and escapes content for JSON output.
+Skills use Markdown with YAML frontmatter containing `name`, `description`, and trigger metadata. The `session-start.js` hook strips frontmatter and escapes content for JSON output.
 
 ## Dependencies
 
 - **Shyft CLI** (`shyft`) — must be installed and authenticated (`shyft login`); skills invoke it with `--json` for structured output
-- **Python 3** — used in `session-start.sh` for JSON string escaping
-- **Node.js** — used by `.codex/shyft-codex` skill loader
-- **Bash** — hook scripts target macOS/Linux
+- **Node.js** — used by session-start hook (`hooks/session-start.js`) and `.codex/shyft-codex` skill loader
+- **Bash** — test scripts in `tests/` target macOS/Linux (contributors only)
+
+## Cross-Platform Support
+
+- **Hooks and skill loading** use Node.js and work on Windows, macOS, and Linux
+- **Installation docs** include both bash and PowerShell instructions
+- **`.gitattributes`** enforces LF line endings to prevent CRLF breakage on Windows
+- **Test scripts** (`tests/`) are bash-only — macOS/Linux contributors only
 
 ## Key Conventions
 
