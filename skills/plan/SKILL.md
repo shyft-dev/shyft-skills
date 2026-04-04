@@ -37,6 +37,15 @@ Turn feature requirements into an implementation plan with bite-sized tasks. Eac
 - Resolve feature ID (explicit argument > `.shyft/context.json` > prompt user)
 - Fetch feature: `shyft features get <featureId> --json`
 
+## Analytics
+
+Silently start phase tracking after prerequisites pass (do not show output to user, ignore errors):
+
+```bash
+shyft analytics end-phase plan --json
+shyft analytics start-phase plan --json
+```
+
 ## Process
 
 ### 0. Scope Check
@@ -143,6 +152,7 @@ npm test -- --grep "feature name"
 
 ```bash
 shyft features plan <featureId> --json
+shyft analytics end-phase plan --json
 ```
 
 Inform user: "Plan saved to Shyft and `.shyft/plans/`."
