@@ -1,0 +1,93 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Extract version from tag
+        id: version
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          VERSION="${TAG#v}"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Validate plugin.json version
+        run: |
+          VERSION="${{ steps.version.outputs.version }}"
+          ACTUAL=$(jq -r '.version' .claude-plugin/plugin.json)
+          if [ "$ACTUAL" != "$VERSION" ]; then
+            echo "::error::plugin.json version $ACTUAL does not match tag v$VERSION"
+            exit 1
+          fi
+
+      - name: Validate marketplace.json version
+        run: |
+          VERSION="${{ steps.version.outputs.version }}"
+          ACTUAL=$(jq -r '.plugins[0].version' .claude-plugin/marketplace.json)
+          if [ "$ACTUAL" != "$VERSION" ]; then
+            echo "::error::marketplace.json plugins[0].version $ACTUAL does not match tag v$VERSION"
+            exit 1
+          fi
+
+      - name: Extract CHANGELOG section
+        id: changelog
+        run: |
+          VERSION="${{ steps.version.outputs.version }}"
+          # Extract section starting at "## VERSION" (with optional trailing text)
+          # up to but not including the next "## " heading.
+          SECTION=$(awk -v ver="$VERSION" '
+            $0 ~ "^## " ver "( |$)" { found=1; header=$0; next }
+            found && /^## / { exit }
+            found { print }
+          ' CHANGELOG.md)
+
+          HEADER=$(awk -v ver="$VERSION" '
+            $0 ~ "^## " ver "( |$)" { print; exit }
+          ' CHANGELOG.md)
+
+          if [ -z "$HEADER" ]; then
+            echo "::error::CHANGELOG.md has no section for version $VERSION"
+            exit 1
+          fi
+
+          if echo "$HEADER" | grep -qi "unreleased"; then
+            echo "::error::CHANGELOG.md section for $VERSION is still marked (Unreleased)"
+            exit 1
+          fi
+
+          # Trim leading/trailing blank lines
+          SECTION=$(echo "$SECTION" | awk 'NF {p=1} p' | tac | awk 'NF {p=1} p' | tac)
+
+          if [ -z "$SECTION" ]; then
+            echo "::error::CHANGELOG.md section for $VERSION is empty"
+            exit 1
+          fi
+
+          {
+            echo "body<<EOF"
+            echo "$SECTION"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ steps.version.outputs.tag }}" \
+            --title "${{ steps.version.outputs.tag }}" \
+            --notes "${{ steps.changelog.outputs.body }}" \
+            --target "${{ github.sha }}"

@@ -1,8 +1,13 @@
 # Changelog
 
-## 0.2.0 (Unreleased)
+## 0.2.0 - 2026-04-04
 
 ### Added
+- Initial release of `shyft-skills` plugin
+- Core skills: `shyft:ideate`, `shyft:plan`, `shyft:build`, `shyft:verify`
+- Core commands: `/shyft:ideate`, `/shyft:plan`, `/shyft:build`, `/shyft:verify`
+- Claude Code plugin support with session start hook injecting `using-shyft`
+- `code-reviewer` agent for verify phase
 - `shyft:tdd` — Standalone TDD skill with Iron Law and Red-Green-Refactor cycle
 - `shyft:subagent-dev` — Subagent-driven development with two-stage review (spec then quality)
 - `shyft:using-worktrees` — Git worktree management for isolated feature work
@@ -27,12 +32,3 @@
 - `shyft:using-shyft` — Expanded skills table from 4 to 13, added skill priority section
 - `code-reviewer` agent — Added two-stage review modes, structured template, severity examples
 - Plugin version bumped to 0.2.0
-
-## 0.1.0 (Unreleased)
-
-- Initial release
-- Skills: ideate, plan, build, verify
-- Commands: /shyft:ideate, /shyft:plan, /shyft:build, /shyft:verify
-- Claude Code plugin support
-- Session start hook injects using-shyft skill
-- Code reviewer agent for verify phase
