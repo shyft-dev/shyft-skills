@@ -104,6 +104,7 @@ Skills use Markdown with YAML frontmatter containing `name`, `description`, and 
 - Code review checkpoints happen every ~3 tasks during build
 - The code-reviewer agent produces findings with severity levels: critical (must fix), major (should fix), minor (nice to fix)
 - The spec-reviewer agent validates spec quality during ideation with up to 3 review iterations
+- Phase analytics are tracked silently via `shyft analytics start-phase`/`end-phase` in each core skill (ideate, plan, build, verify)
 
 ## Eval Conventions
 
