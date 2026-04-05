@@ -42,6 +42,11 @@ These skills are used by the core workflow or can be invoked independently:
 ```
 /plugin install shyft-skills
 ```
+#### Testing
+```
+/plugin marketplace add git@github.com:shyft-dev/shyft-skills.git
+  /plugin install shyft-skills@shyft-skills
+```
 
 ### Cursor
 
