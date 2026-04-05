@@ -1,6 +1,6 @@
 # Shyft Skills
 
-Structured development workflow for coding agents — **ideate**, **plan**, **build**, **verify** — powered by the [Shyft platform](https://shyft.dev).
+A structured development workflow for coding agents — **ideate**, **plan**, **build**, **verify** — that works with the [Shyft platform](https://shyft.dev) to improve context management, reduce handoff and measure improvement with AI first development. 
 
 ## What is this?
 
