@@ -64,25 +64,32 @@ digraph ideate_flow {
     "Stage 1: Business Requirements" [shape=box];
     "User confirms business reqs?" [shape=diamond];
     "Stage 2: Technical Analysis" [shape=box];
-    "Create feature in Shyft" [shape=box];
+    "Save choice\n(platform vs local)" [shape=diamond];
+    "Create/Update feature\nin Shyft" [shape=box];
     "Write Spec Document" [shape=box];
     "Spec Review Loop\n(max 3 iterations)" [shape=box];
     "Spec approved by user?" [shape=diamond];
+    "Upload spec to Shyft" [shape=box];
+    "Done — ready for\n/shyft:plan" [shape=box];
 
     "Feature ID provided?" -> "Fetch from Shyft" [label="yes"];
     "Feature ID provided?" -> "Stage 1: Business Requirements" [label="no"];
-    "Fetch from Shyft" -> "Requirements complete?" ;
+    "Fetch from Shyft" -> "Requirements complete?";
     "Requirements complete?" -> "Stage 2: Technical Analysis" [label="business done"];
     "Requirements complete?" -> "Stage 1: Business Requirements" [label="incomplete"];
     "Stage 1: Business Requirements" -> "User confirms business reqs?";
     "User confirms business reqs?" -> "Stage 1: Business Requirements" [label="revise"];
     "User confirms business reqs?" -> "Stage 2: Technical Analysis" [label="confirmed"];
-    "Stage 2: Technical Analysis" -> "Create feature in Shyft";
-    "Create feature in Shyft" -> "Write Spec Document";
+    "Stage 2: Technical Analysis" -> "Save choice\n(platform vs local)";
+    "Save choice\n(platform vs local)" -> "Create/Update feature\nin Shyft" [label="platform\n(mandatory if ID exists)"];
+    "Save choice\n(platform vs local)" -> "Write Spec Document" [label="local only"];
+    "Create/Update feature\nin Shyft" -> "Write Spec Document";
     "Write Spec Document" -> "Spec Review Loop\n(max 3 iterations)";
-    "Spec Review Loop\n(max 3 iterations)" -> "Spec approved by user?" [label="review pass or max iterations"];
+    "Spec Review Loop\n(max 3 iterations)" -> "Spec approved by user?" [label="review pass or\nmax iterations"];
     "Spec approved by user?" -> "Spec Review Loop\n(max 3 iterations)" [label="revise"];
-    "Spec approved by user?" -> "Done — ready for /shyft:plan" [label="approved"];
+    "Spec approved by user?" -> "Upload spec to Shyft" [label="approved\n(platform path)"];
+    "Spec approved by user?" -> "Done — ready for\n/shyft:plan" [label="approved\n(local path)"];
+    "Upload spec to Shyft" -> "Done — ready for\n/shyft:plan";
 }
 ```
 
@@ -128,25 +135,66 @@ Features should be designed for isolation — each unit should have:
 
 Follow existing codebase patterns and conventions. Avoid unrelated refactoring — scope changes strictly to what the feature requires.
 
-## API Sync
+## Save & Sync
 
-After both stages complete:
+After both stages complete, determine the save path:
+
+**If a feature ID was provided at the start** (user is refining an existing feature), platform sync is mandatory — skip the choice and proceed directly to Option A.
+
+**Otherwise, ask:** "Would you like to create this as a feature on the Shyft platform, or save it locally only?"
+
+### Option A: Save to Shyft Platform (Recommended / Required when feature ID exists)
+
+**Step 1 — Create or update the feature:**
+
+For a **new feature** (no ID provided):
 
 ```bash
 shyft features create --product <productId> --title "<title>" --intent "<summary>" --json
 shyft context set --feature <featureId>
+```
+
+For an **existing feature** (ID was provided at the start):
+
+```bash
+shyft features update <featureId> --title "<title>" --intent "<summary>" --json
+```
+
+**Step 2 — Write the spec document** to `.shyft/specs/YYYY-MM-DD-<slug>-spec.md` (see Spec Document format below).
+
+**Step 3 — Run the Spec Review Loop** (see below).
+
+**Step 4 — After spec is user-approved, upload to the platform:**
+
+```bash
+shyft features upload-doc <featureId> --file .shyft/specs/<spec-file>.md --json
+```
+
+**Step 5 — End analytics:**
+
+```bash
 shyft analytics end-phase ideate --json
 ```
 
-## Spec Document Output
+### Option B: Local Only
 
-After both stages complete and the feature is synced, save a spec document to `.shyft/specs/YYYY-MM-DD-<slug>-spec.md` where `<slug>` is a lowercase-hyphenated short name derived from the feature title.
+**Step 1 — Write the spec document** to `.shyft/specs/YYYY-MM-DD-<slug>-spec.md` (see Spec Document format below).
 
-Use the following format:
+**Step 2 — Run the Spec Review Loop** (see below).
+
+**Step 3 — End analytics:**
+
+```bash
+shyft analytics end-phase ideate --json
+```
+
+## Spec Document Format
+
+Save to `.shyft/specs/YYYY-MM-DD-<slug>-spec.md` where `<slug>` is a lowercase-hyphenated short name derived from the feature title.
 
 ```markdown
 # <Feature Name> Specification
-**Feature ID:** <featureId>
+**Feature ID:** <featureId or "N/A — local only">
 **Date:** YYYY-MM-DD
 **Status:** Draft | Reviewed | Approved
 
@@ -184,7 +232,11 @@ Once the subagent review completes, present the spec to the user for final appro
 
 ---
 
-Inform user: "Spec approved. Feature created in Shyft."
+## Completion
+
+**Platform path:** Inform user: "Spec approved. Feature `<featureId>` created and spec uploaded to Shyft."
+
+**Local path:** Inform user: "Spec approved and saved to `.shyft/specs/`."
 
 Then ask: **"Would you like to start building this feature now?"**
 
@@ -208,3 +260,5 @@ Then ask: **"Would you like to start building this feature now?"**
 - Writing code during ideation
 - Proceeding to planning or implementation before the spec is user-approved
 - Locking into a single approach without presenting alternatives
+- Skipping platform sync when a feature ID was provided
+- Forgetting to upload the spec after user approval (platform path)

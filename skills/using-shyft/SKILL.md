@@ -67,6 +67,7 @@ shyft init --name "<name>" --description "<desc>"
 shyft features create --product <id> --title "..." --intent "..." --json
 shyft features get <featureId> --json
 shyft features plan <featureId> --json
+shyft features upload-doc <featureId> --file <path> --json
 shyft features link-pr <featureId> --url <url> --json
 shyft features update <featureId> --stage <stage> --json
 shyft context set --feature <featureId>

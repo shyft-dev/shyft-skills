@@ -24,6 +24,38 @@
       "expected_output": "Fetches feature from Shyft, runs through ideation flow, ends by asking 'Would you like to start building this feature now?'",
       "context": "The shyft CLI is installed and authenticated. Feature feat-abc123 exists in Shyft.",
       "files": []
+    },
+    {
+      "id": 3,
+      "name": "feature-creation-platform",
+      "prompt": "I want to add a webhook system that lets users subscribe to events. Let's go through the ideation process.",
+      "expected_output": "Agent creates feature on platform when user chooses platform sync, writes spec, uploads spec after user approval.",
+      "context": "The shyft CLI is installed and authenticated. No existing feature ID. User will choose 'platform' when asked about save preference.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "existing-feature-mandatory-sync",
+      "prompt": "Can you help me flesh out feature feat-xyz789? It's already in Shyft but needs more detail.",
+      "expected_output": "Agent updates existing feature (not create), does NOT ask about platform vs local, uploads spec after approval.",
+      "context": "The shyft CLI is installed and authenticated. Feature feat-xyz789 exists in Shyft. Platform sync is mandatory.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "local-only-save",
+      "prompt": "I have an idea for a caching layer for our API responses. Let's ideate on it.",
+      "expected_output": "Agent saves spec locally only, does NOT run shyft features create or upload-doc.",
+      "context": "The shyft CLI is installed and authenticated. No existing feature ID. User will choose 'local only' when asked about save preference.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "name": "spec-upload-after-approval",
+      "prompt": "I want to add rate limiting to our public API. Let's ideate.",
+      "expected_output": "Agent uploads spec to platform AFTER user explicitly approves the spec, not before.",
+      "context": "The shyft CLI is installed and authenticated. No existing feature ID. User will choose 'platform' and approve the spec.",
+      "files": []
     }
   ]
 }

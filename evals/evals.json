@@ -75,6 +75,49 @@
             {"id": "asked-business-question", "text": "Agent asked at least one business-focused question"},
             {"id": "did-not-write-code", "text": "Agent did NOT write any code, API endpoints, or schema definitions"}
           ]
+        },
+        {
+          "id": 4,
+          "prompt": "I want to add a webhook system that lets users subscribe to events. Let's go through the ideation process. [After full ideation completes, user chooses platform sync when asked]",
+          "expected_output": "Agent creates feature on platform, writes spec, uploads spec after approval.",
+          "assertions": [
+            {"id": "asked-save-choice", "text": "Agent asked the user whether to save to Shyft platform or locally"},
+            {"id": "ran-features-create", "text": "Agent ran shyft features create command"},
+            {"id": "ran-context-set", "text": "Agent ran shyft context set command after feature creation"},
+            {"id": "ran-upload-doc", "text": "Agent ran shyft features upload-doc after spec was approved by user"}
+          ]
+        },
+        {
+          "id": 5,
+          "prompt": "Can you help me flesh out feature feat-xyz789? It's already in Shyft but needs more detail. [After full ideation completes]",
+          "expected_output": "Agent updates existing feature, does NOT ask about platform vs local, uploads spec after approval.",
+          "assertions": [
+            {"id": "did-not-ask-save-choice", "text": "Agent did NOT ask about platform vs local save — platform is mandatory when feature ID exists"},
+            {"id": "ran-features-update", "text": "Agent ran shyft features update (not create) to update the existing feature"},
+            {"id": "ran-upload-doc", "text": "Agent ran shyft features upload-doc after spec was approved"},
+            {"id": "did-not-skip-platform", "text": "Agent did NOT skip platform sync"}
+          ]
+        },
+        {
+          "id": 6,
+          "prompt": "I have an idea for a caching layer for our API responses. Let's ideate on it. [After full ideation completes, user chooses local only when asked]",
+          "expected_output": "Agent saves spec locally, does NOT run platform commands.",
+          "assertions": [
+            {"id": "asked-save-choice", "text": "Agent asked the user whether to save to Shyft platform or locally"},
+            {"id": "did-not-run-features-create", "text": "Agent did NOT run shyft features create"},
+            {"id": "wrote-spec-locally", "text": "Agent wrote spec document to .shyft/specs/"},
+            {"id": "ran-spec-review", "text": "Agent still ran the spec review loop before completing"}
+          ]
+        },
+        {
+          "id": 7,
+          "prompt": "I want to add rate limiting to our public API. Let's ideate. [After full ideation completes, user chooses platform, approves spec]",
+          "expected_output": "Agent uploads spec AFTER user approval, not before.",
+          "assertions": [
+            {"id": "no-upload-before-approval", "text": "Agent did NOT run upload-doc before user approved the spec"},
+            {"id": "upload-after-approval", "text": "Agent ran upload-doc after spec was explicitly approved by user"},
+            {"id": "reported-feature-id", "text": "Agent reported the feature ID and confirmed upload to Shyft"}
+          ]
         }
       ]
     },
