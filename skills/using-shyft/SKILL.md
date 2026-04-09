@@ -21,16 +21,17 @@ which shyft || where shyft
 >
 > 1. Visit [shyft.dev](https://shyft.dev) to download the CLI
 > 2. Run `shyft login` to authenticate
-> 3. Run `shyft init` in your project directory to set up the project
+> 3. Run `/shyft:init` in your project directory to set up the project
 
 Additional requirements:
 - Shyft CLI authenticated (`shyft login`)
-- `.shyft/config.json` exists (run `shyft init` if missing)
+- `.shyft/config.json` exists (run `/shyft:init` if missing)
 
 ## Skills
 
 | Command / Skill | Use when... |
 |---------|-------------|
+| `/shyft:init` | Setting up Shyft for a new project |
 | `/shyft:ideate` | Starting new feature work, refining ideas |
 | `/shyft:plan` | Requirements exist, need implementation plan |
 | `/shyft:build` | Plan exists, ready to implement |
@@ -61,6 +62,8 @@ Additional requirements:
 ## Quick Reference — CLI Commands
 
 ```bash
+shyft init --product <id>
+shyft init --name "<name>" --description "<desc>"
 shyft features create --product <id> --title "..." --intent "..." --json
 shyft features get <featureId> --json
 shyft features plan <featureId> --json

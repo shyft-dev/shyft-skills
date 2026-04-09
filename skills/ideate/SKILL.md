@@ -29,7 +29,7 @@ which shyft
 > 4. Then re-run `/shyft:ideate`
 
 Then remaining prerequisites (only if CLI exists):
-- `.shyft/config.json` exists (prompt user to run `shyft init` if missing)
+- `.shyft/config.json` exists (run `/shyft:init` if missing)
 - Shyft CLI authenticated: `shyft status --json`
 - Read `productId` from `.shyft/config.json`
 

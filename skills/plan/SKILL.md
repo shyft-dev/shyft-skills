@@ -33,7 +33,7 @@ Turn feature requirements into an implementation plan with bite-sized tasks. Eac
 
 ## Prerequisites
 
-- `.shyft/config.json` exists (prompt user to run `shyft init` if missing)
+- `.shyft/config.json` exists (run `/shyft:init` if missing)
 - Resolve feature ID (explicit argument > `.shyft/context.json` > prompt user)
 - Fetch feature: `shyft features get <featureId> --json`
 

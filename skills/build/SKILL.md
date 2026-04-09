@@ -19,7 +19,7 @@ Execute an implementation plan with structured checkpoints and verification. Eac
 For subagent-driven execution: **shyft:subagent-dev**
 
 ## Prerequisites
-- `.shyft/config.json` exists (prompt user to run `shyft init` if missing)
+- `.shyft/config.json` exists (run `/shyft:init` if missing)
 - Resolve feature ID (explicit argument > `.shyft/context.json` > prompt user)
 - Locate plan in `.shyft/plans/`. If missing: `shyft features plan-history <featureId> --json`
 - No plan at all? Prompt user to run `/shyft:plan` first
