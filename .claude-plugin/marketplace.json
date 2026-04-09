@@ -9,16 +9,11 @@
       "name": "shyft",
       "source": {
         "source": "url",
-        "url": "https://github.com/shyft-dev/shyft-skills.git"
+        "url": "git@github.com:shyft-dev/shyft-skills.git"
       },
       "description": "Structured development workflow for coding agents — ideate, plan, build, verify — powered by the Shyft platform",
       "version": "0.2.0",
-      "author": {
-        "name": "Shyft",
-        "email": "support@shyft.dev"
-      },
-      "homepage": "https://github.com/shyft-dev/shyft-skills",
-      "license": "MIT"
+      "strict": true
     }
   ]
 }
