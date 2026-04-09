@@ -7,9 +7,9 @@ description: Use when starting new feature work, exploring a product idea, or wh
 
 ## Overview
 
-Refine a raw idea into business and technical requirements, then sync to Shyft. Business requirements are completed and confirmed **before** any technical discussion begins.
+Help turn a raw idea into a well-defined feature through natural collaborative dialogue. Business requirements are explored and confirmed **before** any technical discussion begins. Once both stages are complete, the feature syncs to Shyft.
 
-**Announce at start:** "I'm using the shyft:ideate skill to refine this idea into requirements."
+**Announce at start:** "I'm using the shyft:ideate skill to explore this idea with you."
 
 ## Prerequisites
 
@@ -41,6 +41,17 @@ Silently start phase tracking after prerequisites pass (do not show output to us
 shyft analytics end-phase ideate --json
 shyft analytics start-phase ideate --json
 ```
+
+## Project Context Scan
+
+Before asking any questions, understand the current state of the project:
+
+- Review project structure, key files, and documentation
+- Check recent commits to understand what's been happening
+- Note existing patterns, conventions, and architecture
+- Identify anything relevant to the user's idea
+
+This context informs better questions and avoids asking about things the codebase already answers.
 
 ## Stage Flow
 
@@ -77,18 +88,29 @@ digraph ideate_flow {
 
 ## Stage 1: Business Requirements
 
-Ask questions **one at a time** (multiple choice preferred):
+Explore the idea through conversation. Ask questions **one at a time** — prefer multiple choice when possible, but open-ended is fine too. If a topic needs more depth, ask follow-up questions before moving on.
 
-1. **Problem** — What problem does this solve? Who experiences it?
-2. **User** — Who is the primary user? Secondary users?
-3. **Success criteria** — What does success look like? How will we measure it?
-4. **Constraints** — Timeline, budget, compliance, platform constraints?
-5. **Acceptance criteria** — What conditions must be true when complete?
+**Areas to explore** (in roughly this order, but follow the conversation naturally):
 
-**Rules:**
-- One question per message — do not overwhelm
-- Present summary in sections (200-300 words), validate each
-- Do NOT discuss technical implementation during this stage
+- **Problem** — What problem does this solve? Who experiences it?
+- **Users** — Who is the primary user? Secondary users?
+- **Success criteria** — What does success look like? How will we measure it?
+- **Constraints** — Timeline, budget, compliance, platform constraints?
+- **Acceptance criteria** — What conditions must be true when complete?
+
+These are conversation threads, not a checklist. Drill deeper where needed. Circle back to earlier topics if new information changes the picture.
+
+**Exploring scope and approach:**
+
+Before confirming requirements, present **2-3 ways to frame or scope the feature** with trade-offs. Lead with your recommendation and explain why. This helps the user think through what they actually need versus what they initially described.
+
+Apply YAGNI ruthlessly — actively trim unnecessary scope from all designs.
+
+**Confirming requirements:**
+
+Once you believe you understand the requirements, present a summary in sections (200-300 words each). Check after each section whether it looks right so far. Be ready to go back and revise if something doesn't fit.
+
+Do NOT discuss technical implementation during this stage.
 
 ## Stage 2: Technical Analysis
 
@@ -169,10 +191,20 @@ Then ask: **"Would you like to start building this feature now?"**
 - If **yes** → invoke the `/shyft:build` skill immediately
 - If **no** → tell them they can run `/shyft:build` whenever they're ready
 
+## Key Principles
+
+- **One question at a time** — don't overwhelm with multiple questions in one message
+- **Multiple choice preferred** — easier to answer than open-ended when possible, but open-ended is fine too
+- **YAGNI ruthlessly** — actively remove unnecessary features and scope from all designs
+- **Explore alternatives** — always present 2-3 approaches before settling on one
+- **Incremental validation** — present designs and summaries in sections, validate each
+- **Be flexible** — go back and clarify when something doesn't make sense; earlier answers can change
+
 ## Red Flags — STOP
 
 - Discussing technical implementation before business requirements are confirmed
 - Asking multiple questions in one message
-- Skipping acceptance criteria
+- Skipping acceptance criteria or scope exploration
 - Writing code during ideation
 - Proceeding to planning or implementation before the spec is user-approved
+- Locking into a single approach without presenting alternatives
