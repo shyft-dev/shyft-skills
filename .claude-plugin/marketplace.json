@@ -7,7 +7,10 @@
   "plugins": [
     {
       "name": "shyft",
-      "source": "./",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/shyft-dev/shyft-skills.git"
+      },
       "description": "Structured development workflow for coding agents — ideate, plan, build, verify — powered by the Shyft platform",
       "version": "0.2.0",
       "author": {
