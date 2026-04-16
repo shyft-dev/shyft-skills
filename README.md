@@ -37,14 +37,22 @@ These skills are used by the core workflow or can be invoked independently:
 ## Installation
 
 ### Claude Code
+For stable use, install from the marketplace that tracks production releases.
 
 ```
-/plugin install shyft-skills
+# Add the Production marketplace
+/plugin marketplace add git@github.com:shyft-dev/shyft-marketplace.git
+
+# Install the plugin
+/plugin install shyft@shyft-skills
 ```
 #### Testing
+To use or test the latest skill changes, install the marketplace from this repository. 
+
 ```
 /plugin marketplace add git@github.com:shyft-dev/shyft-skills.git
-  /plugin install shyft-skills@shyft-skills
+
+/plugin install shyft-skills@shyft-skills
 ```
 
 ### Cursor
