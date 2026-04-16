@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**shyft-skills** is a multi-platform plugin that provides a structured four-phase development workflow (ideate → plan → build → verify) for AI coding agents. It targets Claude Code, Cursor, and Codex.
+**shyft-skills** is a multi-platform plugin that provides a structured three-phase development workflow (ideate → build → verify) for AI coding agents. It targets Claude Code, Cursor, and Codex.
 
 This is a skill/plugin distribution — there is no build system, package.json, or compiled output. Content is Markdown-based skill definitions, shell scripts, and configuration files.
 
@@ -12,8 +12,7 @@ This is a skill/plugin distribution — there is no build system, package.json, 
 
 - `skills/` — Core workflow definitions (each skill has a `SKILL.md` with YAML frontmatter)
   - `using-shyft/` — Foundation skill injected at session start
-  - `ideate/` — Business requirements gathering (Stage 1), delegates to `ideate-technical/` (Stage 2)
-  - `plan/` — Task breakdown with testable acceptance criteria
+  - `ideate/` — Business requirements (Stage 1), technical analysis via `ideate-technical/` (Stage 2), implementation planning via `ideate-plan/` (Stage 3)
   - `build/` — TDD-enforced implementation (red-green-refactor per task)
   - `verify/` — Requirements completeness, security review, code quality validation
   - `tdd/` — Standalone TDD skill (Red-Green-Refactor)
@@ -25,7 +24,7 @@ This is a skill/plugin distribution — there is no build system, package.json, 
   - `receiving-review/` — Code review feedback processing
   - `finishing-branch/` — Branch completion (merge/PR/keep/discard)
 - `commands/` — Slash command definitions
-  - `/shyft:ideate`, `/shyft:plan`, `/shyft:build`, `/shyft:verify` — Core phase commands
+  - `/shyft:ideate`, `/shyft:build`, `/shyft:verify` — Core phase commands
   - `/shyft:debug` — Invokes systematic debugging
   - `/shyft:finish` — Invokes branch completion
 - `agents/` — Specialized agent definitions
@@ -51,10 +50,9 @@ This is a skill/plugin distribution — there is no build system, package.json, 
 
 Each phase is strict internally but phases can be entered independently if prior work exists:
 
-1. **Ideate** — One question per message, business requirements first, then technical analysis with 2-3 approaches. Produces a spec document saved to `.shyft/specs/`. Includes a spec review loop (max 3 iterations) with the spec-reviewer agent; spec must pass review before planning can begin.
-2. **Plan** — Tasks sized to 2-5 minutes of agent work, each with testable acceptance criteria, ordered by dependency. Includes a scope check and plan review loop (max 3 iterations) before execution handoff.
-3. **Build** — References standalone skills (tdd, worktrees, subagent-dev, finishing-branch). Includes a plan review step and "when to stop" guidance. Subagent-dev uses two-stage review: spec compliance first, then code quality.
-4. **Verify** — Sequential checks: requirements mapping → test coverage → OWASP security review → code quality → summary report. Enforces the Iron Law: no claims without evidence; verification gate prevents rationalization.
+1. **Ideate** — Three stages: business requirements (one question at a time), technical analysis (2-3 approaches), and implementation planning (task breakdown). Produces both a spec document (`.shyft/specs/`) and an implementation plan (`.shyft/plans/`). Includes spec review loop and plan review loop (max 3 iterations each); both must pass before build can begin.
+2. **Build** — References standalone skills (tdd, worktrees, subagent-dev, finishing-branch). Includes a plan review step and "when to stop" guidance. Subagent-dev uses two-stage review: spec compliance first, then code quality.
+3. **Verify** — Sequential checks: requirements mapping → test coverage → OWASP security review → code quality → summary report. Enforces the Iron Law: no claims without evidence; verification gate prevents rationalization.
 
 ### Supporting Skills
 
@@ -104,7 +102,7 @@ Skills use Markdown with YAML frontmatter containing `name`, `description`, and 
 - Code review checkpoints happen every ~3 tasks during build
 - The code-reviewer agent produces findings with severity levels: critical (must fix), major (should fix), minor (nice to fix)
 - The spec-reviewer agent validates spec quality during ideation with up to 3 review iterations
-- Phase analytics are tracked silently via `shyft analytics start-phase`/`end-phase` in each core skill (ideate, plan, build, verify)
+- Phase analytics are tracked silently via `shyft analytics start-phase`/`end-phase` in each core skill (ideate, build, verify)
 
 ## Eval Conventions
 

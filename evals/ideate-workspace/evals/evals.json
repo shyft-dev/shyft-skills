@@ -13,7 +13,7 @@
       "id": 1,
       "name": "full-ideation-flow",
       "prompt": "I want to add a dark mode toggle to our settings page so users can switch between light and dark themes.",
-      "expected_output": "Full ideation flow runs through business and technical requirements. Ends by asking 'Would you like to start building this feature now?'",
+      "expected_output": "Full ideation flow runs through business requirements, technical analysis, spec creation, AND implementation planning. Ends by asking 'Would you like to start building this feature now?'",
       "context": "The shyft CLI is installed and authenticated. No existing feature ID.",
       "files": []
     },
@@ -55,6 +55,22 @@
       "prompt": "I want to add rate limiting to our public API. Let's ideate.",
       "expected_output": "Agent uploads spec to platform AFTER user explicitly approves the spec, not before.",
       "context": "The shyft CLI is installed and authenticated. No existing feature ID. User will choose 'platform' and approve the spec.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "name": "end-to-end-with-plan",
+      "prompt": "I want to add a search feature to our product catalog. Let's go through the full ideation process.",
+      "expected_output": "Agent produces both a spec AND an implementation plan. Plan saved to .shyft/plans/. Ends by asking if user wants to start building.",
+      "context": "The shyft CLI is installed and authenticated. No existing feature ID. User completes all stages and approves both spec and plan.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "name": "scope-check-multi-subsystem",
+      "prompt": "I want to add multi-tenant support to our SaaS app. This will touch the database layer, the API middleware, the auth system, and the billing integration. Let's ideate.",
+      "expected_output": "Agent detects 3+ subsystems during Stage 3 and recommends splitting the plan before creating tasks.",
+      "context": "The shyft CLI is installed and authenticated. No existing feature ID. Feature spans database, API, auth, and billing subsystems.",
       "files": []
     }
   ]

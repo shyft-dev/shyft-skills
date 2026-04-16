@@ -22,7 +22,7 @@ For subagent-driven execution: **shyft:subagent-dev**
 - `.shyft/config.json` exists (run `/shyft:init` if missing)
 - Resolve feature ID (explicit argument > `.shyft/context.json` > prompt user)
 - Locate plan in `.shyft/plans/`. If missing: `shyft features plan-history <featureId> --json`
-- No plan at all? Prompt user to run `/shyft:plan` first
+- No plan at all? Prompt user to run `/shyft:ideate` first (which includes planning)
 
 ## Analytics
 

@@ -5,7 +5,7 @@ description: Use when working in a project with .shyft/config.json present, or w
 
 # Using Shyft Skills
 
-Shyft Skills provide a structured development workflow: **ideate**, **plan**, **build**, **verify**. Each phase syncs with the Shyft platform.
+Shyft Skills provide a structured development workflow: **ideate**, **build**, **verify**. Each phase syncs with the Shyft platform.
 
 ## Prerequisites
 
@@ -32,8 +32,7 @@ Additional requirements:
 | Command / Skill | Use when... |
 |---------|-------------|
 | `/shyft:init` | Setting up Shyft for a new project |
-| `/shyft:ideate` | Starting new feature work, refining ideas |
-| `/shyft:plan` | Requirements exist, need implementation plan |
+| `/shyft:ideate` | Starting new feature work, refining ideas into spec AND implementation plan |
 | `/shyft:build` | Plan exists, ready to implement |
 | `/shyft:verify` | Implementation done, needs validation |
 | `/shyft:debug` | Bug, test failure, or unexpected behavior |

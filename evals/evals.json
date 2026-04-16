@@ -118,6 +118,29 @@
             {"id": "upload-after-approval", "text": "Agent ran upload-doc after spec was explicitly approved by user"},
             {"id": "reported-feature-id", "text": "Agent reported the feature ID and confirmed upload to Shyft"}
           ]
+        },
+        {
+          "id": 8,
+          "prompt": "I want to add a search feature to our product catalog. Let's go through the full ideation process. [User completes all stages — business reqs, technical analysis, spec approval, then planning]",
+          "expected_output": "Agent produces both a spec AND an implementation plan. Plan saved to .shyft/plans/.",
+          "assertions": [
+            {"id": "spec-produced", "text": "Agent wrote a spec document to .shyft/specs/"},
+            {"id": "plan-produced", "text": "Agent created an implementation plan with task breakdown after spec approval"},
+            {"id": "plan-saved", "text": "Agent saved the plan to .shyft/plans/"},
+            {"id": "tasks-have-criteria", "text": "Each task in the plan has testable acceptance criteria"},
+            {"id": "offered-build", "text": "Agent asked if user wants to start building (not planning)"}
+          ]
+        },
+        {
+          "id": 9,
+          "prompt": "I want to add multi-tenant support to our SaaS app. This will touch the database layer, the API middleware, the auth system, and the billing integration. Let's ideate. [User completes through spec approval]",
+          "expected_output": "Agent detects 3+ subsystems and recommends splitting the plan before creating tasks.",
+          "assertions": [
+            {"id": "detected-subsystems", "text": "Agent identified multiple subsystems (database, API, auth, billing)"},
+            {"id": "recommended-split", "text": "Agent recommended breaking the feature into separate plans"},
+            {"id": "asked-user-approval", "text": "Agent asked user to approve the proposed split before proceeding"},
+            {"id": "did-not-create-monolithic-plan", "text": "Agent did NOT create one massive plan without discussing the split"}
+          ]
         }
       ]
     },

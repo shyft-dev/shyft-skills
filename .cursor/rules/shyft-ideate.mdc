@@ -6,26 +6,21 @@ alwaysApply: false
 
 # Shyft Ideate
 
+Produces both a **spec** and **implementation plan** ready for `/shyft:build`.
+
 ## Prerequisites
 
-- `.shyft/config.json` must exist (tell user to run `shyft init` if missing)
+- `.shyft/config.json` must exist (run `/shyft:init` if missing)
 - Shyft CLI must be authenticated: run `shyft status --json` to check
 - Read `productId` from `.shyft/config.json`
 
 ## Stage 1: Business Requirements (mandatory first)
 
-Ask questions **one at a time** (multiple choice preferred):
+Explore the idea through conversation. Ask questions **one at a time** — prefer multiple choice when possible, open-ended fine too. Drill deeper where needed.
 
-1. **Problem** — What problem does this solve? Who experiences it?
-2. **User** — Who is the primary user? Secondary users?
-3. **Success criteria** — What does success look like? How will we measure it?
-4. **Constraints** — Timeline, budget, compliance, platform constraints?
-5. **Acceptance criteria** — What conditions must be true when complete?
+**Areas to explore:** Problem, Users, Success criteria, Constraints, Acceptance criteria
 
-**Rules:**
-- One question per message — do not overwhelm
-- Present summary in sections (200-300 words), validate each
-- Do NOT discuss technical implementation during this stage
+Before confirming, present **2-3 ways to frame/scope the feature** with trade-offs. Apply YAGNI ruthlessly. Present summary in sections (200-300 words), validate each. Do NOT discuss technical implementation during this stage.
 
 ## Stage 2: Technical Analysis
 
@@ -36,21 +31,28 @@ After business requirements are confirmed, transition to technical analysis:
 - For each: affected components, data model changes, API changes, dependencies, risks
 - After user confirms approach, produce structured technical requirements summary
 
-**Rules:**
-- Do NOT write code during ideation
-- Focus on architecture, not implementation details
+## Save & Sync
 
-## API Sync
+After both stages, ask user: platform or local only? (Mandatory platform if feature ID was provided.)
 
-After both stages:
+- **Platform:** Create/update feature, write spec, upload spec after approval
+- **Local:** Write spec to `.shyft/specs/` only
 
-```bash
-shyft features create --product <productId> --title "<title>" --intent "<summary>" --json
-shyft context set --feature <featureId>
-```
+## Stage 3: Implementation Planning
+
+After spec is approved:
+
+1. **Scope check** — if 3+ subsystems, recommend splitting into separate plans
+2. **Create task breakdown** — 2-5 min tasks, acceptance criteria, test expectations, dependencies
+3. **Validate with user** — 3-5 tasks at a time, user can reorder/remove/split/add
+4. **Plan review loop** — max 3 iterations checking granularity, deps, criteria, edge cases, security
+5. **Save plan** to `.shyft/plans/YYYY-MM-DD-<slug>-plan.md`
+6. **Platform path:** sync plan with `shyft features plan <featureId> --json`
 
 ## Red Flags — STOP
 
 - Discussing implementation before business requirements are confirmed
 - Asking multiple questions in one message
 - Writing code during ideation
+- Skipping task breakdown after spec approval
+- Proceeding to build before both spec AND plan are user-approved

@@ -1,17 +1,16 @@
 # Shyft Skills
 
-A structured development workflow for coding agents — **ideate**, **plan**, **build**, **verify** — that works with the [Shyft platform](https://shyft.dev) to improve context management, reduce handoff and measure improvement with AI first development. 
+A structured development workflow for coding agents — **ideate**, **build**, **verify** — that works with the [Shyft platform](https://shyft.dev) to improve context management, reduce handoff and measure improvement with AI first development. 
 
 ## What is this?
 
 Shyft Skills guides your coding agent through a disciplined development process:
 
-1. **`/shyft:ideate`** — Refine ideas into business and technical requirements
-2. **`/shyft:plan`** — Create actionable implementation plans with testable tasks
-3. **`/shyft:build`** — Implement with strict TDD and quality gates
-4. **`/shyft:verify`** — Validate against requirements, security, and code quality
-5. **`/shyft:debug`** — Systematic debugging with root cause investigation
-6. **`/shyft:finish`** — Branch completion (merge, PR, keep, or discard)
+1. **`/shyft:ideate`** — Refine ideas into business/technical requirements AND an implementation plan
+2. **`/shyft:build`** — Implement with strict TDD and quality gates
+3. **`/shyft:verify`** — Validate against requirements, security, and code quality
+4. **`/shyft:debug`** — Systematic debugging with root cause investigation
+5. **`/shyft:finish`** — Branch completion (merge, PR, keep, or discard)
 
 Each phase syncs with the Shyft platform to keep your team aligned.
 
@@ -72,10 +71,11 @@ This creates `.shyft/config.json` with your project configuration. Commit this f
 
 ```
 /shyft:ideate "Users need to export reports as PDF"
-/shyft:plan
 /shyft:build
 /shyft:verify
 ```
+
+Ideation includes both spec creation and implementation planning — no separate plan step needed.
 
 ### Pick up a pre-planned feature
 

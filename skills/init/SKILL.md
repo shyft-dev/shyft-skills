@@ -100,8 +100,7 @@ Tell the user:
 
 > "Shyft is set up for this project. You can now start building features with the Shyft workflow:
 >
-> - `/shyft:ideate` — Start refining a new feature idea
-> - `/shyft:plan` — Create an implementation plan for an existing feature
+> - `/shyft:ideate` — Start refining a new feature idea (includes planning)
 > - `/shyft:build` — Implement a planned feature"
 
 ## Key Principles
