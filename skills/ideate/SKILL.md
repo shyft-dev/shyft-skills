@@ -51,7 +51,29 @@ Before asking any questions, understand the current state of the project:
 - Note existing patterns, conventions, and architecture
 - Identify anything relevant to the user's idea
 
-This context informs better questions and avoids asking about things the codebase already answers.
+### Product Context from Shyft
+
+After reviewing the local project, fetch product-level context from the platform:
+
+```bash
+shyft context overview --json
+shyft context features --json
+```
+
+Use this data to:
+- **Detect feature conflicts** — Compare the user's idea against existing features. If a feature with similar title, intent, or affected areas already exists, surface it immediately: *"I see there's already a feature 'X' that touches similar areas. Should we check for conflicts before proceeding?"*
+- **Understand product scope** — Feature counts by stage, linked repositories, and architecture excerpts inform better questions
+- **Identify in-flight work** — Features in the build stage may conflict with the new idea
+
+If a potential conflict is detected, drill deeper before continuing:
+
+```bash
+shyft context feature <conflicting-featureId> --json
+```
+
+This retrieves the full feature detail (intent, plan steps, affected files, linked PRs) so you can assess whether the new feature overlaps, extends, or conflicts with existing work.
+
+This context informs better questions and avoids asking about things the codebase or existing features already answer.
 
 ## Stage Flow
 

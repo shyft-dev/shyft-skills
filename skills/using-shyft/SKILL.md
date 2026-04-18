@@ -70,6 +70,12 @@ shyft features upload-doc <featureId> --file <path> --json
 shyft features link-pr <featureId> --url <url> --json
 shyft features update <featureId> --stage <stage> --json
 shyft context set --feature <featureId>
+shyft context overview --json
+shyft context features --json
+shyft context feature <featureId> --json
+shyft context architecture --json
+shyft context plans --json
+shyft context search "<query>" --json
 shyft analytics start-phase <phase> --json
 shyft analytics end-phase <phase> --json
 shyft analytics status --json

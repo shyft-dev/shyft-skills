@@ -19,6 +19,16 @@ Stage 2 of ideation. Transitions from "what to build" to "how to build it" after
 - Identify affected components, data models, APIs
 - Note existing patterns and conventions
 
+When deeper cross-repo or architectural context is needed, use the platform context commands:
+
+```bash
+shyft context architecture --json           # Full architecture docs for linked repos
+shyft context search "<query>" --json       # Semantic code search across repos
+shyft context plans --json                  # Active build plans (avoid conflicting with in-flight work)
+```
+
+Use these when evaluating approaches that may touch shared infrastructure, cross-repo boundaries, or areas where other features are actively being built.
+
 After codebase exploration, ask the user: **"Would you like an architecture diagram showing the affected components and how they relate to this feature?"** If yes, produce a text-based diagram (Mermaid or dot format) illustrating the relevant components, their relationships, and where the feature fits in.
 
 ### 2. Design for Isolation
