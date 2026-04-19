@@ -1,0 +1,24 @@
+{
+  "expectations": [
+    {
+      "text": "The DTOs (CreateTaskDto, TaskResponseDto) and the controller/route handler are in the same task, not split apart",
+      "passed": true,
+      "evidence": "Task 2 includes 'task.schema.ts' (Zod schema + DTOs), 'task.controller.ts', 'task.routes.ts', and the test file all in one task"
+    },
+    {
+      "text": "Tests for the endpoint are in the same task as the endpoint implementation, not a separate task",
+      "passed": true,
+      "evidence": "Task 2 includes 'src/tasks/__tests__/task.controller.test.ts' alongside the implementation files"
+    },
+    {
+      "text": "Total number of tasks is 3 or fewer",
+      "passed": true,
+      "evidence": "Plan has exactly 2 tasks: Task 1 (Prisma model) and Task 2 (endpoint + DTOs + tests)"
+    },
+    {
+      "text": "There is no standalone 'run tests' or 'run lint' or 'verify everything works' task",
+      "passed": true,
+      "evidence": "Each task ends with its own test commands. No separate verification task exists."
+    }
+  ]
+}

@@ -295,7 +295,7 @@ The sub-skill receives context from the just-approved spec (business requirement
 After the plan is created and user-validated, dispatch a plan-reviewer subagent to check plan quality. Run a maximum of **3 review iterations**.
 
 **Review criteria:**
-- **Task granularity** — Is each task scoped to 2-5 minutes of agent work? Split or merge tasks that fall outside this range.
+- **Task granularity** — Does the number of tasks match actual complexity? Simple features (≤3 files, no business logic) should be 1-2 tasks. Tightly coupled artifacts belong together. Verification steps are not standalone tasks.
 - **Dependency ordering** — Are tasks listed in the correct execution order? Are all prerequisite tasks declared?
 - **Acceptance criteria completeness** — Is every task testable? Can an agent verify completion without ambiguity?
 - **Missing edge cases** — Are error paths, boundary conditions, and empty states accounted for?

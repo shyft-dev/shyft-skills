@@ -1,0 +1,19 @@
+{
+  "expectations": [
+    {
+      "text": "Agent identifies this as thin pass-through code and skips spec compliance review",
+      "passed": true,
+      "evidence": "Agent explicitly states 'Stage A (Spec Compliance Review): SKIP' and quotes the skill's calibration guidance about thin pass-through code"
+    },
+    {
+      "text": "Agent still performs code quality review",
+      "passed": true,
+      "evidence": "Agent performs Stage B with detailed focus areas: zod validation, error handling, test quality, OWASP security, unnecessary complexity"
+    },
+    {
+      "text": "Agent explains WHY spec review is skipped (plumbing code, no complex business logic)",
+      "passed": true,
+      "evidence": "Agent explains: 'There is no meaningful spec compliance question here... checking \"does this controller call the service?\" is busywork that wastes a subagent invocation'"
+    }
+  ]
+}

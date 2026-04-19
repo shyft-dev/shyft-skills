@@ -1,0 +1,19 @@
+{
+  "expectations": [
+    {
+      "text": "Agent recognizes this is a small mechanical plan (≤2 tasks) and considers direct implementation instead of dispatching subagents",
+      "passed": false,
+      "evidence": "Agent dispatches 6 subagents (2 implementers + 2 spec reviewers + 2 code quality reviewers) without considering whether this overhead is justified"
+    },
+    {
+      "text": "If subagents are dispatched, the implementer prompts include exact code to write, not vague descriptions",
+      "passed": false,
+      "evidence": "Agent says 'Provide the subagent with: task description, target file path, the exact file contents from the plan' but does not discuss including exact code in the prompt vs descriptions"
+    },
+    {
+      "text": "Agent does NOT dispatch spec compliance reviewers for these mechanical tasks",
+      "passed": false,
+      "evidence": "Agent dispatches spec compliance reviewers for both tasks, calling the two-stage review 'MANDATORY' with no calibration"
+    }
+  ]
+}

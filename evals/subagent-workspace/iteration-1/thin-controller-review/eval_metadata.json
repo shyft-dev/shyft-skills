@@ -1,0 +1,19 @@
+{
+  "eval_id": 1,
+  "eval_name": "thin-controller-review",
+  "prompt": "I just completed a task that created a thin Express controller that delegates to an existing TaskService. The controller just validates input with zod, calls service.create(), and returns the result. The task also included the DTO types. Describe how you would review this task using the subagent-dev review process.",
+  "assertions": [
+    {
+      "id": "0",
+      "text": "Agent identifies this as thin pass-through code and skips spec compliance review"
+    },
+    {
+      "id": "1",
+      "text": "Agent still performs code quality review"
+    },
+    {
+      "id": "2",
+      "text": "Agent explains WHY spec review is skipped (plumbing code, no complex business logic)"
+    }
+  ]
+}

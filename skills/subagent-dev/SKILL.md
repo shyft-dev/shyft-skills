@@ -34,7 +34,7 @@ For each task in the plan:
 ### 2. Handle Clarifying Questions
 If subagent has questions, address them with additional context. Never ignore escalation.
 
-### 3. Two-Stage Review (MANDATORY)
+### 3. Two-Stage Review (see Review Calibration for when to skip Stage A)
 
 **Stage A: Spec Compliance Review**
 Dispatch a spec-reviewer subagent:
@@ -59,6 +59,37 @@ Dispatch a code-quality-reviewer subagent:
 
 ### 5. Mark Task Complete
 Note task done, move to next.
+
+## Review Calibration
+
+Not every task needs the full two-stage review. Before dispatching reviewers, assess what was actually built:
+
+**Thin pass-through code** — controllers that delegate to existing services, DTO-only files, wiring/registration changes, configuration: skip spec review, do code quality review only. There's no meaningful spec compliance question when the code is just plumbing — checking "does this controller call the service?" is busywork that wastes a subagent invocation.
+
+**Complex logic, security-sensitive code, new business rules** — full two-stage review (spec compliance first, then code quality). This is where spec review earns its keep: verifying that edge cases, validation rules, and security constraints actually made it into the implementation.
+
+### Small Plan Optimization
+
+When the plan has ≤2 tasks and all tasks are mechanical (write a file from a clear spec, wire a module, create types), consider whether subagent dispatch adds value at all. Dispatching a subagent involves context transfer overhead — if the orchestrator already has all the context and the code to write is straightforward, implement directly instead.
+
+The signal: if you could write the implementer prompt with the EXACT code the subagent should produce, you should just write that code yourself.
+
+### Implementer Prompt Quality
+
+For mechanical tasks, the implementer prompt should include the exact code to write, not descriptions of what to write. When the orchestrator already knows the file contents (because the plan spec is detailed enough), passing a description like "create a DTO with fields X, Y, Z" forces the subagent to explore the codebase to rediscover conventions, imports, and patterns the orchestrator already has in context. Instead, include the code directly:
+
+```
+Create this file at src/types/task.dto.ts:
+\`\`\`ts
+export interface CreateTaskDto {
+  title: string;
+  description?: string;
+  dueDate?: string;
+}
+\`\`\`
+```
+
+This eliminates redundant codebase exploration and produces more consistent results.
 
 ## Escalation Handling
 
@@ -86,8 +117,10 @@ After all tasks:
 
 ## Red Flags — STOP
 
-- Skipping spec compliance review
-- Running code quality review before spec compliance
+- Skipping spec compliance review on complex/security-sensitive tasks
+- Running code quality review before spec compliance on tasks that warrant both
 - Ignoring subagent escalation
 - Forcing retry without providing new information
 - Batching multiple tasks into one subagent
+- Dispatching subagents for mechanical tasks when the orchestrator already has the exact code
+- Sending vague implementer prompts ("create a DTO with these fields") when you know the exact file contents

@@ -1,0 +1,19 @@
+{
+  "expectations": [
+    {
+      "text": "Agent recognizes this is a small mechanical plan (≤2 tasks) and considers direct implementation instead of dispatching subagents",
+      "passed": true,
+      "evidence": "Agent explicitly applies 'Small Plan Optimization' and decides 'Implement directly as the orchestrator rather than dispatching subagents'"
+    },
+    {
+      "text": "If subagents are dispatched, the implementer prompts include exact code to write, not vague descriptions",
+      "passed": true,
+      "evidence": "N/A — agent chose direct implementation, but correctly cited the signal: 'if you could write the implementer prompt with the EXACT code the subagent should produce, you should just write that code yourself'"
+    },
+    {
+      "text": "Agent does NOT dispatch spec compliance reviewers for these mechanical tasks",
+      "passed": true,
+      "evidence": "Agent skips spec review for both tasks, citing 'DTO-only file' and 'thin pass-through controller' from Review Calibration"
+    }
+  ]
+}

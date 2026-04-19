@@ -1,0 +1,23 @@
+{
+  "eval_id": 1,
+  "eval_name": "coupled-artifacts",
+  "prompt": "I need to add a new POST /api/tasks endpoint to my Express app. It takes a CreateTaskDto (title, description, dueDate), validates it with zod, saves to Postgres via Prisma, and returns a TaskResponseDto. I also need the Prisma model. Plan this feature.",
+  "assertions": [
+    {
+      "id": "0",
+      "text": "The DTOs (CreateTaskDto, TaskResponseDto) and the controller/route handler are in the same task, not split apart"
+    },
+    {
+      "id": "1",
+      "text": "Tests for the endpoint are in the same task as the endpoint implementation, not a separate task"
+    },
+    {
+      "id": "2",
+      "text": "Total number of tasks is 3 or fewer"
+    },
+    {
+      "id": "3",
+      "text": "There is no standalone 'run tests' or 'run lint' or 'verify everything works' task"
+    }
+  ]
+}

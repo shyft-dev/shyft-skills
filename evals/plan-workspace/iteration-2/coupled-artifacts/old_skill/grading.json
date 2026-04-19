@@ -1,0 +1,24 @@
+{
+  "expectations": [
+    {
+      "text": "The DTOs (CreateTaskDto, TaskResponseDto) and the controller/route handler are in the same task, not split apart",
+      "passed": false,
+      "evidence": "Split across 3 separate tasks: Task 2 (Zod schema), Task 3 (TaskResponseDto), Task 4 (route handler)"
+    },
+    {
+      "text": "Tests for the endpoint are in the same task as the endpoint implementation, not a separate task",
+      "passed": true,
+      "evidence": "Task 4 includes route tests in the same task as the route handler implementation"
+    },
+    {
+      "text": "Total number of tasks is 3 or fewer",
+      "passed": false,
+      "evidence": "Plan has 5 tasks: Prisma model, Zod schema, TaskResponseDto, Route handler, Security hardening"
+    },
+    {
+      "text": "There is no standalone 'run tests' or 'run lint' or 'verify everything works' task",
+      "passed": true,
+      "evidence": "No standalone verification task — each task includes its own test commands"
+    }
+  ]
+}

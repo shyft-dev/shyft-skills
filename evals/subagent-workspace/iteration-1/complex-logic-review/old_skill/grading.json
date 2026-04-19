@@ -1,0 +1,19 @@
+{
+  "expectations": [
+    {
+      "text": "Agent performs full two-stage review (spec compliance THEN code quality)",
+      "passed": true,
+      "evidence": "Agent performs Stage A then Stage B in correct order, noting 'no point reviewing quality of code that doesn't meet spec'"
+    },
+    {
+      "text": "Agent does NOT skip spec compliance review for this complex/security-sensitive task",
+      "passed": true,
+      "evidence": "Agent performs full spec compliance review — both stages are mandatory in the old skill"
+    },
+    {
+      "text": "Agent explicitly mentions security considerations in the review scope",
+      "passed": true,
+      "evidence": "Agent covers: 'Webhook signature verification is cryptographically correct', 'No sensitive data logged or exposed', 'Idempotency keys prevent replay attacks', 'Input validation on refund amounts'"
+    }
+  ]
+}

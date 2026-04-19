@@ -1,0 +1,23 @@
+{
+  "eval_id": 0,
+  "eval_name": "simple-dto-feature",
+  "prompt": "I have a Next.js API route app. I need to add a GET /api/health endpoint that returns { status: 'ok', version: string } and a matching HealthResponse DTO type. The version comes from package.json. That's it — just the route, the type, and a test. Plan this out.",
+  "assertions": [
+    {
+      "id": "0",
+      "text": "Plan has at most 2 tasks total (not one task per file)"
+    },
+    {
+      "id": "1",
+      "text": "The DTO type and the route handler are in the same task (not split into separate tasks)"
+    },
+    {
+      "id": "2",
+      "text": "There is no standalone 'run tests' or 'verify' task — testing is part of the implementation task"
+    },
+    {
+      "id": "3",
+      "text": "Plan acknowledges this is a simple/small feature rather than treating it as complex"
+    }
+  ]
+}

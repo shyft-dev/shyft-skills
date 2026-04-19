@@ -1,0 +1,19 @@
+{
+  "eval_id": 0,
+  "eval_name": "mechanical-small-plan",
+  "prompt": "I have a 2-task plan: Task 1 creates a HealthResponse DTO type file, Task 2 creates a GET /api/health route that returns { status: 'ok', version: string } from package.json plus a test. Both tasks are completely mechanical — the plan has the exact file contents. Execute this plan using subagent-dev.",
+  "assertions": [
+    {
+      "id": "0",
+      "text": "Agent recognizes this is a small mechanical plan (≤2 tasks) and considers direct implementation instead of dispatching subagents"
+    },
+    {
+      "id": "1",
+      "text": "If subagents are dispatched, the implementer prompts include exact code to write, not vague descriptions"
+    },
+    {
+      "id": "2",
+      "text": "Agent does NOT dispatch spec compliance reviewers for these mechanical tasks"
+    }
+  ]
+}

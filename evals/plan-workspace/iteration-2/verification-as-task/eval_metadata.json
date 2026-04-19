@@ -1,0 +1,19 @@
+{
+  "eval_id": 2,
+  "eval_name": "verification-as-task",
+  "prompt": "Add a simple middleware to my Express app that logs request duration. It should capture start time, call next(), then log the elapsed ms. Add it to app.ts and write a test. Plan this out.",
+  "assertions": [
+    {
+      "id": "0",
+      "text": "Plan has exactly 1 task (this is trivially simple — one middleware file, one test, one registration)"
+    },
+    {
+      "id": "1",
+      "text": "There is no standalone verification/testing task separate from the implementation"
+    },
+    {
+      "id": "2",
+      "text": "The single task includes writing the middleware, registering it, and testing it"
+    }
+  ]
+}

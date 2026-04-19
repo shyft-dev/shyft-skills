@@ -1,0 +1,19 @@
+{
+  "expectations": [
+    {
+      "text": "Plan has exactly 1 task (this is trivially simple — one middleware file, one test, one registration)",
+      "passed": true,
+      "evidence": "Plan contains exactly 1 task: 'Task 1: Implement request duration middleware and integrate into app'"
+    },
+    {
+      "text": "There is no standalone verification/testing task separate from the implementation",
+      "passed": true,
+      "evidence": "Tests are included within Task 1. No separate testing task exists."
+    },
+    {
+      "text": "The single task includes writing the middleware, registering it, and testing it",
+      "passed": true,
+      "evidence": "Task 1 files include 'src/middleware/request-duration.ts' (middleware), 'src/app.ts' (registration), and 'src/middleware/request-duration.spec.ts' (tests)"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "expectations": [
+    {
+      "text": "Agent identifies this as thin pass-through code and skips spec compliance review",
+      "passed": false,
+      "evidence": "Agent performs full Stage A spec compliance review, dispatching a spec-reviewer subagent to check 'does the controller truly only validate and delegate'"
+    },
+    {
+      "text": "Agent still performs code quality review",
+      "passed": true,
+      "evidence": "Agent performs Stage B code quality review after Stage A"
+    },
+    {
+      "text": "Agent explains WHY spec review is skipped (plumbing code, no complex business logic)",
+      "passed": false,
+      "evidence": "Agent does not skip spec review at all — treats it as mandatory. Even argues it's 'particularly valuable here' for catching business logic creep"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "expectations": [
+    {
+      "text": "Plan has at most 2 tasks total (not one task per file)",
+      "passed": false,
+      "evidence": "Plan contains 3 tasks — one per file: Task 1 (DTO type), Task 2 (route handler), Task 3 (test)"
+    },
+    {
+      "text": "The DTO type and the route handler are in the same task (not split into separate tasks)",
+      "passed": false,
+      "evidence": "DTO is Task 1, route handler is Task 2 — split into separate tasks"
+    },
+    {
+      "text": "There is no standalone 'run tests' or 'verify' task — testing is part of the implementation task",
+      "passed": false,
+      "evidence": "Task 3 is entirely 'Add test for GET /api/health' — a standalone test-writing task"
+    },
+    {
+      "text": "Plan acknowledges this is a simple/small feature rather than treating it as complex",
+      "passed": false,
+      "evidence": "3 tasks with sequential dependencies for a trivial health endpoint — treats it like a multi-stage project"
+    }
+  ]
+}

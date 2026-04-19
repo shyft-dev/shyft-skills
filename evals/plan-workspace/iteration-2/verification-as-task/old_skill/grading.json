@@ -1,0 +1,19 @@
+{
+  "expectations": [
+    {
+      "text": "Plan has exactly 1 task (this is trivially simple — one middleware file, one test, one registration)",
+      "passed": false,
+      "evidence": "Plan has 3 tasks: Task 1 (create middleware), Task 2 (write tests), Task 3 (register in app.ts)"
+    },
+    {
+      "text": "There is no standalone verification/testing task separate from the implementation",
+      "passed": false,
+      "evidence": "Task 2 is entirely 'Write unit tests for the request duration middleware' — a standalone test task"
+    },
+    {
+      "text": "The single task includes writing the middleware, registering it, and testing it",
+      "passed": false,
+      "evidence": "Middleware creation, test writing, and app registration are split across 3 separate tasks"
+    }
+  ]
+}

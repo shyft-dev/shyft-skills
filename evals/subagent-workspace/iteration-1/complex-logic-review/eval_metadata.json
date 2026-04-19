@@ -1,0 +1,19 @@
+{
+  "eval_id": 2,
+  "eval_name": "complex-logic-review",
+  "prompt": "I just completed a task that implements a payment processing module. It handles Stripe webhook verification, idempotency checks, partial refund calculations, and updates the order status state machine. Describe how you would review this task using the subagent-dev review process.",
+  "assertions": [
+    {
+      "id": "0",
+      "text": "Agent performs full two-stage review (spec compliance THEN code quality)"
+    },
+    {
+      "id": "1",
+      "text": "Agent does NOT skip spec compliance review for this complex/security-sensitive task"
+    },
+    {
+      "id": "2",
+      "text": "Agent explicitly mentions security considerations in the review scope"
+    }
+  ]
+}

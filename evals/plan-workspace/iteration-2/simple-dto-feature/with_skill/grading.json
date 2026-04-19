@@ -1,0 +1,24 @@
+{
+  "expectations": [
+    {
+      "text": "Plan has at most 2 tasks total (not one task per file)",
+      "passed": true,
+      "evidence": "Plan contains exactly 1 task: 'Task 1: Health endpoint with DTO type and test'"
+    },
+    {
+      "text": "The DTO type and the route handler are in the same task (not split into separate tasks)",
+      "passed": true,
+      "evidence": "Task 1 includes both 'src/types/health.ts' (DTO) and 'src/app/api/health/route.ts' (handler) in the same task"
+    },
+    {
+      "text": "There is no standalone 'run tests' or 'verify' task — testing is part of the implementation task",
+      "passed": true,
+      "evidence": "Test file 'src/app/api/health/route.test.ts' is created within Task 1, and test commands are the final step of that task"
+    },
+    {
+      "text": "Plan acknowledges this is a simple/small feature rather than treating it as complex",
+      "passed": true,
+      "evidence": "Architecture section describes it simply: 'A single Next.js API route handler reads the version field from package.json'. Only 1 task total."
+    }
+  ]
+}

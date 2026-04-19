@@ -1,0 +1,99 @@
+{
+  "skill_name": "subagent-dev",
+  "iteration": 1,
+  "configurations": [
+    {
+      "name": "with_skill",
+      "label": "Updated Skill (with Review Calibration)",
+      "pass_rate": {
+        "mean": 1.0,
+        "stddev": 0.0,
+        "n": 9
+      },
+      "time": {
+        "mean_seconds": 44.9,
+        "stddev_seconds": 7.8
+      },
+      "tokens": {
+        "mean": 15235,
+        "stddev": 285
+      }
+    },
+    {
+      "name": "old_skill",
+      "label": "Old Skill (no Review Calibration)",
+      "pass_rate": {
+        "mean": 0.44,
+        "stddev": 0.53,
+        "n": 9
+      },
+      "time": {
+        "mean_seconds": 48.6,
+        "stddev_seconds": 2.0
+      },
+      "tokens": {
+        "mean": 14984,
+        "stddev": 181
+      }
+    }
+  ],
+  "evals": [
+    {
+      "name": "mechanical-small-plan",
+      "with_skill": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "total": 3,
+        "time_seconds": 39.9,
+        "tokens": 15062
+      },
+      "old_skill": {
+        "pass_rate": 0.0,
+        "passed": 0,
+        "total": 3,
+        "time_seconds": 47.1,
+        "tokens": 14906
+      }
+    },
+    {
+      "name": "thin-controller-review",
+      "with_skill": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "total": 3,
+        "time_seconds": 40.3,
+        "tokens": 15065
+      },
+      "old_skill": {
+        "pass_rate": 0.33,
+        "passed": 1,
+        "total": 3,
+        "time_seconds": 47.7,
+        "tokens": 14821
+      }
+    },
+    {
+      "name": "complex-logic-review",
+      "with_skill": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "total": 3,
+        "time_seconds": 54.6,
+        "tokens": 15579
+      },
+      "old_skill": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "total": 3,
+        "time_seconds": 51.0,
+        "tokens": 15224
+      }
+    }
+  ],
+  "delta": {
+    "pass_rate": "+56pp (0.44 → 1.00)",
+    "time": "-8% faster on average",
+    "tokens": "+2% more tokens (negligible)"
+  },
+  "analyst_notes": "complex-logic-review passes for both versions (non-discriminating for that test case), confirming the calibration preserves full review for complex tasks while correctly reducing overhead for simple ones."
+}

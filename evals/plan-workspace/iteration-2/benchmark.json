@@ -1,0 +1,98 @@
+{
+  "skill_name": "ideate-plan",
+  "iteration": 2,
+  "configurations": [
+    {
+      "name": "with_skill",
+      "label": "Updated Skill (with Scope Calibration)",
+      "pass_rate": {
+        "mean": 1.0,
+        "stddev": 0.0,
+        "n": 11
+      },
+      "time": {
+        "mean_seconds": 41.4,
+        "stddev_seconds": 10.8
+      },
+      "tokens": {
+        "mean": 15181,
+        "stddev": 584
+      }
+    },
+    {
+      "name": "old_skill",
+      "label": "Old Skill (without Scope Calibration)",
+      "pass_rate": {
+        "mean": 0.27,
+        "stddev": 0.47,
+        "n": 11
+      },
+      "time": {
+        "mean_seconds": 45.2,
+        "stddev_seconds": 14.0
+      },
+      "tokens": {
+        "mean": 15603,
+        "stddev": 1131
+      }
+    }
+  ],
+  "evals": [
+    {
+      "name": "simple-dto-feature",
+      "with_skill": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "total": 4,
+        "time_seconds": 31.8,
+        "tokens": 14722
+      },
+      "old_skill": {
+        "pass_rate": 0.0,
+        "passed": 0,
+        "total": 4,
+        "time_seconds": 36.8,
+        "tokens": 14793
+      }
+    },
+    {
+      "name": "coupled-artifacts",
+      "with_skill": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "total": 4,
+        "time_seconds": 53.0,
+        "tokens": 15845
+      },
+      "old_skill": {
+        "pass_rate": 0.5,
+        "passed": 2,
+        "total": 4,
+        "time_seconds": 61.4,
+        "tokens": 16971
+      }
+    },
+    {
+      "name": "verification-as-task",
+      "with_skill": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "total": 3,
+        "time_seconds": 39.3,
+        "tokens": 14977
+      },
+      "old_skill": {
+        "pass_rate": 0.0,
+        "passed": 0,
+        "total": 3,
+        "time_seconds": 37.4,
+        "tokens": 15046
+      }
+    }
+  ],
+  "delta": {
+    "pass_rate": "+73pp (0.27 → 1.00)",
+    "time": "-8% faster on average",
+    "tokens": "-3% fewer tokens on average"
+  }
+}
