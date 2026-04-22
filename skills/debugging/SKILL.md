@@ -1,6 +1,7 @@
 ---
 name: debugging
 description: Use when encountering any bug, test failure, or unexpected behavior — before proposing fixes, when errors are unclear, or when previous fix attempts have failed
+user-invocable: true
 ---
 
 # Debugging

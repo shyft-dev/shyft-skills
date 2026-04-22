@@ -1,6 +1,7 @@
 ---
 name: requesting-review
 description: Use when completing tasks, finishing features, or preparing to merge — triggers on task completion, feature completion, or before branch merge
+user-invocable: false
 ---
 
 # Requesting Review

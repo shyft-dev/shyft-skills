@@ -1,6 +1,7 @@
 ---
 name: build
 description: Use when an implementation plan exists and the feature needs to be built — triggers on plan files in .shyft/plans/ or when user is ready to implement a planned feature
+user-invocable: true
 ---
 
 # Shyft Build

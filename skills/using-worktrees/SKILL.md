@@ -1,6 +1,7 @@
 ---
 name: using-worktrees
 description: Use when starting feature work that needs isolation from the current workspace, before executing implementation plans, or when working on multiple branches simultaneously
+user-invocable: false
 ---
 
 # Using Worktrees

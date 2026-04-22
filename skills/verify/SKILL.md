@@ -1,6 +1,7 @@
 ---
 name: verify
 description: Use when feature implementation is complete and needs validation before shipping — triggers on completed build phase, passing tests, or when user asks to review, validate, or ship a feature
+user-invocable: true
 ---
 
 # Shyft Verify
