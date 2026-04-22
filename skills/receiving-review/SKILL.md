@@ -1,7 +1,6 @@
 ---
 name: receiving-review
 description: Use when receiving code review feedback — before implementing suggestions, especially if feedback seems unclear or technically questionable
-user-invocable: false
 ---
 
 # Receiving Review

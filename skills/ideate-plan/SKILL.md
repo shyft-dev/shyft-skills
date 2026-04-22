@@ -1,7 +1,6 @@
 ---
 name: ideate-plan
 description: Use when the spec has been approved during ideation and the conversation needs to transition from requirements to implementation task breakdown
-user-invocable: false
 ---
 
 # Shyft Ideate — Implementation Planning

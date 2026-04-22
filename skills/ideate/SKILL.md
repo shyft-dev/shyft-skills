@@ -1,7 +1,6 @@
 ---
 name: ideate
 description: Use when starting new feature work, exploring a product idea, or when requirements are undefined or incomplete — before any implementation planning or coding begins
-user-invocable: true
 ---
 
 # Shyft Ideate

@@ -1,7 +1,6 @@
 ---
 name: init
 description: Use when setting up Shyft for a new project, when .shyft/config.json is missing, or when the user needs to associate a project with a Shyft product
-user-invocable: true
 ---
 
 # Shyft Init

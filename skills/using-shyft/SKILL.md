@@ -1,7 +1,6 @@
 ---
 name: using-shyft
 description: Use when working in a project with .shyft/config.json present, or when the user mentions Shyft features, ideation, planning, building, or verification workflows
-user-invocable: false
 ---
 
 # Using Shyft Skills
