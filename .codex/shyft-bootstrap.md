@@ -1,7 +1,7 @@
 # Shyft Skills Bootstrap for Codex
 
 <EXTREMELY_IMPORTANT>
-You have Shyft skills — a structured development workflow: ideate, plan, build, verify.
+You have Shyft skills — a structured development workflow: ideate, build, verify.
 
 **Prerequisites:**
 - Shyft CLI must be installed and authenticated (`shyft login`)

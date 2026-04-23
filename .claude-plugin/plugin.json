@@ -1,12 +1,13 @@
 {
   "name": "shyft",
-  "description": "Structured development workflow for coding agents — ideate, plan, build, verify — powered by the Shyft platform",
+  "description": "Structured development workflow for coding agents — ideate, build, verify — powered by the Shyft platform",
   "version": "0.2.0",
   "author": {
     "name": "Shyft",
     "email": "support@shyft.dev"
   },
   "homepage": "https://github.com/shyft-dev/shyft-skills",
+  "repository": "https://github.com/shyft-dev/shyft-skills",
   "license": "MIT",
   "keywords": [
     "shyft",

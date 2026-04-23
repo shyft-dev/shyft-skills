@@ -1,0 +1,26 @@
+{
+  "name": "shyft",
+  "displayName": "Shyft",
+  "description": "Structured development workflow for coding agents — ideate, build, verify — powered by the Shyft platform",
+  "version": "0.2.0",
+  "author": {
+    "name": "Shyft",
+    "email": "support@shyft.dev"
+  },
+  "homepage": "https://github.com/shyft-dev/shyft-skills",
+  "repository": "https://github.com/shyft-dev/shyft-skills",
+  "license": "MIT",
+  "keywords": [
+    "shyft",
+    "skills",
+    "workflow",
+    "tdd",
+    "ideation",
+    "planning",
+    "verification",
+    "spec-driven"
+  ],
+  "skills": "./skills/",
+  "agents": "./agents/",
+  "hooks": "./hooks/"
+}

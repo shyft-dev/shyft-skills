@@ -11,9 +11,8 @@
         "source": "url",
         "url": "git@github.com:shyft-dev/shyft-skills.git"
       },
-      "description": "Structured development workflow for coding agents — ideate, plan, build, verify — powered by the Shyft platform",
-      "version": "0.2.0",
-      "strict": true
+      "description": "Structured development workflow for coding agents — ideate, build, verify — powered by the Shyft platform",
+      "version": "0.2.0"
     }
   ]
 }
