@@ -20,6 +20,7 @@ const escaped = JSON.stringify(content).slice(1, -1);
 
 const output = {
   hookSpecificOutput: {
+    hookEventName: 'SessionStart',
     additionalContext: `<EXTREMELY_IMPORTANT>\n${escaped}\n</EXTREMELY_IMPORTANT>`
   }
 };
