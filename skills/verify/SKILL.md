@@ -71,7 +71,7 @@ A single false "tests pass" claim can cost the user hours of debugging. A single
 
 ## Prerequisites
 
-- `.shyft/config.json` exists (run `/shyft:init` if missing)
+- `.shyft/config.json` exists (run `/shyft:init-shyft` if missing)
 - Resolve feature ID (explicit argument > `.shyft/context.json` > prompt user)
 - Fetch requirements: `shyft features get <featureId> --json`
 - Locate plan in `.shyft/plans/`
