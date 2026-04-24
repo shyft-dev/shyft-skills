@@ -1,6 +1,7 @@
 ---
 name: subagent-dev
 description: Use when executing implementation plans with independent tasks in the current session — dispatches fresh subagent per task with two-stage review
+user-invocable: false
 ---
 
 # Shyft Subagent-Driven Development

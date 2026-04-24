@@ -1,6 +1,7 @@
 ---
 name: tdd
 description: Use when implementing any feature or bugfix, before writing implementation code — enforces writing tests first with Red-Green-Refactor discipline
+user-invocable: false
 ---
 
 # Shyft TDD — Test-Driven Development

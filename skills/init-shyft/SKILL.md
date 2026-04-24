@@ -1,5 +1,5 @@
 ---
-name: init
+name: init-shyft
 description: Use when setting up Shyft for a new project, when .shyft/config.json is missing, or when the user needs to associate a project with a Shyft product
 ---
 
@@ -9,7 +9,7 @@ description: Use when setting up Shyft for a new project, when .shyft/config.jso
 
 Guide the user through initializing Shyft for their project. This connects the current directory to a Shyft product so that all workflow skills (ideate, plan, build, verify) can sync with the platform.
 
-**Announce at start:** "I'm using the shyft:init skill to set up Shyft for this project."
+**Announce at start:** "I'm using the init-shyft skill to set up Shyft for this project."
 
 ## Prerequisites
 
@@ -25,7 +25,7 @@ which shyft
 >
 > 1. Visit [shyft.dev](https://shyft.dev) to download the CLI
 > 2. Run `shyft login` to authenticate
-> 3. Then re-run `/shyft:init`
+> 3. Then re-run `/init-shyft`
 
 Verify authentication:
 
@@ -42,7 +42,7 @@ Check if `.shyft/config.json` already exists. If it does:
 1. Read and display the current configuration
 2. Ask the user: **"This project is already initialized. Would you like to re-initialize with a different product?"**
    - If **yes** → continue with the process below
-   - If **no** → inform them they're all set and suggest `/shyft:ideate` to start feature work
+   - If **no** → inform them they're all set and suggest shyft:ideate to start feature work
 
 ## Process
 

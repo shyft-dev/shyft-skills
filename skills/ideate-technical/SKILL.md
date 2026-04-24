@@ -1,6 +1,7 @@
 ---
 name: ideate-technical
 description: Use when business requirements have been confirmed during ideation and the conversation needs to transition from problem definition to technical approach and architecture
+user-invocable: false
 ---
 
 # Shyft Ideate — Technical Analysis

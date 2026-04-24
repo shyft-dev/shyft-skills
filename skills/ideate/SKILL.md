@@ -23,13 +23,13 @@ which shyft
 
 > The Shyft CLI is required but wasn't found on your system. To install it:
 >
-> 1. Visit [shyft.dev](https://shyft.dev) to download the CLI
+> 1. Visit [shyft.dev](https://shyft.dev) or [GitHub shyft-dev/shyft-cli](https://github.com/shift-dev/shyft-cli) for download instructions
 > 2. Run `shyft login` to authenticate
 > 3. Run `shyft init` in your project directory to set up the project
-> 4. Then re-run `/shyft:ideate`
+> 4. Then re-run `shyft:ideate` skill
 
 Then remaining prerequisites (only if CLI exists):
-- `.shyft/config.json` exists (run `/shyft:init` if missing)
+- `.shyft/config.json` exists (run `/init-shyft` if missing)
 - Shyft CLI authenticated: `shyft status --json`
 - Read `productId` from `.shyft/config.json`
 
@@ -329,7 +329,7 @@ shyft features plan <featureId> --json
 
 Then ask: **"Would you like to start building this feature now?"**
 
-- If **yes** → invoke the `/shyft:build` skill immediately
+- If **yes** → invoke the shyft:build skill immediately
 - If **no** → tell them they can run `/shyft:build` whenever they're ready
 
 ## Key Principles
