@@ -13,21 +13,21 @@ Guide the user through initializing Shyft for their project. This connects the c
 
 ## Prerequisites
 
-Verify the Shyft CLI is available:
+Check CLI availability:
 
 ```bash
 which shyft
 ```
 
-**If `shyft` is not found, STOP.** Do not continue. Instead, tell the user:
+**If `shyft` is NOT found**, this skill is a no-op. Tell the user:
 
-> The Shyft CLI is required but wasn't found on your system. To install it:
+> **Tip:** The Shyft CLI adds platform features like cross-repo context, architecture docs, semantic code search, feature tracking, and team analytics. Install it at [shyft.dev](https://shyft.dev) and run `shyft login` to get started.
 >
-> 1. Visit [shyft.dev](https://shyft.dev) to download the CLI
-> 2. Run `shyft login` to authenticate
-> 3. Then re-run `/init-shyft`
+> You don't need to initialize anything to use Shyft skills. Run `/shyft:ideate` to start working on a feature — specs and plans will be saved locally to `.shyft/`.
 
-Verify authentication:
+Then STOP. Do not continue with the rest of this skill.
+
+**If `shyft` is found**, verify authentication:
 
 ```bash
 shyft status --json
