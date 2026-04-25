@@ -98,7 +98,7 @@ digraph ideate_flow {
     "Stage 3: Implementation\nPlanning" [shape=box];
     "Plan Review Loop\n(max 3 iterations)" [shape=box];
     "Plan approved by user?" [shape=diamond];
-    "Save plan &\nSync to Shyft" [shape=box];
+    "Write plan &\nApprove in Shyft" [shape=box];
     "Done — ready for\n/shyft:build" [shape=box];
 
     "Feature ID provided?" -> "Fetch from Shyft" [label="yes"];
@@ -122,8 +122,8 @@ digraph ideate_flow {
     "Stage 3: Implementation\nPlanning" -> "Plan Review Loop\n(max 3 iterations)";
     "Plan Review Loop\n(max 3 iterations)" -> "Plan approved by user?" [label="review pass or\nmax iterations"];
     "Plan approved by user?" -> "Plan Review Loop\n(max 3 iterations)" [label="revise"];
-    "Plan approved by user?" -> "Save plan &\nSync to Shyft" [label="approved"];
-    "Save plan &\nSync to Shyft" -> "Done — ready for\n/shyft:build";
+    "Plan approved by user?" -> "Write plan &\nApprove in Shyft" [label="approved"];
+    "Write plan &\nApprove in Shyft" -> "Done — ready for\n/shyft:build";
 }
 ```
 
@@ -190,10 +190,10 @@ shyft context set --feature <featureId>
 shyft features update <featureId> --title "<title>" --intent "<summary>" --json
 ```
 
-Do NOT write the spec to a local file. Proceed to the Spec Review Loop, then upload:
+Do NOT write the spec to a local file. Proceed to the Spec Review Loop, then upload the spec as the feature's intent:
 
 ```bash
-shyft features upload-doc <featureId> --file <temp-spec-file> --json
+shyft features update <featureId> --file <spec-file> --json
 ```
 
 ### Local Mode (CLI absent)
@@ -301,10 +301,23 @@ If issues are found, revise the plan and re-validate with the user before the ne
 
 ## Plan Save
 
-**Platform mode:** After the plan is user-approved, upload to the platform:
+**Platform mode:** After the plan is user-approved, write and approve the plan on the platform:
 
 ```bash
-shyft features upload-doc <featureId> --json
+shyft features plan-write <featureId> --file <plan-file> --json
+```
+
+**Error handling:**
+- **If 409 Conflict** (draft already exists): Ask the user — "A plan draft already exists for this feature. Overwrite it?" If confirmed, retry with `--allow-overwrite`:
+  ```bash
+  shyft features plan-write <featureId> --file <plan-file> --json --allow-overwrite
+  ```
+- **If 400 Bad Request** (plan already approved): Inform the user — "This feature's plan is already approved on the platform. It must be unapproved before updating."
+
+**On success**, approve the plan:
+
+```bash
+shyft features plan-approve <featureId> --json
 ```
 
 Do NOT save the plan locally.
@@ -351,6 +364,7 @@ Then ask: **"Would you like to start building this feature now?"**
 - Proceeding to build before both spec AND plan are user-approved
 - Locking into a single approach without presenting alternatives
 - Skipping platform sync when a feature ID was provided
-- Forgetting to upload the spec after user approval (platform path)
+- Forgetting to upload the spec after user approval (platform mode)
+- Forgetting to approve the plan after writing it (platform mode)
 - Skipping task breakdown after spec approval
 - Creating tasks without testable acceptance criteria
