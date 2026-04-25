@@ -71,19 +71,33 @@ A single false "tests pass" claim can cost the user hours of debugging. A single
 
 ## Prerequisites
 
+Check CLI availability:
+
+```bash
+which shyft
+```
+
+**Platform mode (CLI found):**
 - `.shyft/config.json` exists (run `/shyft:init-shyft` if missing)
 - Resolve feature ID (explicit argument > `.shyft/context.json` > prompt user)
 - Fetch requirements: `shyft features get <featureId> --json`
 - Locate plan in `.shyft/plans/`
 
+**Local mode (CLI not found):**
+- Resolve spec file (explicit path argument > `.shyft/context.json` `spec` field > scan `.shyft/specs/` > prompt user)
+- Read requirements from the local spec file
+- Locate plan (`.shyft/context.json` `plan` field > scan `.shyft/plans/`)
+
 ## Analytics
 
-Silently start phase tracking after prerequisites pass (do not show output to user, ignore errors):
+**Platform mode only.** Silently start phase tracking after prerequisites pass (do not show output to user, ignore errors):
 
 ```bash
 shyft analytics end-phase verify --json
 shyft analytics start-phase verify --json
 ```
+
+**Local mode:** Skip silently.
 
 ## Verification Stages (strict, sequential)
 
@@ -170,7 +184,7 @@ Present to user for final review.
 
 ## API Sync
 
-On user confirmation of passing report:
+**Platform mode only.** On user confirmation of passing report:
 
 ```bash
 shyft features update <featureId> --stage ship --json
@@ -178,3 +192,5 @@ shyft analytics end-phase verify --json
 ```
 
 Inform user: "Feature verified and marked as ready to ship in Shyft."
+
+**Local mode:** Inform user: "Feature verified and ready to ship."
