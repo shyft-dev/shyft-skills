@@ -91,9 +91,12 @@ shyft init --name "<name>" --description "<desc>"
 shyft features create --product <id> --title "..." --intent "..." --json
 shyft features get <featureId> --json
 shyft features plan <featureId> --json
-shyft features upload-doc <featureId> --file <path> --json
-shyft features link-pr <featureId> --url <url> --json
+shyft features update <featureId> --file <path> --json        # write spec content
 shyft features update <featureId> --stage <stage> --json
+shyft features upload-doc <featureId> --file <path> --json     # attachments only (PDFs, screenshots, mockups)
+shyft features plan-write <featureId> --file <path> --json     # write plan draft
+shyft features plan-approve <featureId> --json                 # approve plan draft
+shyft features link-pr <featureId> --url <url> --json
 shyft context set --feature <featureId>
 shyft context overview --json
 shyft context features --json
