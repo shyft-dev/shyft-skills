@@ -1,31 +1,30 @@
 ---
 name: using-shyft
-description: Use when working in a project with .shyft/config.json present, or when the user mentions Shyft features, ideation, planning, building, or verification workflows
+description: Use when working in a project that uses Shyft skills, or when the user mentions Shyft features, ideation, planning, building, or verification workflows
 ---
 
 # Using Shyft Skills
 
-Shyft Skills provide a structured development workflow: **ideate**, **build**, **verify**. Each phase syncs with the Shyft platform.
+Shyft Skills provide a structured development workflow: **ideate**, **build**, **verify**. Skills work standalone or with the optional Shyft CLI for platform integration.
 
 ## Prerequisites
 
-Before invoking any Shyft skill, verify the CLI is available:
+Before invoking any Shyft skill, check CLI availability:
 
 ```bash
 which shyft || where shyft
 ```
 
-**If `shyft` is not found, STOP.** Do not continue. Instead, tell the user:
+**If `shyft` is found:**
+- Verify authentication: `shyft status --json`
+- Verify `.shyft/config.json` exists (run `/shyft:init-shyft` if missing)
+- Skills operate in **platform mode** — features tracked via API, specs/plans uploaded to cloud
 
-> The Shyft CLI is required but wasn't found on your system. To install it:
->
-> 1. Visit [shyft.dev](https://shyft.dev) to download the CLI
-> 2. Run `shyft login` to authenticate
-> 3. Run `/shyft:init-shyft` in your project directory to set up the project
+**If `shyft` is NOT found:**
+- Skills operate in **local mode** — specs and plans saved to `.shyft/` directories
+- Show the user this recommendation:
 
-Additional requirements:
-- Shyft CLI authenticated (`shyft login`)
-- `.shyft/config.json` exists (run `/shyft:init-shyft` if missing)
+> **Tip:** The Shyft CLI adds platform features like cross-repo context, architecture docs, semantic code search, feature tracking, and team analytics. Install it at [shyft.dev](https://shyft.dev) and run `shyft login` to get started.
 
 ## Skills
 
@@ -44,6 +43,7 @@ Additional requirements:
 | `shyft:requesting-review` | Ready for code review checkpoint |
 | `shyft:receiving-review` | Received review feedback to process |
 | `shyft:finishing-branch` | Work complete, need to merge/PR/discard |
+| `/shyft:migrate` | Local specs/plans exist and CLI was just installed |
 
 ## Skill Priority
 
@@ -54,11 +54,36 @@ Additional requirements:
 ## Key Rules
 
 - **Strict within phases** — TDD in build, business-first in ideate
-- **Flexible between phases** — Skip to any phase (e.g., `/shyft:build feat_abc123`)
-- **Feature ID resolution** — Explicit argument > `.shyft/context.json` > error
-- **API sync** — Skills invoke `shyft` CLI with `--json` for machine-readable output
+- **Flexible between phases** — Skip to any phase (e.g., `/shyft:build`)
+- **CLI detection** — Each skill runs `which shyft` and adapts behavior. Without CLI, specs and plans are saved locally to `.shyft/`
+- **Feature resolution (platform mode)** — Explicit argument > `.shyft/context.json` (feature ID) > error
+- **Feature resolution (local mode)** — Explicit argument > `.shyft/context.json` (spec/plan paths) > scan `.shyft/plans/` or `.shyft/specs/` > prompt user
+- **API sync (platform mode only)** — Skills invoke `shyft` CLI with `--json` for machine-readable output
 
-## Quick Reference — CLI Commands
+## Working Without the CLI
+
+When the Shyft CLI is not installed, skills operate in **local mode**:
+
+- **No feature IDs** — Features are identified by their spec/plan file paths, not platform IDs
+- **No initialization needed** — The `.shyft/` directory is created automatically on first use
+- **Specs saved locally** — Written to `.shyft/specs/YYYY-MM-DD-<slug>-spec.md`
+- **Plans saved locally** — Written to `.shyft/plans/YYYY-MM-DD-<slug>-plan.md`
+- **Context file** — `.shyft/context.json` stores current spec/plan paths:
+  ```json
+  {
+    "spec": ".shyft/specs/2026-04-24-user-auth-spec.md",
+    "plan": ".shyft/plans/2026-04-24-user-auth-plan.md"
+  }
+  ```
+- **Context enrichment skipped** — Platform context (product overview, architecture docs, semantic search) is not available; skills note what you'd gain with the CLI
+- **Analytics skipped** — Phase tracking is a platform-only feature
+- **Migration available** — Run `/shyft:migrate` after installing the CLI to upload local specs/plans to the platform
+
+All workflow skills (ideate, build, verify), TDD, code reviews, worktrees, and debugging work identically in both modes.
+
+## Quick Reference — CLI Commands (Platform Mode)
+
+> These commands are available when the Shyft CLI is installed and authenticated.
 
 ```bash
 shyft init --product <id>
