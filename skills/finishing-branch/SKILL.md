@@ -45,11 +45,13 @@ git push -u origin <feature-branch>
 gh pr create --title "<title>" --body "<description>"
 git worktree remove <worktree-path>  # if applicable
 ```
-Shyft API sync:
+**Platform mode only** — Shyft API sync:
 ```bash
 shyft features link-pr <featureId> --url <prUrl> --json
 shyft features update <featureId> --stage ship --json
 ```
+
+**Local mode:** Skip silently.
 
 **Option 3 — Keep as-is:**
 Preserve the worktree and branch. Inform user where the worktree is located.
@@ -67,7 +69,7 @@ git branch -D <feature-branch>
 - Always present exactly four options — no more, no less
 - Require typed confirmation for destructive actions (option 4)
 - Only clean up worktree for options 1, 2, and 4
-- Always sync with Shyft API when creating PR (option 2)
+- Sync with Shyft API when creating PR (option 2) — platform mode only
 
 ## Red Flags — STOP
 
