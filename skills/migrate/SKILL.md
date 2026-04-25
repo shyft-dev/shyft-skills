@@ -76,15 +76,26 @@ For each selected spec:
    ```bash
    shyft features create --product <productId> --title "<title>" --intent "<summary>" --json
    ```
-3. Upload the spec:
+3. Upload the spec as the feature's intent:
    ```bash
-   shyft features upload-doc <featureId> --file .shyft/specs/<spec-file>.md --json
+   shyft features update <featureId> --file .shyft/specs/<spec-file>.md --json
    ```
-4. If a matching plan exists (same date-slug prefix), upload it too:
+4. If a matching plan exists (same date-slug prefix), write and approve it:
    ```bash
-   shyft features upload-doc <featureId> --file .shyft/plans/<plan-file>.md --json
+   shyft features plan-write <featureId> --file .shyft/plans/<plan-file>.md --json
    ```
-5. Report success: "Created feature `<featureId>` and uploaded spec (and plan) for `<title>`."
+   **Error handling:**
+   - **If 409 Conflict** (draft already exists): Ask the user — "A plan draft already exists for this feature. Overwrite it?" If confirmed, retry with `--allow-overwrite`:
+     ```bash
+     shyft features plan-write <featureId> --file .shyft/plans/<plan-file>.md --json --allow-overwrite
+     ```
+   - **If 400 Bad Request** (plan already approved): Inform the user — "This feature's plan is already approved on the platform. It must be unapproved before updating."
+
+   **On success**, auto-approve (locally-approved plans are considered complete):
+   ```bash
+   shyft features plan-approve <featureId> --json
+   ```
+5. Report success: "Created feature `<featureId>`, uploaded spec, and wrote + approved plan for `<title>`."
 
 ### 4. Update Context
 
