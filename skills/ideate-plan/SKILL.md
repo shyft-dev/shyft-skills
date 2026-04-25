@@ -69,7 +69,7 @@ The plan will be saved to `.shyft/plans/YYYY-MM-DD-<slug>-plan.md` by the ideate
 
 > **For agentic workers:** Use shyft:build to implement this plan task-by-task. Each task follows TDD (shyft:tdd).
 
-**Feature ID:** <featureId or "N/A — local only">
+**Feature ID:** <featureId> *(platform mode)* | *N/A — local only* *(local mode)*
 **Date:** YYYY-MM-DD
 **Goal:** One sentence
 **Architecture:** 2-3 sentences
