@@ -206,7 +206,7 @@ shyft features upload-doc <featureId> --file .shyft/specs/<spec-file>.md --json
 **Step 6 — After plan is user-approved, save and sync:**
 
 ```bash
-shyft features plan <featureId> --json
+shyft features upload-doc <featureId> --json
 shyft analytics end-phase ideate --json
 ```
 
@@ -318,7 +318,7 @@ After the plan is user-approved, save to `.shyft/plans/YYYY-MM-DD-<slug>-plan.md
 For the **platform path**, also sync:
 
 ```bash
-shyft features plan <featureId> --json
+shyft features upload-doc <featureId> --json
 ```
 
 ## Completion
