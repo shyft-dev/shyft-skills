@@ -13,34 +13,35 @@ Help turn a raw idea into a well-defined feature through natural collaborative d
 
 ## Prerequisites
 
-Before anything else, verify the Shyft CLI is available:
+Before anything else, check CLI availability:
 
 ```bash
 which shyft
 ```
 
-**If `shyft` is not found, STOP.** Do not continue with ideation. Instead, tell the user:
-
-> The Shyft CLI is required but wasn't found on your system. To install it:
->
-> 1. Visit [shyft.dev](https://shyft.dev) or [GitHub shyft-dev/shyft-cli](https://github.com/shift-dev/shyft-cli) for download instructions
-> 2. Run `shyft login` to authenticate
-> 3. Run `shyft init` in your project directory to set up the project
-> 4. Then re-run `shyft:ideate` skill
-
-Then remaining prerequisites (only if CLI exists):
-- `.shyft/config.json` exists (run `/init-shyft` if missing)
+**If `shyft` is found (platform mode):**
+- `.shyft/config.json` exists (run `/shyft:init-shyft` if missing)
 - Shyft CLI authenticated: `shyft status --json`
 - Read `productId` from `.shyft/config.json`
 
+**If `shyft` is NOT found (local mode):**
+- Show the user:
+
+> **Tip:** The Shyft CLI adds platform features like cross-repo context, architecture docs, semantic code search, feature tracking, and team analytics. Install it at [shyft.dev](https://shyft.dev) and run `shyft login` to get started.
+
+- Create `.shyft/` directory if it doesn't exist: `mkdir -p .shyft/specs .shyft/plans`
+- No feature ID, no product ID — proceed with local-only flow
+
 ## Analytics
 
-Silently start phase tracking after prerequisites pass (do not show output to user, ignore errors):
+**Platform mode only.** Silently start phase tracking after prerequisites pass (do not show output to user, ignore errors):
 
 ```bash
 shyft analytics end-phase ideate --json
 shyft analytics start-phase ideate --json
 ```
+
+**Local mode:** Skip silently.
 
 ## Project Context Scan
 
@@ -53,7 +54,7 @@ Before asking any questions, understand the current state of the project:
 
 ### Product Context from Shyft
 
-After reviewing the local project, fetch product-level context from the platform:
+**Platform mode only.** After reviewing the local project, fetch product-level context from the platform:
 
 ```bash
 shyft context overview --json
@@ -75,6 +76,8 @@ This retrieves the full feature detail (intent, plan steps, affected files, link
 
 This context informs better questions and avoids asking about things the codebase or existing features already answer.
 
+**Local mode:** Skip this section. Tell the user: *"With the Shyft CLI, I'd also have access to your product context and existing features to check for conflicts."*
+
 ## Stage Flow
 
 ```dot
@@ -86,7 +89,7 @@ digraph ideate_flow {
     "Stage 1: Business Requirements" [shape=box];
     "User confirms business reqs?" [shape=diamond];
     "Stage 2: Technical Analysis" [shape=box];
-    "Save choice\n(platform vs local)" [shape=diamond];
+    "CLI available?" [shape=diamond];
     "Create/Update feature\nin Shyft" [shape=box];
     "Write Spec Document" [shape=box];
     "Spec Review Loop\n(max 3 iterations)" [shape=box];
@@ -106,15 +109,15 @@ digraph ideate_flow {
     "Stage 1: Business Requirements" -> "User confirms business reqs?";
     "User confirms business reqs?" -> "Stage 1: Business Requirements" [label="revise"];
     "User confirms business reqs?" -> "Stage 2: Technical Analysis" [label="confirmed"];
-    "Stage 2: Technical Analysis" -> "Save choice\n(platform vs local)";
-    "Save choice\n(platform vs local)" -> "Create/Update feature\nin Shyft" [label="platform\n(mandatory if ID exists)"];
-    "Save choice\n(platform vs local)" -> "Write Spec Document" [label="local only"];
+    "Stage 2: Technical Analysis" -> "CLI available?";
+    "CLI available?" -> "Create/Update feature\nin Shyft" [label="yes\n(platform mode)"];
+    "CLI available?" -> "Write Spec Document" [label="no\n(local mode)"];
     "Create/Update feature\nin Shyft" -> "Write Spec Document";
     "Write Spec Document" -> "Spec Review Loop\n(max 3 iterations)";
     "Spec Review Loop\n(max 3 iterations)" -> "Spec approved by user?" [label="review pass or\nmax iterations"];
     "Spec approved by user?" -> "Spec Review Loop\n(max 3 iterations)" [label="revise"];
-    "Spec approved by user?" -> "Upload spec to Shyft" [label="approved\n(platform path)"];
-    "Spec approved by user?" -> "Stage 3: Implementation\nPlanning" [label="approved\n(local path)"];
+    "Spec approved by user?" -> "Upload spec to Shyft" [label="approved\n(platform mode)"];
+    "Spec approved by user?" -> "Stage 3: Implementation\nPlanning" [label="approved\n(local mode)"];
     "Upload spec to Shyft" -> "Stage 3: Implementation\nPlanning";
     "Stage 3: Implementation\nPlanning" -> "Plan Review Loop\n(max 3 iterations)";
     "Plan Review Loop\n(max 3 iterations)" -> "Plan approved by user?" [label="review pass or\nmax iterations"];
@@ -168,61 +171,46 @@ Follow existing codebase patterns and conventions. Avoid unrelated refactoring �
 
 ## Save & Sync
 
-After both stages complete, determine the save path:
+After both stages complete, determine the save path based on CLI availability:
 
-**If a feature ID was provided at the start** (user is refining an existing feature), platform sync is mandatory — skip the choice and proceed directly to Option A.
+### Platform Mode (CLI present)
 
-**Otherwise, ask:** "Would you like to create this as a feature on the Shyft platform, or save it locally only?"
+**If a feature ID was provided at the start** (user is refining an existing feature), proceed directly to update.
 
-### Option A: Save to Shyft Platform (Recommended / Required when feature ID exists)
-
-**Step 1 — Create or update the feature:**
-
-For a **new feature** (no ID provided):
+**If no feature ID exists**, create the feature:
 
 ```bash
 shyft features create --product <productId> --title "<title>" --intent "<summary>" --json
 shyft context set --feature <featureId>
 ```
 
-For an **existing feature** (ID was provided at the start):
+**For an existing feature** (ID was provided at the start):
 
 ```bash
 shyft features update <featureId> --title "<title>" --intent "<summary>" --json
 ```
 
-**Step 2 — Write the spec document** to `.shyft/specs/YYYY-MM-DD-<slug>-spec.md` (see Spec Document Format below).
-
-**Step 3 — Run the Spec Review Loop** (see below).
-
-**Step 4 — After spec is user-approved, upload to the platform:**
+Do NOT write the spec to a local file. Proceed to the Spec Review Loop, then upload:
 
 ```bash
-shyft features upload-doc <featureId> --file .shyft/specs/<spec-file>.md --json
+shyft features upload-doc <featureId> --file <temp-spec-file> --json
 ```
 
-**Step 5 — Proceed to Stage 3: Implementation Planning** (see below).
-
-**Step 6 — After plan is user-approved, save and sync:**
-
-```bash
-shyft features upload-doc <featureId> --json
-shyft analytics end-phase ideate --json
-```
-
-### Option B: Local Only
+### Local Mode (CLI absent)
 
 **Step 1 — Write the spec document** to `.shyft/specs/YYYY-MM-DD-<slug>-spec.md` (see Spec Document Format below).
 
 **Step 2 — Run the Spec Review Loop** (see below).
 
-**Step 3 — Proceed to Stage 3: Implementation Planning** (see below).
+**Step 3 — Write `.shyft/context.json`** with the spec path:
 
-**Step 4 — After plan is user-approved, save plan and end analytics:**
-
-```bash
-shyft analytics end-phase ideate --json
+```json
+{
+  "spec": ".shyft/specs/YYYY-MM-DD-<slug>-spec.md"
+}
 ```
+
+**Step 4 — Proceed to Stage 3: Implementation Planning.**
 
 ## Spec Document Format
 
@@ -230,7 +218,7 @@ Save to `.shyft/specs/YYYY-MM-DD-<slug>-spec.md` where `<slug>` is a lowercase-h
 
 ```markdown
 # <Feature Name> Specification
-**Feature ID:** <featureId or "N/A — local only">
+**Feature ID:** <featureId> *(platform mode)* | *N/A — local only* *(local mode)*
 **Date:** YYYY-MM-DD
 **Status:** Draft | Reviewed | Approved
 
@@ -313,19 +301,32 @@ If issues are found, revise the plan and re-validate with the user before the ne
 
 ## Plan Save
 
-After the plan is user-approved, save to `.shyft/plans/YYYY-MM-DD-<slug>-plan.md`.
-
-For the **platform path**, also sync:
+**Platform mode:** After the plan is user-approved, upload to the platform:
 
 ```bash
 shyft features upload-doc <featureId> --json
 ```
 
+Do NOT save the plan locally.
+
+**Local mode:** After the plan is user-approved, save to `.shyft/plans/YYYY-MM-DD-<slug>-plan.md`. Update `.shyft/context.json` to include the plan path:
+
+```json
+{
+  "spec": ".shyft/specs/YYYY-MM-DD-<slug>-spec.md",
+  "plan": ".shyft/plans/YYYY-MM-DD-<slug>-plan.md"
+}
+```
+
 ## Completion
 
-**Platform path:** Inform user: "Spec and plan approved. Feature `<featureId>` synced to Shyft."
+**Platform mode:** Silently end analytics, then inform user: "Spec and plan approved. Feature `<featureId>` synced to Shyft."
 
-**Local path:** Inform user: "Spec and plan saved to `.shyft/specs/` and `.shyft/plans/`."
+```bash
+shyft analytics end-phase ideate --json
+```
+
+**Local mode:** Inform user: "Spec and plan saved to `.shyft/specs/` and `.shyft/plans/`."
 
 Then ask: **"Would you like to start building this feature now?"**
 
