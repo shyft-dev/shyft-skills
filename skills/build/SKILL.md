@@ -19,19 +19,33 @@ Execute an implementation plan with structured checkpoints and verification. Eac
 For subagent-driven execution: **shyft:subagent-dev**
 
 ## Prerequisites
+
+Check CLI availability:
+
+```bash
+which shyft
+```
+
+**Platform mode (CLI found):**
 - `.shyft/config.json` exists (run `/shyft:init-shyft` if missing)
 - Resolve feature ID (explicit argument > `.shyft/context.json` > prompt user)
 - Locate plan in `.shyft/plans/`. If missing: `shyft features plan-history <featureId> --json`
 - No plan at all? Prompt user to run `/shyft:ideate` first (which includes planning)
 
+**Local mode (CLI not found):**
+- Resolve plan file (explicit path argument > `.shyft/context.json` `plan` field > scan `.shyft/plans/` > prompt user)
+- No plan at all? Prompt user to run `/shyft:ideate` first
+
 ## Analytics
 
-Silently start phase tracking after prerequisites pass (do not show output to user, ignore errors):
+**Platform mode only.** Silently start phase tracking after prerequisites pass (do not show output to user, ignore errors):
 
 ```bash
 shyft analytics end-phase build --json
 shyft analytics start-phase build --json
 ```
+
+**Local mode:** Skip silently.
 
 ## Setup
 1. **Create isolated workspace** using shyft:using-worktrees
@@ -73,12 +87,14 @@ Do NOT silently work around plan issues. Surface them.
 
 ## API Sync
 
-When feature branch is pushed:
+**Platform mode only.** When feature branch is pushed:
 ```bash
 shyft features link-pr <featureId> --url <prUrl> --json
 shyft features update <featureId> --stage build --json
 shyft analytics end-phase build --json
 ```
+
+**Local mode:** Skip silently.
 
 ## Completion
 
