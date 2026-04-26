@@ -104,7 +104,9 @@ shyft context feature <featureId> --json
 shyft context architecture --json
 shyft context plans --json
 shyft context search "<query>" --json
-shyft analytics start-phase <phase> --json
-shyft analytics end-phase <phase> --json
-shyft analytics status --json
+shyft analytics start-phase <phase> --json                       # ideate | build | verify
+shyft analytics end-phase <phase> --json                         # all phases
+shyft analytics end-phase build --status completed --json        # build phase: mark outcome
+shyft analytics status --json                                    # all open phases
+shyft analytics status --feature <featureId> --json              # filter by feature
 ```
