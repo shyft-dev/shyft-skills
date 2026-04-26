@@ -90,12 +90,21 @@ which shyft
 
 ## Analytics
 
-**Platform mode only.** Silently start phase tracking after prerequisites pass (do not show output to user, ignore errors):
+**Platform mode only.** Start phase tracking after prerequisites pass:
 
 ```bash
+# Cleanup: close any stale session (ignore errors silently)
 shyft analytics end-phase verify --json
+
+# Start the new phase
 shyft analytics start-phase verify --json
 ```
+
+**Tiered error handling:**
+- The cleanup `end-phase` call: ignore errors silently (there may not be an open session)
+- The `start-phase` call: check exit code and JSON output. If exit is non-zero or the JSON does not contain a non-empty `sessionId`, warn the user — *"Analytics phase tracking unavailable — continuing without it."* — and treat analytics as **inactive** for the rest of this skill invocation. Otherwise, treat analytics as **active**.
+
+The CLI handles `sessionId` persistence internally — the skill does not need to capture or store it. The skill only needs the active/inactive boolean to decide whether to call `end-phase` later.
 
 **Local mode:** Skip silently.
 
@@ -188,8 +197,15 @@ Present to user for final review.
 
 ```bash
 shyft features update <featureId> --stage ship --json
+```
+
+**If analytics is active**, end the phase:
+
+```bash
 shyft analytics end-phase verify --json
 ```
+
+If analytics is inactive, skip the `end-phase` call.
 
 Inform user: "Feature verified and marked as ready to ship in Shyft."
 
