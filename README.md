@@ -1,5 +1,12 @@
 # Shyft Skills
 
+> [!IMPORTANT]
+> Shyft is in private beta. If you are interested in how your team can accelerate and measure AI-First development, please [join us](https://www.shyft.dev).
+
+> [!NOTE]
+> These skills can be used with or without the Shyft platform and CLI. Like the platform, they are being actively tested and improved. We welcome all feedback. 
+
+
 A structured development workflow for coding agents — **ideate**, **build**, **verify** — that works with the [Shyft platform](https://shyft.dev) to improve context management, reduce handoff and measure improvement with AI first development. 
 
 ## What is this?
