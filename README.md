@@ -57,7 +57,7 @@ To use or test the latest skill changes, install the marketplace from this repos
 
 ### Cursor
 
-Install from the Cursor plugin marketplace (search "shyft-skills").
+Coming soon — the Cursor plugin marketplace listing is in progress.
 
 ### Codex
 
@@ -101,24 +101,6 @@ Phases are flexible — start wherever makes sense. A feature that's already bee
 - Skills read `.shyft/config.json` for project-specific settings
 - Skills invoke the Shyft CLI (`shyft features create`, `shyft features plan`, etc.) for API sync
 - User-level context (which feature you're working on) is stored in `.shyft/context.json` (gitignored)
-
-## Testing
-
-Run the skill test suite:
-
-```bash
-./tests/claude-code/run-skill-tests.sh
-```
-
-See `docs/testing.md` for details on test categories and adding new tests.
-
-## Release
-git tag v*.*.*
-git push origin v*.*.*
-
-### Failed Release
-git tag -d v*.*.*
-git push --delete origin v*.*.*
 
 ## License
 
