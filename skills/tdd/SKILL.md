@@ -14,48 +14,11 @@ Every line of production code must be justified by a failing test. TDD is not ab
 
 ## The Iron Law
 
-```
-NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST
-```
-
-Production code exists → a test exists AND failed first. Otherwise → NOT TDD.
-
-Write code before test? **Delete it. Start over.**
-
-**No exceptions:**
-- Don't keep it as "reference"
-- Don't "adapt" it while writing tests
-- Don't look at it
-- Delete means delete
-
-**Violating the letter of the rules is violating the spirit of the rules.**
+**No production code without a failing test first.** If you wrote code before the test, delete it and start over from RED — don't keep it as "reference" or adapt it while writing the test.
 
 ## Red-Green-Refactor Cycle
 
-```dot
-digraph tdd_cycle {
-    rankdir=LR;
-    node [shape=box, style=filled];
-
-    red [label="RED\nWrite failing test", fillcolor="#ffcccc"];
-    verify_red [label="Verify RED\nMust fail for\nright reason", fillcolor="#ffcccc"];
-    green [label="GREEN\nMinimal code\nto pass", fillcolor="#ccffcc"];
-    verify_green [label="Verify GREEN\nFull test suite", fillcolor="#ccffcc"];
-    refactor [label="REFACTOR\nClean without\nbehavior change", fillcolor="#cce5ff"];
-    verify_again [label="Verify GREEN\nagain", fillcolor="#ccffcc"];
-    commit [label="Commit", fillcolor="#ffffcc"];
-    next [label="Next task", fillcolor="#e0e0e0"];
-
-    red -> verify_red;
-    verify_red -> green;
-    green -> verify_green;
-    verify_green -> refactor;
-    refactor -> verify_again;
-    verify_again -> commit;
-    commit -> next;
-    next -> red [style=dashed, label="repeat"];
-}
-```
+RED → Verify RED → GREEN → Verify GREEN (full suite) → REFACTOR → Verify GREEN again → Commit → next task.
 
 ### 1. RED — Write Failing Test
 

@@ -12,34 +12,10 @@ Create isolated git workspaces for feature work. Worktrees let you work on multi
 
 **Announce at start:** "I'm using the shyft:using-worktrees skill to set up an isolated workspace."
 
-## Directory Selection Priority
+## Directory Selection
 
-Follow this order strictly. Do not skip steps.
-
-```
-┌─────────────────────────────────────────┐
-│ 1. Check for existing .worktrees/ or    │
-│    worktrees/ directory in project root │
-│              │                          │
-│         Found? ──Yes──▶ Use it          │
-│              │                          │
-│             No                          │
-│              │                          │
-│ 2. Check CLAUDE.md for worktree         │
-│    directory preference                 │
-│              │                          │
-│         Found? ──Yes──▶ Use it          │
-│              │                          │
-│             No                          │
-│              │                          │
-│ 3. Ask the user where to create         │
-│    worktrees                            │
-└─────────────────────────────────────────┘
-```
-
-1. **Check project root** — Look for an existing `.worktrees/` or `worktrees/` directory. If found, use it.
-2. **Check CLAUDE.md** — Look for a worktree directory preference in the project's `CLAUDE.md`. If specified, use it.
-3. **Ask the user** — If neither exists, ask where worktrees should be created. Suggest project-local `.worktrees/` as the default.
+1. If `.worktrees/` or `worktrees/` exists in the project root, use it.
+2. Otherwise ask the user where to create them — suggest `.worktrees/` as the default.
 
 ## Safety Verification
 

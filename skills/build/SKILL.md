@@ -20,41 +20,16 @@ For subagent-driven execution: **shyft:subagent-dev**
 
 ## Prerequisites
 
-Check CLI availability:
+Resolve mode per session prerequisites. Then:
 
-```bash
-which shyft
-```
+- **Platform mode**: resolve feature ID (arg > `.shyft/context.json` > prompt). Locate the plan in `.shyft/plans/`; if missing, fall back to `shyft features plan-history <featureId> --json`.
+- **Local mode**: resolve plan (arg > `.shyft/context.json` `plan` > scan `.shyft/plans/` > prompt).
 
-**Platform mode (CLI found):**
-- `.shyft/config.json` exists (run `/shyft:init-shyft` if missing)
-- Resolve feature ID (explicit argument > `.shyft/context.json` > prompt user)
-- Locate plan in `.shyft/plans/`. If missing: `shyft features plan-history <featureId> --json`
-- No plan at all? Prompt user to run `/shyft:ideate` first (which includes planning)
-
-**Local mode (CLI not found):**
-- Resolve plan file (explicit path argument > `.shyft/context.json` `plan` field > scan `.shyft/plans/` > prompt user)
-- No plan at all? Prompt user to run `/shyft:ideate` first
+If no plan exists at all, prompt the user to run `/shyft:ideate` first.
 
 ## Analytics
 
-**Platform mode only.** Start phase tracking after prerequisites pass:
-
-```bash
-# Cleanup: close any stale session (ignore errors silently)
-shyft analytics end-phase build --json
-
-# Start the new phase
-shyft analytics start-phase build --json
-```
-
-**Tiered error handling:**
-- The cleanup `end-phase` call: ignore errors silently (there may not be an open session)
-- The `start-phase` call: check exit code and JSON output. If exit is non-zero or the JSON does not contain a non-empty `sessionId`, warn the user — *"Analytics phase tracking unavailable — continuing without it."* — and treat analytics as **inactive** for the rest of this skill invocation. Otherwise, treat analytics as **active**.
-
-The CLI handles `sessionId` persistence internally — the skill does not need to capture or store it. The skill only needs the active/inactive boolean to decide whether to call `end-phase` later.
-
-**Local mode:** Skip silently.
+**Platform mode only.** Run `shyft analytics end-phase build --json` (silent cleanup), then `shyft analytics start-phase build --json`. If start-phase exits non-zero or returns no `sessionId`, warn *"Analytics phase tracking unavailable — continuing without it."* and treat analytics as inactive (skip the matching `end-phase` later). On exit, end the phase with the appropriate `--status` (`completed` on success, `failed` if abandoned). **Local mode:** skip.
 
 ## Setup
 1. **Create isolated workspace** using shyft:using-worktrees
@@ -92,33 +67,18 @@ STOP and discuss with the user when:
 - You've attempted a task 3+ times without success (see shyft:debugging)
 - Security concern not addressed in the plan
 
-Do NOT silently work around plan issues. Surface them.
-
-**If the user abandons the build** (e.g., decides not to continue) **and analytics is active**, mark the phase as failed:
-
-```bash
-shyft analytics end-phase build --status failed --json
-```
-
-If analytics is inactive, skip this call.
+Do NOT silently work around plan issues. Surface them. If the user abandons the build, end the phase with `--status failed` per the Analytics section.
 
 ## API Sync
 
-**Platform mode only.** When feature branch is pushed:
+**Platform mode only.** When the feature branch is pushed:
+
 ```bash
 shyft features link-pr <featureId> --url <prUrl> --json
 shyft features update <featureId> --stage build --json
 ```
 
-**If analytics is active**, end the phase with success status:
-
-```bash
-shyft analytics end-phase build --status completed --json
-```
-
-If analytics is inactive, skip the `end-phase` call.
-
-**Local mode:** Skip silently.
+End the build phase with `--status completed` per the Analytics section. **Local mode:** skip.
 
 ## Completion
 

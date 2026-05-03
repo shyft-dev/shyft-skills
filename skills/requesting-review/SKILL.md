@@ -27,8 +27,8 @@ There are no exceptions. Perceived simplicity is not grounds for skipping review
 
 ## How to Request
 
-1. Obtain git commit references (base SHA and head SHA) for the work to be reviewed
-2. Dispatch the code-reviewer agent with a structured template:
+1. Obtain git commit references (base SHA and head SHA) for the work to be reviewed.
+2. Dispatch a subagent (use the `code-reviewer` subagent type if available; otherwise spawn a `general-purpose` agent with the prompt below) with this structured template:
 
 ```
 ## Review Request

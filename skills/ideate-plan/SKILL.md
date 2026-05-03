@@ -103,6 +103,16 @@ npm test -- --grep "feature name"
 **Dependencies:** None
 ```
 
+## Plan Review Criteria
+
+The Plan Review Loop (in `shyft:ideate`) checks against these criteria:
+
+- **Task granularity** — number of tasks matches actual complexity; tightly coupled artifacts grouped; verification is not a standalone task
+- **Dependency ordering** — tasks listed in execution order; prerequisites declared
+- **Acceptance criteria completeness** — every task is testable; an agent can verify completion without ambiguity
+- **Missing edge cases** — error paths, boundary conditions, empty states accounted for
+- **Security considerations** — auth checks, input validation, rate limiting, data sanitization addressed where relevant
+
 ## Rules
 
 - One question per message when clarification needed

@@ -36,9 +36,8 @@ shyft status --json
 
 Verify project is initialized:
 
-- Check if `.shyft/config.json` exists
-- If not, tell the user to run `/shyft:init-shyft` first, then re-run `/shyft:migrate`
-- Read `productId` from `.shyft/config.json`
+- Check if `.shyft/config.json` exists. If not, tell the user to run `/shyft:init-shyft` first, then re-run `/shyft:migrate`.
+- Read `productId` from `.shyft/config.json` once and confirm it back to the user — *"Found product `<productId>`. Migrating local artifacts there."*
 
 ## Process
 

@@ -69,20 +69,15 @@ shyft init --product <productId>
 
 ### 2b. Create New Product
 
-If the user wants to create a new product, ask **one question at a time**:
-
-1. **"What should the product be called?"** — A short, descriptive name
-2. **"How would you describe this product?"** — A brief description of what it does (optional — the user can skip this)
+Ask in a single message: **"What should the product be called, and (optionally) how would you describe it?"** — accept name only or name + description.
 
 Then run:
 
 ```bash
+# With description
 shyft init --name "<name>" --description "<description>"
-```
 
-If the user skipped the description:
-
-```bash
+# Without description (user skipped)
 shyft init --name "<name>"
 ```
 
