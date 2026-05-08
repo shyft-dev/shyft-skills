@@ -70,14 +70,14 @@ Ask the user: **"Which of these would you like to upload to the Shyft platform? 
 
 For each selected spec:
 
-1. Read the spec file to extract the title and intent/summary
+1. Read the spec file to extract the title and a short intent/summary (one or two sentences — do **not** use the full spec body)
 2. Create a feature on the platform:
    ```bash
    shyft features create --product <productId> --title "<title>" --intent "<summary>" --json
    ```
-3. Upload the spec as the feature's intent:
+3. Upload the spec as a doc attached to the feature (the intent stays as the short summary set above):
    ```bash
-   shyft features update <featureId> --file .shyft/specs/<spec-file>.md --json
+   shyft features upload-doc <featureId> --file .shyft/specs/<spec-file>.md --json
    ```
 4. If a matching plan exists (same date-slug prefix), write and approve it:
    ```bash

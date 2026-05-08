@@ -46,7 +46,7 @@ shyft context feature <conflicting-featureId> --json
 2. **Stage 1 — Business Requirements**, then user confirmation.
 3. **Stage 2 — Technical Analysis** (sub-skill: `shyft:ideate-technical`).
 4. Platform mode: create/update the feature in Shyft.
-5. Write spec → **Spec Review Loop** (max 3 iterations) → user approval → upload spec.
+5. Write spec → **Spec Review Loop** (max 3 iterations) → user approval → platform: upload spec as a feature doc; local: update `.shyft/context.json`.
 6. **Stage 3 — Implementation Planning** (sub-skill: `shyft:ideate-plan`).
 7. **Plan Review Loop** (max 3 iterations) → user approval → write & approve plan.
 
@@ -91,13 +91,15 @@ shyft context set --feature <featureId>
 shyft features update <featureId> --title "<title>" --intent "<summary>" --json
 ```
 
-After the Spec Review Loop and user approval, upload the spec as the feature intent:
+The `--intent` set here is the short summary captured during business-requirements confirmation. **Do NOT overwrite it with the full spec later** — the intent stays as the original summary for the lifetime of the feature.
+
+Write the spec to `.shyft/specs/YYYY-MM-DD-<slug>-spec.md` so the Spec Review Loop has a real file to operate on. After the loop and user approval, upload it as a feature doc attachment:
 
 ```bash
-shyft features update <featureId> --file <spec-file> --json
+shyft features upload-doc <featureId> --file <spec-file> --json
 ```
 
-Do NOT write the spec to a local file in platform mode.
+The next write to the feature happens at plan approval (see Plan Save).
 
 ### Local Mode
 
@@ -170,4 +172,5 @@ Then ask: **"Would you like to start building this feature now?"** — yes → i
 - Proceeding to build before spec AND plan are user-approved
 - Locking into a single approach without alternatives
 - Skipping platform sync when a feature ID was provided
-- Forgetting to upload spec or approve plan (platform mode)
+- Forgetting to upload the spec doc or approve the plan (platform mode)
+- Overwriting the feature `intent` with the full spec — intent stays as the original summary
