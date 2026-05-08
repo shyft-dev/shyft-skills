@@ -103,15 +103,17 @@ npm test -- --grep "feature name"
 **Dependencies:** None
 ```
 
-## Plan Review Criteria
+## Plan Self-Review
 
-The Plan Review Loop (in `shyft:ideate`) checks against these criteria:
+After generating the plan and before presenting it to the user, run an inline self-review (defined in `shyft:ideate` under "Plan Self-Review"). Apply the same criteria:
 
 - **Task granularity** — number of tasks matches actual complexity; tightly coupled artifacts grouped; verification is not a standalone task
 - **Dependency ordering** — tasks listed in execution order; prerequisites declared
 - **Acceptance criteria completeness** — every task is testable; an agent can verify completion without ambiguity
 - **Missing edge cases** — error paths, boundary conditions, empty states accounted for
 - **Security considerations** — auth checks, input validation, rate limiting, data sanitization addressed where relevant
+
+Fix issues inline. No subagent dispatch.
 
 ## Rules
 
