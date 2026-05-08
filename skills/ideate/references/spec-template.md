@@ -13,11 +13,8 @@ Save to `.shyft/specs/YYYY-MM-DD-<slug>-spec.md` where `<slug>` is a lowercase-h
 [problem, users, scope — consolidated from the conversation]
 
 ## Technical Approach
-[chosen approach with rationale]
+[chosen approach with rationale, including key architecture decisions and trade-offs vs. alternatives considered]
 
 ## Acceptance Criteria
 [consolidated list of testable conditions]
-
-## Architecture Decision
-[chosen approach with rationale]
 ```

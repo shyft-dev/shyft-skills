@@ -8,7 +8,7 @@ user-invocable: false
 
 ## Overview
 
-Stage 3 of ideation. Creates an implementation plan from the approved spec. The spec provides the business requirements, technical approach, and acceptance criteria — this stage turns them into executable tasks.
+Creates an implementation plan from the approved spec. The spec provides the business requirements, technical approach, and acceptance criteria — this stage turns them into executable tasks.
 
 **Announce at transition:** "Spec approved. Now let's create the implementation plan."
 
@@ -22,7 +22,7 @@ Review the spec document that was just approved (already in conversation context
 - Areas requiring security attention
 - Testing strategy from the technical requirements
 
-Do NOT re-fetch requirements or re-explore the codebase for context already established in Stages 1-2. Build on what's known.
+Do NOT re-fetch requirements or re-explore the codebase for context already established during ideation. Build on what's known.
 
 ### 2. Scope Calibration
 

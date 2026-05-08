@@ -229,7 +229,7 @@ After the checklist passes, present to user for approval. Iterate as needed.
 
 ## Completion
 
-Show the session-end summary above. **Platform mode:** if analytics is active, run `shyft analytics end-phase ideate --json`.
+For multi-feature sessions, show the session-end summary above. For single-feature sessions, a brief confirmation is enough — name the feature, show its ID (platform) or spec/plan paths (local), and note whether the user chose to build now or stop. **Platform mode:** if analytics is active, run `shyft analytics end-phase ideate --json`.
 
 ## Key Principles
 
