@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.0 - 2026-05-07
+
+### Changed
+- `shyft:ideate` — Aligned with the cloud `shyft-ideation` agent: removed rigid `Stage 1 → Stage 2 → Stage 3` phasing and hard gates between business and technical exploration; PO and Architect concerns now interleave naturally throughout the conversation. Adopted plain-text labeled-options Q&A format (`**A)** … **B) (recommended)** …`) that works in every agent environment. Added support for producing multiple features per session, sequentially, with a per-feature fork (build now / next / stop). Replaced `Spec Review Loop` and `Plan Review Loop` reviewer subagents with inline self-review checklists. Promoted "search before you design" to a hard rule.
+- `shyft:ideate-plan` — Removed Plan Review Loop reference; the same review criteria are now applied as an inline self-review (defined in `shyft:ideate`).
+- `references/spec-template.md` — Added `Related features` field for multi-feature sessions; removed obsolete Stage 1 / Stage 2 placeholder hints.
+
+### Removed
+- `shyft:ideate-technical` sub-skill — folded into `shyft:ideate` under "Architectural Exploration"
+- `spec-reviewer` agent — replaced by the inline spec self-review checklist in `shyft:ideate`
+
 ## 0.2.0 - 2026-04-04
 
 ### Added
