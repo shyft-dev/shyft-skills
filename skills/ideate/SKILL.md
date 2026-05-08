@@ -139,11 +139,11 @@ For each feature, sequentially:
 7. Run the **Plan Self-Review** (below) inline, fixing issues
 8. Present the plan to the user; iterate until approved
 9. Save:
-   - **Platform:** `shyft features plan-write` then `shyft features plan-approve`
+   - **Platform:** `shyft features plan-write` then `shyft features plan-approve` (see "Save & Sync" for 409/400 error handling)
    - **Local:** save plan to `.shyft/plans/YYYY-MM-DD-<slug>-plan.md` and update `.shyft/context.json` with the plan path
 10. **Per-feature fork** — ask: *"Build this feature now, ideate the next one, or stop here?"*
     - **A)** Build now → invoke `shyft:build`; remaining features queued for later sessions
-    - **B)** Ideate next → continue loop
+    - **B)** Ideate next → continue loop. Before starting the next feature's interview, repoint context to it: **platform:** the next feature's step 5 will run `shyft context set --feature <newId>`; **local:** clear stale entries from `.shyft/context.json` so the next feature's step 5 writes fresh paths.
     - **C)** Stop → exit loop; `context.json` stays pointed at this feature
 
 ### Session-End Summary
