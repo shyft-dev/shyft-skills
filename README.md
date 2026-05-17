@@ -36,7 +36,7 @@ These skills are used by the core workflow or can be invoked independently:
 | `receiving-review` | Code review feedback processing |
 | `finishing-branch` | Branch completion workflow |
 
-## Prerequisites
+## Recommended Prerequisites
 
 - [Shyft CLI](https://github.com/shyft-dev/shyft-cli) installed and authenticated (`shyft login`)
 - A Shyft account
