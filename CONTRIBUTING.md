@@ -47,13 +47,13 @@ Each skill is a single `SKILL.md` file with YAML frontmatter (`name`, `descripti
 
 3. Write the skill body below the frontmatter. Start with an `#` heading and overview, then structured sections (prerequisites, steps, red flags, etc.). See any existing `skills/*/SKILL.md` for patterns.
 
-4. Register the skill in `.claude-plugin/plugin.json` — add the skill name to the `skills` array (if present) or ensure the plugin manifest discovers it.
+4. No manual registration is needed — skills are discovered automatically from the `skills/` directory by their folder name. Just ensure your directory name matches the `name` field in your frontmatter.
 
 5. **Test locally before opening a PR:**
    - Symlink or copy your local `shyft-skills` repo into the agent's plugin directory so it picks up your new skill.
    - In Claude Code: restart the session and run `/shyft:<name>` to invoke it.
    - Verify the skill loads (check the slash-command menu), triggers on the intended cue, and follows the behavior you specified.
-   - If your skill has evals, add a scenario under `evals/` following the existing `eval_metadata.json` / `grading.json` pattern (see `evals/README.md`).
+   - If your skill has evals, add a scenario under `evals/` following the existing `eval_metadata.json` / `grading.json` pattern (see [`evals/README.md`](evals/README.md)).
 
 6. Open a PR with the new `skills/<name>/SKILL.md` and any eval artifacts.
 
